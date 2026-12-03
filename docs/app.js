@@ -130,7 +130,7 @@
   function sendWhatsApp() {
     var ids = Object.keys(picked); if (!ids.length) return;
     var lines = ids.map(function (id) { var g = D.ing[id]; return '• ' + g.name + (g.link ? ' - ' + g.link : ''); });
-    var msg = '🛒 ' + sendTitle + '\n' + lines.join('\n');
+    var msg = sendTitle + '\n' + lines.join('\n'); // no emoji: WhatsApp links garble them
     // No phone number here: WhatsApp opens and she picks the family group.
     location.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
   }
