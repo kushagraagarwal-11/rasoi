@@ -1,0 +1,89 @@
+﻿"""Make the Hindi audio files for the site.
+
+Run:  tools\\venv\\Scripts\\python.exe tools\\build_audio.py
+It only makes files that are missing or whose text changed.
+"""
+import asyncio
+import hashlib
+import json
+from pathlib import Path
+
+import edge_tts
+
+VOICE = "hi-IN-SwaraNeural"
+RATE = "-10%"  # a little slower, easier to follow while cooking
+
+ROOT = Path(__file__).resolve().parent.parent / "docs"
+AUDIO = ROOT / "audio"
+MANIFEST = AUDIO / "manifest.json"
+
+UI = {
+    "aaj": "आज यह खाना बनाना है। जिस खाने की फोटो दबाओगी, उसे बनाने का तरीका सुनाई देगा।",
+    "kal": "कल यह खाना बनाना है। नीचे कल का सारा सामान है। जो सामान घर में नहीं है, उसकी फोटो दबाओ। फिर हरा बटन दबा कर व्हाट्सऐप पर भेज दो।",
+    "khatam": "जो सामान खत्म हो गया है या खत्म होने वाला है, उसकी फोटो दबाओ। फिर हरा बटन दबा कर व्हाट्सऐप पर भेज दो।",
+    "sab": "यहाँ सारे खाने हैं। जिस खाने की फोटो दबाओगी, उसे बनाने का तरीका सुनाई देगा।",
+    "khali": "आज का खाना अभी तय नहीं हुआ है। दीदी से पूछ लो।",
+}
+
+
+def load(name):
+    return json.loads((ROOT / "data" / name).read_text("utf-8-sig"))["items"]
+
+
+def jobs():
+    out = {}
+    for k, text in UI.items():
+        out[f"ui/{k}.mp3"] = text
+    for n, rule in enumerate(load("rules.json"), 1):
+        out[f"rule/{n}.mp3"] = rule["s"]
+    for i in load("ingredients.json"):
+        out[f"i/{i['id']}.mp3"] = i["say"]
+    for r in load("recipes.json"):
+        out[f"r/{r['id']}_name.mp3"] = r["say"]
+        if r.get("prep"):
+            out[f"r/{r['id']}_prep.mp3"] = r["prep"]["s"]
+        for n, step in enumerate(r["steps"], 1):
+            out[f"r/{r['id']}_{n}.mp3"] = step["s"]
+    return out
+
+
+async def main():
+    want = jobs()
+    old = json.loads(MANIFEST.read_text("utf-8")) if MANIFEST.exists() else {}
+    sem = asyncio.Semaphore(4)
+    done = {}
+
+    async def make(rel, text):
+        h = hashlib.sha1(f"{VOICE}|{RATE}|{text}".encode("utf-8")).hexdigest()
+        path = AUDIO / rel
+        if old.get(rel) == h and path.exists():
+            done[rel] = h
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        err = None
+        async with sem:
+            for attempt in range(3):
+                try:
+                    await edge_tts.Communicate(text, VOICE, rate=RATE).save(str(path))
+                    done[rel] = h
+                    print("made", rel)
+                    return
+                except Exception as e:  # network hiccup: retry
+                    err = e
+                    await asyncio.sleep(2)
+            print("FAILED", rel, err)
+
+    await asyncio.gather(*(make(rel, text) for rel, text in want.items()))
+
+    # remove audio that is no longer used
+    for f in AUDIO.rglob("*.mp3"):
+        rel = f.relative_to(AUDIO).as_posix()
+        if rel not in want:
+            f.unlink()
+            print("removed", rel)
+
+    MANIFEST.write_text(json.dumps(done, indent=1), "utf-8")
+    print(f"{len(done)}/{len(want)} audio files ready")
+
+
+asyncio.run(main())

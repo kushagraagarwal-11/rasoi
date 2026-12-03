@@ -1,0 +1,191 @@
+{
+  "_help": "Sab recipe 2 log ke liye, kam tel. t = screen par Hinglish. s = audio ke liye Hindi. ing = [ingredient id, kitna]. prep = ek din pehle ki taiyaari (optional).",
+  "items": [
+    {
+      "id": "katsu_curry", "name": "Katsu Curry", "say": "काट्सू करी", "emoji": "🍛", "time": "45 min",
+      "prep": {"t": "Raat ko chicken freezer se nikal kar fridge mein rakh do.", "s": "रात को चिकन फ़्रीज़र से निकाल कर फ़्रिज में रख दो।"},
+      "ing": [["chicken", "2 bade tukde"], ["sb_curry", "2 tukde"], ["chawal", "1 katori"], ["pyaz", "1"], ["gajar", "1"], ["aloo", "1"], ["anda", "1"], ["maida", "2 badi chammach"], ["panko", "1 katori"], ["namak", "thoda"], ["kali_mirch", "thodi"], ["tel", "3 badi chammach"]],
+      "steps": [
+        {"t": "Chawal dho kar bana lo.", "s": "चावल धो कर बना लो।"},
+        {"t": "Pyaz, gajar aur aloo ke chhote tukde kaat lo.", "s": "प्याज़, गाजर और आलू के छोटे टुकड़े काट लो।"},
+        {"t": "Pateele mein 1 chhoti chammach tel garam karo. Pyaz 2 minute bhuno. Phir gajar aur aloo daalo.", "s": "पतीले में एक छोटी चम्मच तेल गरम करो। प्याज़ दो मिनट भूनो। फिर गाजर और आलू डालो।"},
+        {"t": "2 katori paani daalo. Dhak kar 12 minute pakao, jab tak aloo gal jaye.", "s": "दो कटोरी पानी डालो। ढक कर बारह मिनट पकाओ, जब तक आलू गल जाए।"},
+        {"t": "Gas band karo. Curry mix ke 2 tukde daal kar achhe se ghol lo. Phir dheemi aanch par 5 minute chalao, jab tak curry gaadhi ho jaye.", "s": "गैस बंद करो। करी के डिब्बे से दो टुकड़े डाल कर अच्छे से घोल लो। फिर धीमी आँच पर पाँच मिनट चलाओ, जब तक करी गाढ़ी हो जाए।"},
+        {"t": "Chicken ko belan se halka peet kar patla karo. Dono taraf namak aur kali mirch lagao.", "s": "चिकन को बेलन से हल्का पीट कर पतला करो। दोनों तरफ़ नमक और काली मिर्च लगाओ।"},
+        {"t": "Chicken ko pehle maide mein lapeto, phir phete hue ande mein dubao, phir panko mein lapeto.", "s": "चिकन को पहले मैदे में लपेटो, फिर फेंटे हुए अंडे में डुबाओ, फिर पैंको में लपेटो।"},
+        {"t": "Tave par 3 badi chammach tel garam karo. Chicken ko dono taraf 5-5 minute seko, jab tak sunehra ho aur andar tak pak jaye.", "s": "तवे पर तीन बड़ी चम्मच तेल गरम करो। चिकन को दोनों तरफ़ पाँच पाँच मिनट सेको, जब तक सुनहरा हो और अंदर तक पक जाए।"},
+        {"t": "Chicken ko lambi patti mein kaat lo. Plate mein chawal rakho, upar chicken, aur side mein curry daalo.", "s": "चिकन को लंबी पट्टी में काट लो। प्लेट में चावल रखो, ऊपर चिकन, और साइड में करी डालो।"}
+      ]
+    },
+    {
+      "id": "sushi", "name": "Sushi Roll", "say": "सुशी रोल", "emoji": "🍣", "time": "50 min",
+      "ing": [["sushi_chawal", "1 katori"], ["nori", "3 sheet"], ["kheera", "1"], ["gajar", "1"], ["sirka", "2 badi chammach"], ["chini", "1 chhoti chammach"], ["namak", "aadhi chhoti chammach"], ["soy_sauce", "saath mein dene ke liye"]],
+      "steps": [
+        {"t": "Sushi chawal ko 4 baar dho lo, jab tak paani saaf ho jaye.", "s": "सुशी वाले चावल को चार बार धो लो, जब तक पानी साफ़ हो जाए।"},
+        {"t": "Pateele mein chawal aur sawa katori paani daalo. Ubaal aane par dhak kar sabse dheemi aanch par 12 minute pakao. Gas band karke 10 minute dhaka rehne do.", "s": "पतीले में चावल और सवा कटोरी पानी डालो। उबाल आने पर ढक कर सबसे धीमी आँच पर बारह मिनट पकाओ। गैस बंद करके दस मिनट ढका रहने दो।"},
+        {"t": "Katori mein sirka, chini aur namak ghol lo. Ise garam chawal mein halke haath se mila do. Chawal thanda hone do.", "s": "कटोरी में सिरका, चीनी और नमक घोल लो। इसे गरम चावल में हल्के हाथ से मिला दो। चावल ठंडा होने दो।"},
+        {"t": "Kheera aur gajar ki lambi patli patti kaat lo.", "s": "खीरा और गाजर की लंबी पतली पट्टी काट लो।"},
+        {"t": "Chatai par nori sheet rakho, chamakdar taraf neeche. Haath geele karo. Sheet par chawal ki patli parat phailao. Upar ka 2 ungli hissa khali chhodo.", "s": "चटाई पर नोरी शीट रखो, चमकदार तरफ़ नीचे। हाथ गीले करो। शीट पर चावल की पतली परत फैलाओ। ऊपर का दो उँगली हिस्सा ख़ाली छोड़ो।"},
+        {"t": "Chawal ke beech mein kheera aur gajar ki ek line rakho.", "s": "चावल के बीच में खीरा और गाजर की एक लाइन रखो।"},
+        {"t": "Chatai ki madad se neeche se upar ki taraf kas kar roll karo. Khali hisse par thoda paani laga kar chipka do.", "s": "चटाई की मदद से नीचे से ऊपर की तरफ़ कस कर रोल करो। ख़ाली हिस्से पर थोड़ा पानी लगा कर चिपका दो।"},
+        {"t": "Chaku geela karke roll ke 6 tukde kaat lo. Soy sauce ke saath do.", "s": "चाकू गीला करके रोल के छह टुकड़े काट लो। सोया सॉस के साथ दो।"}
+      ]
+    },
+    {
+      "id": "fried_rice", "name": "Fried Rice", "say": "फ़्राइड राइस", "emoji": "🍚", "time": "25 min",
+      "prep": {"t": "Chawal pehle se bana kar fridge mein thanda kar lo.", "s": "चावल पहले से बना कर फ़्रिज में ठंडा कर लो।"},
+      "ing": [["chawal", "1 katori"], ["anda", "2"], ["gajar", "1"], ["shimla_mirch", "1"], ["hara_pyaz", "3"], ["lehsun", "4 kali"], ["soy_sauce", "1 badi chammach"], ["sirka", "1 chhoti chammach"], ["kali_mirch", "thodi"], ["namak", "thoda"], ["tel", "1 badi chammach"]],
+      "steps": [
+        {"t": "Chawal bana kar thanda kar lo. Thanda chawal hi lena hai.", "s": "चावल बना कर ठंडा कर लो। ठंडा चावल ही लेना है।"},
+        {"t": "Gajar, shimla mirch, hara pyaz aur lehsun baarik kaat lo.", "s": "गाजर, शिमला मिर्च, हरा प्याज़ और लहसुन बारीक काट लो।"},
+        {"t": "Kadhai mein aadha tel garam karo. Ande tod kar daalo, chala kar bhurji bana lo aur nikal lo.", "s": "कड़ाही में आधा तेल गरम करो। अंडे तोड़ कर डालो, चला कर भुर्जी बना लो और निकाल लो।"},
+        {"t": "Bacha hua tel daalo. Tez aanch par lehsun, gajar aur shimla mirch 2 minute bhuno.", "s": "बचा हुआ तेल डालो। तेज़ आँच पर लहसुन, गाजर और शिमला मिर्च दो मिनट भूनो।"},
+        {"t": "Chawal aur anda daalo. Soy sauce, sirka, namak aur kali mirch daal kar 2 minute tez aanch par milao.", "s": "चावल और अंडा डालो। सोया सॉस, सिरका, नमक और काली मिर्च डाल कर दो मिनट तेज़ आँच पर मिलाओ।"},
+        {"t": "Upar se hara pyaz daalo. Gas band karo.", "s": "ऊपर से हरा प्याज़ डालो। गैस बंद करो।"}
+      ]
+    },
+    {
+      "id": "egg_bhurji", "name": "Egg Bhurji", "say": "अंडा भुर्जी", "emoji": "🍳", "time": "15 min",
+      "ing": [["anda", "4"], ["pyaz", "1"], ["tamatar", "1"], ["hari_mirch", "1"], ["haldi", "1 chutki"], ["lal_mirch", "1 chutki"], ["namak", "thoda"], ["tel", "1 badi chammach"], ["hara_dhaniya", "thoda"]],
+      "steps": [
+        {"t": "Pyaz, tamatar aur hari mirch baarik kaat lo.", "s": "प्याज़, टमाटर और हरी मिर्च बारीक काट लो।"},
+        {"t": "Katori mein ande tod kar namak ke saath phet lo.", "s": "कटोरी में अंडे तोड़ कर नमक के साथ फेंट लो।"},
+        {"t": "Kadhai mein 1 badi chammach tel garam karo. Pyaz aur hari mirch halka sunehra karo.", "s": "कड़ाही में एक बड़ी चम्मच तेल गरम करो। प्याज़ और हरी मिर्च हल्का सुनहरा करो।"},
+        {"t": "Tamatar, haldi aur lal mirch daal kar 2 minute pakao.", "s": "टमाटर, हल्दी और लाल मिर्च डाल कर दो मिनट पकाओ।"},
+        {"t": "Ande daalo. Dheemi aanch par chalate raho, jab tak anda pak jaye. Upar se hara dhaniya daalo.", "s": "अंडे डालो। धीमी आँच पर चलाते रहो, जब तक अंडा पक जाए। ऊपर से हरा धनिया डालो।"}
+      ]
+    },
+    {
+      "id": "chicken_dahi", "name": "Chicken - Dahi Masala", "say": "दही मसाला चिकन", "emoji": "🍗", "time": "20 min + 1 ghanta rakhna",
+      "prep": {"t": "Raat ko chicken freezer se nikal kar fridge mein rakh do.", "s": "रात को चिकन फ़्रीज़र से निकाल कर फ़्रिज में रख दो।"},
+      "ing": [["chicken", "300 gram"], ["dahi", "3 badi chammach"], ["adrak", "1 chhota tukda"], ["lehsun", "5 kali"], ["haldi", "1 chutki"], ["lal_mirch", "aadhi chhoti chammach"], ["garam_masala", "aadhi chhoti chammach"], ["namak", "thoda"], ["nimbu", "aadha"], ["tel", "1 chhoti chammach"]],
+      "steps": [
+        {"t": "Chicken dho kar tukde kaat lo. Adrak aur lehsun pees lo.", "s": "चिकन धो कर टुकड़े काट लो। अदरक और लहसुन पीस लो।"},
+        {"t": "Chicken mein dahi, adrak lehsun, haldi, lal mirch, garam masala, namak aur nimbu mila do.", "s": "चिकन में दही, अदरक लहसुन, हल्दी, लाल मिर्च, गरम मसाला, नमक और नींबू मिला दो।"},
+        {"t": "Dhak kar 1 ghanta fridge mein rakho.", "s": "ढक कर एक घंटा फ़्रिज में रखो।"},
+        {"t": "Tave par 1 chhoti chammach tel garam karo. Chicken daalo aur dhak kar dheemi aanch par 6 minute pakao.", "s": "तवे पर एक छोटी चम्मच तेल गरम करो। चिकन डालो और ढक कर धीमी आँच पर छह मिनट पकाओ।"},
+        {"t": "Chicken palat do. Phir 6 minute pakao, jab tak andar tak pak jaye aur paani sookh jaye.", "s": "चिकन पलट दो। फिर छह मिनट पकाओ, जब तक अंदर तक पक जाए और पानी सूख जाए।"}
+      ]
+    },
+    {
+      "id": "chicken_soy", "name": "Chicken - Soy Lehsun", "say": "सोया लहसुन चिकन", "emoji": "🍗", "time": "20 min + 30 min rakhna",
+      "prep": {"t": "Raat ko chicken freezer se nikal kar fridge mein rakh do.", "s": "रात को चिकन फ़्रीज़र से निकाल कर फ़्रिज में रख दो।"},
+      "ing": [["chicken", "300 gram"], ["soy_sauce", "2 badi chammach"], ["lehsun", "5 kali"], ["adrak", "1 chhota tukda"], ["sirka", "1 chhoti chammach"], ["chini", "1 chhoti chammach"], ["kali_mirch", "thodi"], ["tel", "1 chhoti chammach"]],
+      "steps": [
+        {"t": "Chicken dho kar tukde kaat lo. Lehsun aur adrak baarik kaat lo.", "s": "चिकन धो कर टुकड़े काट लो। लहसुन और अदरक बारीक काट लो।"},
+        {"t": "Chicken mein soy sauce, lehsun, adrak, sirka, chini aur kali mirch mila do. Namak mat daalo, soy sauce mein namak hota hai.", "s": "चिकन में सोया सॉस, लहसुन, अदरक, सिरका, चीनी और काली मिर्च मिला दो। नमक मत डालो, सोया सॉस में नमक होता है।"},
+        {"t": "Dhak kar 30 minute fridge mein rakho.", "s": "ढक कर तीस मिनट फ़्रिज में रखो।"},
+        {"t": "Tave par 1 chhoti chammach tel garam karo. Chicken daalo aur dhak kar dheemi aanch par 6 minute pakao.", "s": "तवे पर एक छोटी चम्मच तेल गरम करो। चिकन डालो और ढक कर धीमी आँच पर छह मिनट पकाओ।"},
+        {"t": "Chicken palat do. Phir 6 minute pakao, jab tak andar tak pak jaye aur masala chipak jaye.", "s": "चिकन पलट दो। फिर छह मिनट पकाओ, जब तक अंदर तक पक जाए और मसाला चिपक जाए।"}
+      ]
+    },
+    {
+      "id": "chicken_nimbu", "name": "Chicken - Nimbu Kali Mirch", "say": "नींबू काली मिर्च चिकन", "emoji": "🍗", "time": "20 min + 30 min rakhna",
+      "prep": {"t": "Raat ko chicken freezer se nikal kar fridge mein rakh do.", "s": "रात को चिकन फ़्रीज़र से निकाल कर फ़्रिज में रख दो।"},
+      "ing": [["chicken", "300 gram"], ["nimbu", "1"], ["kali_mirch", "1 chhoti chammach"], ["lehsun", "4 kali"], ["namak", "thoda"], ["tel", "1 chhoti chammach"]],
+      "steps": [
+        {"t": "Chicken dho kar tukde kaat lo. Lehsun baarik kaat lo.", "s": "चिकन धो कर टुकड़े काट लो। लहसुन बारीक काट लो।"},
+        {"t": "Chicken mein nimbu ka ras, kali mirch, lehsun aur namak mila do.", "s": "चिकन में नींबू का रस, काली मिर्च, लहसुन और नमक मिला दो।"},
+        {"t": "Dhak kar 30 minute fridge mein rakho.", "s": "ढक कर तीस मिनट फ़्रिज में रखो।"},
+        {"t": "Tave par 1 chhoti chammach tel garam karo. Chicken daalo aur dhak kar dheemi aanch par 6 minute pakao.", "s": "तवे पर एक छोटी चम्मच तेल गरम करो। चिकन डालो और ढक कर धीमी आँच पर छह मिनट पकाओ।"},
+        {"t": "Chicken palat do. Phir 6 minute pakao, jab tak andar tak pak jaye.", "s": "चिकन पलट दो। फिर छह मिनट पकाओ, जब तक अंदर तक पक जाए।"}
+      ]
+    },
+    {
+      "id": "chicken_tikka_masala", "name": "Chicken Tikka Masala", "say": "चिकन टिक्का मसाला", "emoji": "🍲", "time": "40 min + 1 ghanta rakhna",
+      "prep": {"t": "Raat ko chicken freezer se nikal kar fridge mein rakh do.", "s": "रात को चिकन फ़्रीज़र से निकाल कर फ़्रिज में रख दो।"},
+      "ing": [["chicken", "300 gram"], ["dahi", "3 badi chammach"], ["adrak", "1 tukda"], ["lehsun", "6 kali"], ["pyaz", "2"], ["tamatar", "3"], ["lal_mirch", "1 chhoti chammach"], ["haldi", "1 chutki"], ["dhaniya_powder", "1 chhoti chammach"], ["garam_masala", "1 chhoti chammach"], ["kasuri_methi", "1 chutki"], ["namak", "thoda"], ["nimbu", "aadha"], ["malai", "2 badi chammach"], ["tel", "1 badi chammach"], ["hara_dhaniya", "thoda"]],
+      "steps": [
+        {"t": "Chicken dho kar tukde kaat lo. Adrak aur lehsun pees lo.", "s": "चिकन धो कर टुकड़े काट लो। अदरक और लहसुन पीस लो।"},
+        {"t": "Chicken mein dahi, aadha adrak lehsun, aadhi lal mirch, haldi, aadha garam masala, namak aur nimbu mila do. Dhak kar 1 ghanta fridge mein rakho.", "s": "चिकन में दही, आधा अदरक लहसुन, आधी लाल मिर्च, हल्दी, आधा गरम मसाला, नमक और नींबू मिला दो। ढक कर एक घंटा फ़्रिज में रखो।"},
+        {"t": "Pyaz baarik kaat lo. Tamatar mixer mein pees lo.", "s": "प्याज़ बारीक काट लो। टमाटर मिक्सर में पीस लो।"},
+        {"t": "Tave par bina tel ke chicken ko tez aanch par dono taraf 3-3 minute seko. Nikal kar rakh lo.", "s": "तवे पर बिना तेल के चिकन को तेज़ आँच पर दोनों तरफ़ तीन तीन मिनट सेको। निकाल कर रख लो।"},
+        {"t": "Kadhai mein 1 badi chammach tel garam karo. Pyaz sunehra karo. Bacha hua adrak lehsun daal kar 1 minute bhuno.", "s": "कड़ाही में एक बड़ी चम्मच तेल गरम करो। प्याज़ सुनहरा करो। बचा हुआ अदरक लहसुन डाल कर एक मिनट भूनो।"},
+        {"t": "Pisa tamatar, bachi lal mirch, dhaniya powder aur namak daalo. Dhak kar 8 minute pakao, jab tak masala gaadha ho jaye.", "s": "पिसा टमाटर, बची लाल मिर्च, धनिया पाउडर और नमक डालो। ढक कर आठ मिनट पकाओ, जब तक मसाला गाढ़ा हो जाए।"},
+        {"t": "Chicken aur aadhi katori paani daalo. Dhak kar dheemi aanch par 8 minute pakao.", "s": "चिकन और आधी कटोरी पानी डालो। ढक कर धीमी आँच पर आठ मिनट पकाओ।"},
+        {"t": "Malai, bacha garam masala aur kasuri methi daalo. 1 minute chalao. Gas band karo. Upar se hara dhaniya daalo.", "s": "मलाई, बचा गरम मसाला और कसूरी मेथी डालो। एक मिनट चलाओ। गैस बंद करो। ऊपर से हरा धनिया डालो।"}
+      ]
+    },
+    {
+      "id": "chicken_karaage", "name": "Chicken Karaage", "say": "चिकन करागे, जापानी तला हुआ चिकन", "emoji": "🍗", "time": "25 min + 30 min rakhna",
+      "prep": {"t": "Raat ko chicken freezer se nikal kar fridge mein rakh do.", "s": "रात को चिकन फ़्रीज़र से निकाल कर फ़्रिज में रख दो।"},
+      "ing": [["chicken", "300 gram"], ["soy_sauce", "2 badi chammach"], ["adrak", "1 chhota tukda"], ["lehsun", "4 kali"], ["cornflour", "4 badi chammach"], ["maida", "2 badi chammach"], ["tel", "1 katori, talne ke liye"], ["nimbu", "aadha"]],
+      "steps": [
+        {"t": "Chicken dho kar bade tukde kaat lo. Adrak aur lehsun pees lo.", "s": "चिकन धो कर बड़े टुकड़े काट लो। अदरक और लहसुन पीस लो।"},
+        {"t": "Chicken mein soy sauce, adrak aur lehsun mila do. Dhak kar 30 minute fridge mein rakho.", "s": "चिकन में सोया सॉस, अदरक और लहसुन मिला दो। ढक कर तीस मिनट फ़्रिज में रखो।"},
+        {"t": "Plate mein cornflour aur maida mila lo. Chicken ke har tukde ko isme achhe se lapeto.", "s": "प्लेट में कॉर्नफ़्लोर और मैदा मिला लो। चिकन के हर टुकड़े को इसमें अच्छे से लपेटो।"},
+        {"t": "Chhoti kadhai mein 1 katori tel garam karo. Yeh talne wali cheez hai, isliye isme tel zyada lagega.", "s": "छोटी कड़ाही में एक कटोरी तेल गरम करो। यह तलने वाली चीज़ है, इसलिए इसमें तेल ज़्यादा लगेगा।"},
+        {"t": "Thode thode tukde daal kar madhyam aanch par 5 minute talo, jab tak sunehra aur kurkura ho jaye.", "s": "थोड़े थोड़े टुकड़े डाल कर मध्यम आँच पर पाँच मिनट तलो, जब तक सुनहरा और कुरकुरा हो जाए।"},
+        {"t": "Kaagaz par nikal lo taaki tel nikal jaye. Nimbu ke saath do. Bacha tel chhan kar rakh lo.", "s": "काग़ज़ पर निकाल लो ताकि तेल निकल जाए। नींबू के साथ दो। बचा तेल छान कर रख लो।"}
+      ]
+    },
+    {
+      "id": "rajma", "name": "Rajma", "say": "राजमा", "emoji": "🫘", "time": "50 min",
+      "prep": {"t": "Raat ko 1 katori rajma dho kar paani mein bhigo do.", "s": "रात को एक कटोरी राजमा धो कर पानी में भिगो दो।"},
+      "ing": [["rajma", "1 katori"], ["pyaz", "2"], ["tamatar", "2"], ["adrak", "1 tukda"], ["lehsun", "5 kali"], ["hari_mirch", "1"], ["jeera", "1 chhoti chammach"], ["haldi", "1 chutki"], ["lal_mirch", "aadhi chhoti chammach"], ["dhaniya_powder", "1 chhoti chammach"], ["garam_masala", "aadhi chhoti chammach"], ["namak", "thoda"], ["tel", "1 badi chammach"], ["hara_dhaniya", "thoda"]],
+      "steps": [
+        {"t": "Raat ka bheega rajma dho lo. Cooker mein rajma, 3 katori paani aur namak daalo.", "s": "रात का भीगा राजमा धो लो। कुकर में राजमा, तीन कटोरी पानी और नमक डालो।"},
+        {"t": "1 seeti tez aanch par lagao. Phir dheemi aanch par 20 minute pakao. Rajma dabane par ghul jana chahiye.", "s": "एक सीटी तेज़ आँच पर लगाओ। फिर धीमी आँच पर बीस मिनट पकाओ। राजमा दबाने पर घुल जाना चाहिए।"},
+        {"t": "Pyaz baarik kaat lo. Tamatar, adrak, lehsun aur hari mirch mixer mein pees lo.", "s": "प्याज़ बारीक काट लो। टमाटर, अदरक, लहसुन और हरी मिर्च मिक्सर में पीस लो।"},
+        {"t": "Kadhai mein 1 badi chammach tel garam karo. Jeera daalo. Pyaz daal kar gehra sunehra karo.", "s": "कड़ाही में एक बड़ी चम्मच तेल गरम करो। जीरा डालो। प्याज़ डाल कर गहरा सुनहरा करो।"},
+        {"t": "Pisa tamatar, haldi, lal mirch aur dhaniya powder daalo. Dhak kar 8 minute pakao, jab tak masala gaadha ho jaye.", "s": "पिसा टमाटर, हल्दी, लाल मिर्च और धनिया पाउडर डालो। ढक कर आठ मिनट पकाओ, जब तक मसाला गाढ़ा हो जाए।"},
+        {"t": "Rajma paani ke saath masale mein daalo. Thode rajma chammach se masal do. Dheemi aanch par 10 minute pakao.", "s": "राजमा पानी के साथ मसाले में डालो। थोड़े राजमा चम्मच से मसल दो। धीमी आँच पर दस मिनट पकाओ।"},
+        {"t": "Garam masala aur hara dhaniya daalo. Gas band karo.", "s": "गरम मसाला और हरा धनिया डालो। गैस बंद करो।"}
+      ]
+    },
+    {
+      "id": "kadhi", "name": "Kadhi", "say": "कढ़ी", "emoji": "🍲", "time": "35 min",
+      "ing": [["dahi", "1 katori (khatta)"], ["besan", "3 badi chammach"], ["haldi", "aadhi chhoti chammach"], ["lal_mirch", "aadhi chhoti chammach"], ["namak", "thoda"], ["jeera", "aadhi chhoti chammach"], ["methi_dana", "1 chutki"], ["hing", "1 chutki"], ["adrak", "1 chhota tukda"], ["hari_mirch", "1"], ["tel", "1 badi chammach"], ["hara_dhaniya", "thoda"]],
+      "steps": [
+        {"t": "Bade bartan mein dahi aur besan ko achhe se phet lo. Gaanth nahi rehni chahiye.", "s": "बड़े बर्तन में दही और बेसन को अच्छे से फेंट लो। गाँठ नहीं रहनी चाहिए।"},
+        {"t": "Isme 3 katori paani, haldi, lal mirch aur namak mila do.", "s": "इसमें तीन कटोरी पानी, हल्दी, लाल मिर्च और नमक मिला दो।"},
+        {"t": "Pateele mein tel garam karo. Jeera, methi dana aur hing daalo. Phir kati adrak aur hari mirch daalo.", "s": "पतीले में तेल गरम करो। जीरा, मेथी दाना और हींग डालो। फिर कटी अदरक और हरी मिर्च डालो।"},
+        {"t": "Dahi wala ghol daalo. Ubaal aane tak lagatar chalate raho, nahi to kadhi phat jayegi.", "s": "दही वाला घोल डालो। उबाल आने तक लगातार चलाते रहो, नहीं तो कढ़ी फट जाएगी।"},
+        {"t": "Ubaal aane ke baad dheemi aanch par 20 minute pakao. Beech beech mein chalao.", "s": "उबाल आने के बाद धीमी आँच पर बीस मिनट पकाओ। बीच बीच में चलाओ।"},
+        {"t": "Upar se hara dhaniya daalo. Gas band karo.", "s": "ऊपर से हरा धनिया डालो। गैस बंद करो।"}
+      ]
+    },
+    {
+      "id": "paratha", "name": "Sada Paratha", "say": "सादा पराँठा", "emoji": "🫓", "time": "25 min",
+      "ing": [["atta", "2 katori"], ["namak", "aadhi chhoti chammach"], ["ghee", "thoda, sekne ke liye"]],
+      "steps": [
+        {"t": "Paraat mein atta aur namak lo. Thoda thoda paani daal kar naram atta goondh lo. 10 minute dhak kar rakho.", "s": "परात में आटा और नमक लो। थोड़ा थोड़ा पानी डाल कर नरम आटा गूँध लो। दस मिनट ढक कर रखो।"},
+        {"t": "Loi bana kar chhoti roti belo. Upar halka ghee lagao aur tikona mod do.", "s": "लोई बना कर छोटी रोटी बेलो। ऊपर हल्का घी लगाओ और तिकोना मोड़ दो।"},
+        {"t": "Sookha atta laga kar tikona paratha bel lo.", "s": "सूखा आटा लगा कर तिकोना पराँठा बेल लो।"},
+        {"t": "Garam tave par dono taraf seko. Phir dono taraf aadhi chhoti chammach ghee laga kar sunehra karo.", "s": "गरम तवे पर दोनों तरफ़ सेको। फिर दोनों तरफ़ आधी छोटी चम्मच घी लगा कर सुनहरा करो।"}
+      ]
+    },
+    {
+      "id": "aloo_paratha", "name": "Aloo Paratha", "say": "आलू पराँठा", "emoji": "🥔", "time": "40 min",
+      "ing": [["atta", "2 katori"], ["aloo", "3"], ["hari_mirch", "1"], ["hara_dhaniya", "thoda"], ["lal_mirch", "aadhi chhoti chammach"], ["garam_masala", "aadhi chhoti chammach"], ["namak", "thoda"], ["ghee", "thoda, sekne ke liye"], ["dahi", "saath mein dene ke liye"]],
+      "steps": [
+        {"t": "Aloo cooker mein 3 seeti laga kar ubaal lo. Thanda karke chheel lo.", "s": "आलू कुकर में तीन सीटी लगा कर उबाल लो। ठंडा करके छील लो।"},
+        {"t": "Atta mein thoda namak daal kar naram goondh lo. Dhak kar rakh do.", "s": "आटे में थोड़ा नमक डाल कर नरम गूँध लो। ढक कर रख दो।"},
+        {"t": "Aloo ko achhe se masal lo. Isme kati hari mirch, hara dhaniya, lal mirch, garam masala aur namak mila do.", "s": "आलू को अच्छे से मसल लो। इसमें कटी हरी मिर्च, हरा धनिया, लाल मिर्च, गरम मसाला और नमक मिला दो।"},
+        {"t": "Loi ko thoda bel kar beech mein aloo ka masala rakho. Kinare upar la kar band kar do.", "s": "लोई को थोड़ा बेल कर बीच में आलू का मसाला रखो। किनारे ऊपर ला कर बंद कर दो।"},
+        {"t": "Sookha atta laga kar halke haath se bel lo, taaki masala bahar na nikle.", "s": "सूखा आटा लगा कर हल्के हाथ से बेल लो, ताकि मसाला बाहर न निकले।"},
+        {"t": "Garam tave par dono taraf seko. Phir dono taraf aadhi chhoti chammach ghee laga kar sunehra karo. Dahi ke saath do.", "s": "गरम तवे पर दोनों तरफ़ सेको। फिर दोनों तरफ़ आधी छोटी चम्मच घी लगा कर सुनहरा करो। दही के साथ दो।"}
+      ]
+    },
+    {
+      "id": "chawal", "name": "Sada Chawal", "say": "सादा चावल", "emoji": "🍚", "time": "20 min",
+      "ing": [["chawal", "1 katori"]],
+      "steps": [
+        {"t": "Chawal 2 baar dho lo.", "s": "चावल दो बार धो लो।"},
+        {"t": "Cooker mein chawal aur 2 katori paani daalo. 1 seeti lagao aur gas band kar do.", "s": "कुकर में चावल और दो कटोरी पानी डालो। एक सीटी लगाओ और गैस बंद कर दो।"},
+        {"t": "Cooker apne aap thanda hone do. Phir kholo.", "s": "कुकर अपने आप ठंडा होने दो। फिर खोलो।"}
+      ]
+    },
+    {
+      "id": "roti", "name": "Roti", "say": "रोटी", "emoji": "🫓", "time": "20 min",
+      "ing": [["atta", "2 katori"], ["namak", "1 chutki"], ["ghee", "thoda, lagane ke liye"]],
+      "steps": [
+        {"t": "Paraat mein atta aur namak lo. Thoda thoda paani daal kar naram atta goondh lo.", "s": "परात में आटा और नमक लो। थोड़ा थोड़ा पानी डाल कर नरम आटा गूँध लो।"},
+        {"t": "Atta dhak kar 10 minute rakh do.", "s": "आटा ढक कर दस मिनट रख दो।"},
+        {"t": "Chhoti loi bana kar gol roti bel lo.", "s": "छोटी लोई बना कर गोल रोटी बेल लो।"},
+        {"t": "Garam tave par roti dono taraf se seko. Phir seedhi aanch par phula lo.", "s": "गरम तवे पर रोटी दोनों तरफ़ से सेको। फिर सीधी आँच पर फुला लो।"},
+        {"t": "Upar halka ghee laga kar dabbe mein rakho.", "s": "ऊपर हल्का घी लगा कर डब्बे में रखो।"}
+      ]
+    }
+  ]
+}

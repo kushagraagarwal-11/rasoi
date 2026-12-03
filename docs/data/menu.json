@@ -1,0 +1,19 @@
+{
+  "_help": "weekly = har hafte ka default menu (SAMPLE, badal do). dates = kisi ek din ka badlav (YYYY-MM-DD), yeh weekly ke upar chalta hai; note = us din ka note. sheet_csv = Google Sheet ka published CSV link (columns: date, meal, dish, note); bhara ho to sheet ki rows sabse upar chalti hain.",
+  "sheet_csv": "",
+  "meals": [
+    {"id": "nashta", "name": "Nashta", "emoji": "🌅"},
+    {"id": "lunch", "name": "Lunch", "emoji": "☀️"},
+    {"id": "dinner", "name": "Dinner", "emoji": "🌙"}
+  ],
+  "weekly": {
+    "mon": {"nashta": ["egg_bhurji", "roti"], "lunch": ["fried_rice"], "dinner": ["chicken_dahi", "roti"]},
+    "tue": {"nashta": ["egg_bhurji", "roti"], "lunch": ["chicken_soy", "chawal"], "dinner": ["katsu_curry"]},
+    "wed": {"nashta": ["egg_bhurji", "roti"], "lunch": ["fried_rice"], "dinner": ["chicken_tikka_masala", "roti"]},
+    "thu": {"nashta": ["egg_bhurji", "roti"], "lunch": ["chicken_nimbu", "chawal"], "dinner": ["sushi"]},
+    "fri": {"nashta": ["egg_bhurji", "roti"], "lunch": ["fried_rice"], "dinner": ["katsu_curry"]},
+    "sat": {"nashta": ["egg_bhurji", "roti"], "lunch": ["chicken_dahi", "roti"], "dinner": ["chicken_tikka_masala", "chawal"]},
+    "sun": {"nashta": ["egg_bhurji", "roti"], "lunch": ["sushi"], "dinner": ["chicken_soy", "fried_rice"]}
+  },
+  "dates": {}
+}

@@ -1,0 +1,50 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:root { --brand: #d9480f; --bg: #fff8f1; --card: #fff; --ink: #2b2118; --soft: #7a6a5c; --ok: #2b8a3e; --bad: #e03131; }
+html { font-size: 18px; }
+body { margin: 0; font-family: system-ui, "Noto Sans", Roboto, sans-serif; background: var(--bg); color: var(--ink); padding-bottom: 150px; }
+main { max-width: 640px; margin: 0 auto; padding: 14px; }
+.loading { text-align: center; padding: 60px 0; font-size: 1.4rem; }
+
+.top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.top h1 { font-size: 1.6rem; margin: 0; flex: 1; line-height: 1.2; }
+.top small { display: block; font-size: .85rem; font-weight: 400; color: var(--soft); }
+.back { font-size: 1.6rem; text-decoration: none; background: var(--card); border-radius: 50%; width: 52px; height: 52px; display: grid; place-items: center; box-shadow: 0 1px 4px #0002; color: var(--ink); }
+
+button { font: inherit; border: 0; cursor: pointer; }
+.spk { width: 60px; height: 60px; flex: none; border-radius: 50%; background: var(--brand); color: #fff; font-size: 1.7rem; box-shadow: 0 2px 6px #0003; }
+.spk.playing { background: var(--ok); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { transform: scale(1.1); } }
+
+.note { background: #fff3bf; border-left: 6px solid #f59f00; padding: 12px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 1.1rem; }
+.empty { background: var(--card); border-radius: 14px; padding: 30px 16px; text-align: center; font-size: 1.2rem; }
+
+h2 { font-size: 1.15rem; margin: 20px 0 8px; color: var(--soft); text-transform: uppercase; letter-spacing: .5px; }
+.dish { display: flex; align-items: center; gap: 14px; background: var(--card); border-radius: 16px; padding: 12px; margin-bottom: 10px; text-decoration: none; color: inherit; box-shadow: 0 1px 4px #0001; }
+.dish .pic { width: 76px; height: 76px; flex: none; border-radius: 14px; background: #ffe8cc; display: grid; place-items: center; font-size: 2.6rem; overflow: hidden; }
+.dish .pic img, .tile .pic img { width: 100%; height: 100%; object-fit: cover; }
+.dish b { font-size: 1.35rem; display: block; }
+.dish small { color: var(--soft); }
+.dish .go { margin-left: auto; font-size: 1.6rem; color: var(--brand); }
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tile { background: var(--card); border-radius: 14px; padding: 8px 6px 10px; text-align: center; border: 4px solid transparent; box-shadow: 0 1px 4px #0001; position: relative; color: var(--ink); }
+.tile .pic { width: 100%; aspect-ratio: 1; border-radius: 10px; background: #f4ede4; display: grid; place-items: center; font-size: 2.8rem; overflow: hidden; margin-bottom: 6px; }
+.tile b { display: block; font-size: .95rem; line-height: 1.15; }
+.tile small { display: block; color: var(--brand); font-weight: 600; font-size: .85rem; margin-top: 2px; }
+.tile.miss { border-color: var(--bad); background: #ffe3e3; }
+.tile.miss::after { content: "✖ Nahi hai"; position: absolute; top: 6px; left: 6px; right: 6px; background: var(--bad); color: #fff; border-radius: 8px; font-size: .8rem; font-weight: 700; padding: 3px 0; }
+
+.step { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 4px #0001; border: 3px solid transparent; }
+.step.now { border-color: var(--ok); background: #ebfbee; }
+.step .n { font-size: 1.5rem; font-weight: 800; color: var(--brand); min-width: 28px; }
+.step p { margin: 0; flex: 1; font-size: 1.2rem; line-height: 1.45; }
+.prep { background: #e7f5ff; border-left: 6px solid #1c7ed6; }
+
+.big { display: block; width: 100%; padding: 18px; border-radius: 16px; font-size: 1.3rem; font-weight: 700; color: #fff; background: var(--brand); margin: 14px 0; box-shadow: 0 2px 6px #0003; }
+.send { position: fixed; left: 12px; right: 12px; bottom: 84px; max-width: 616px; margin: 0 auto; background: var(--ok); z-index: 5; width: auto; }
+.send[disabled] { background: #adb5bd; }
+
+#nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #fff; border-top: 1px solid #0002; z-index: 6; }
+#nav a { flex: 1; text-align: center; padding: 8px 2px 10px; text-decoration: none; color: var(--soft); font-size: .85rem; font-weight: 600; }
+#nav a span { display: block; font-size: 1.7rem; }
+#nav a.on { color: var(--brand); background: #fff4e6; }
