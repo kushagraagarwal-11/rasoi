@@ -63,23 +63,28 @@
   }
 
   /* ---------- audio ---------- */
-  var player = new Audio(), queue = [], activeBtn = null;
+  // gen changes every time a clip starts or audio is stopped, so a late
+  // error from an old clip can never skip the clip that is playing now.
+  var player = new Audio(), queue = [], activeBtn = null, gen = 0;
+  function clearNow() { var now = document.querySelector('.step.now'); if (now) now.classList.remove('now'); }
   function stopAudio() {
-    queue = []; player.pause();
+    gen++; queue = []; player.pause();
     if (activeBtn) activeBtn.classList.remove('playing');
     activeBtn = null;
-    var now = document.querySelector('.step.now'); if (now) now.classList.remove('now');
+    clearNow();
   }
+  function failed(my) { if (my === gen) playNext(); }
   function playNext() {
-    var now = document.querySelector('.step.now'); if (now) now.classList.remove('now');
-    var item = queue.shift();
+    clearNow();
+    var item = queue.shift(), my = ++gen, p;
     if (!item) { if (activeBtn) activeBtn.classList.remove('playing'); activeBtn = null; return; }
     if (item.el) { item.el.classList.add('now'); item.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     player.src = 'audio/' + item.src;
-    player.play().catch(playNext);
+    p = player.play();
+    if (p && p.catch) p.catch(function (e) { if (!e || e.name !== 'AbortError') failed(my); });
   }
   player.onended = playNext;
-  player.onerror = playNext;
+  player.onerror = function () { failed(gen); };
   // list = [{src, el?}] ; tapping the same button again stops it
   function play(list, btn) {
     var same = btn && btn === activeBtn;
