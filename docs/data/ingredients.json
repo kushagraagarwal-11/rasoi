@@ -42,6 +42,15 @@
     {"id": "adrak", "name": "Adrak", "say": "अदरक", "emoji": "🫚", "img": "", "link": "", "staple": true},
     {"id": "hari_mirch", "name": "Hari Mirch", "say": "हरी मिर्च", "emoji": "🌶️", "img": "", "link": "", "staple": true},
     {"id": "hara_dhaniya", "name": "Hara Dhaniya", "say": "हरा धनिया", "emoji": "🌿", "img": "", "link": "", "staple": true},
-    {"id": "nimbu", "name": "Nimbu", "say": "नींबू", "emoji": "🍋", "img": "", "link": "", "staple": true}
+    {"id": "nimbu", "name": "Nimbu", "say": "नींबू", "emoji": "🍋", "img": "", "link": "", "staple": true},
+    {"id": "jeera_powder", "name": "Jeera Powder", "say": "जीरा पाउडर", "emoji": "🟫", "img": "", "link": "", "staple": true},
+    {"id": "kadi_patta", "name": "Kadi Patta", "say": "कड़ी पत्ता", "emoji": "🍃", "img": "", "link": "", "staple": false},
+    {"id": "sabut_lal_mirch", "name": "Sabut Lal Mirch", "say": "साबुत लाल मिर्च", "emoji": "🌶️", "img": "", "link": "", "staple": true},
+    {"id": "oyster_sauce", "name": "Oyster Sauce", "say": "ऑयस्टर सॉस", "emoji": "🍾", "img": "", "link": "", "staple": true},
+    {"id": "ketchup", "name": "Tomato Ketchup", "say": "टमाटर केचप", "emoji": "🥫", "img": "", "link": "", "staple": true},
+    {"id": "chilli_sauce", "name": "Chilli Sauce", "say": "चिली सॉस", "emoji": "🌶️", "img": "", "link": "", "staple": false},
+    {"id": "chaat_masala", "name": "Chaat Masala", "say": "चाट मसाला", "emoji": "🫙", "img": "", "link": "", "staple": true},
+    {"id": "mixed_herbs", "name": "Mixed Herbs", "say": "मिक्स्ड हर्ब्स", "emoji": "🌿", "img": "", "link": "", "staple": false},
+    {"id": "matar", "name": "Matar", "say": "मटर", "emoji": "🫛", "img": "", "link": "", "staple": false}
   ]
 }

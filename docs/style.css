@@ -40,6 +40,8 @@ h2 { font-size: 1.15rem; margin: 20px 0 8px; color: var(--soft); text-transform:
 .step p { margin: 0; flex: 1; font-size: 1.2rem; line-height: 1.45; }
 .prep { background: #e7f5ff; border-left: 6px solid #1c7ed6; }
 
+.src { font-size: .8rem; color: var(--soft); text-align: center; margin: 18px 0 0; }
+.src a { color: var(--soft); }
 .big { display: block; width: 100%; padding: 18px; border-radius: 16px; font-size: 1.3rem; font-weight: 700; color: #fff; background: var(--brand); margin: 14px 0; box-shadow: 0 2px 6px #0003; }
 .send { position: fixed; left: 12px; right: 12px; bottom: 84px; max-width: 616px; margin: 0 auto; background: var(--ok); z-index: 5; width: auto; }
 .send[disabled] { background: #adb5bd; }

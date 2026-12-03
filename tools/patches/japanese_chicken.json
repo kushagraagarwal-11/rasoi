@@ -1,0 +1,125 @@
+{
+  "ingredients": [
+    {"id": "oyster_sauce", "name": "Oyster Sauce", "say": "ऑयस्टर सॉस", "emoji": "🍾", "img": "", "link": "", "staple": true},
+    {"id": "ketchup", "name": "Tomato Ketchup", "say": "टमाटर केचप", "emoji": "🥫", "img": "", "link": "", "staple": true},
+    {"id": "chilli_sauce", "name": "Chilli Sauce", "say": "चिली सॉस", "emoji": "🌶️", "img": "", "link": "", "staple": false},
+    {"id": "chaat_masala", "name": "Chaat Masala", "say": "चाट मसाला", "emoji": "🫙", "img": "", "link": "", "staple": true},
+    {"id": "mixed_herbs", "name": "Mixed Herbs", "say": "मिक्स्ड हर्ब्स", "emoji": "🌿", "img": "", "link": "", "staple": false},
+    {"id": "matar", "name": "Matar", "say": "मटर", "emoji": "🫛", "img": "", "link": "", "staple": false}
+  ],
+  "recipes": [
+    {
+      "id": "katsu_curry", "name": "Katsu Curry", "say": "काट्सू करी", "emoji": "🍛", "time": "1 ghanta",
+      "src": {"name": "RecipeTin Japan + Just One Cookbook + S&B dabba", "url": "https://japan.recipetineats.com/katsu-curry-japanese-curry-rice-with-chicken-cutlet/"},
+      "prep": {"t": "Raat ko chicken freezer se nikal kar fridge mein rakh do.", "s": "रात को चिकन फ़्रीज़र से निकाल कर फ़्रिज में रख दो।"},
+      "ing": [["chicken", "1 bada tukda (270 gram)"], ["sb_curry", "aadha dabba"], ["chawal", "1 katori"], ["pyaz", "2"], ["aloo", "1"], ["gajar", "1 chhoti"], ["anda", "1"], ["maida", "3 badi chammach"], ["panko", "1 katori"], ["namak", "2 chutki"], ["kali_mirch", "1 chutki"], ["tel", "talne ke liye + 2 chhoti chammach"]],
+      "steps": [
+        {"t": "Sabse pehle sada chawal bana lo.", "s": "सबसे पहले सादा चावल बना लो।"},
+        {"t": "Pyaz ke mote lambe tukde kaato. Aloo ke chhote tukde aur gajar ke patle gol tukde kaato.", "s": "प्याज़ के मोटे लंबे टुकड़े काटो। आलू के छोटे टुकड़े और गाजर के पतले गोल टुकड़े काटो।"},
+        {"t": "Pateele mein 1 chhoti chammach tel garam karo. Pyaz 3 minute bhuno, jab tak kinare halke brown hone lagen. Phir aloo aur gajar daal kar 2 minute chalao.", "s": "पतीले में एक छोटी चम्मच तेल गरम करो। प्याज़ तीन मिनट भूनो, जब तक किनारे हल्के ब्राउन होने लगें। फिर आलू और गाजर डाल कर दो मिनट चलाओ।"},
+        {"t": "Dedh katori paani daalo. Ubaal aane par aanch dheemi karke 7 minute pakao, jab tak aloo lagbhag gal jaye.", "s": "डेढ़ कटोरी पानी डालो। उबाल आने पर आँच धीमी करके सात मिनट पकाओ, जब तक आलू लगभग गल जाए।"},
+        {"t": "Gas band karo. Curry ke dabbe ka aadha hissa tod tod kar daalo aur chala kar ghol lo.", "s": "गैस बंद करो। करी के डिब्बे का आधा हिस्सा तोड़ तोड़ कर डालो और चला कर घोल लो।"},
+        {"t": "Dheemi aanch par dhak kar 10 minute pakao. Beech beech mein chalao, nahi to neeche lagegi. Curry gaadhi honi chahiye. Zyada gaadhi ho to thoda paani daalo. Patli ho to dhakkan khol kar pakao.", "s": "धीमी आँच पर ढक कर दस मिनट पकाओ। बीच बीच में चलाओ, नहीं तो नीचे लगेगी। करी गाढ़ी होनी चाहिए। ज़्यादा गाढ़ी हो तो थोड़ा पानी डालो। पतली हो तो ढक्कन खोल कर पकाओ।"},
+        {"t": "Chicken ko beech se kaat kar kitaab ki tarah kholo aur 2 tukde kar lo. Belan se halka peet kar har jagah se barabar patla karo. Dono taraf namak aur kali mirch lagao.", "s": "चिकन को बीच से काट कर किताब की तरह खोलो और दो टुकड़े कर लो। बेलन से हल्का पीट कर हर जगह से बराबर पतला करो। दोनों तरफ़ नमक और काली मिर्च लगाओ।"},
+        {"t": "3 plate lagao. Pehli mein maida. Doosri mein anda aur 1 chhoti chammach tel phet lo. Teesri mein panko.", "s": "तीन प्लेट लगाओ। पहली में मैदा। दूसरी में अंडा और एक छोटी चम्मच तेल फेंट लो। तीसरी में पैंको।"},
+        {"t": "Chicken ko pehle maide mein lapeto aur jhatak do. Phir ande mein dubao. Phir panko mein rakh kar haath se daba daba kar chipkao.", "s": "चिकन को पहले मैदे में लपेटो और झटक दो। फिर अंडे में डुबाओ। फिर पैंको में रख कर हाथ से दबा दबा कर चिपकाओ।"},
+        {"t": "Chhoti kadhai mein 2 ungli gehra tel madhyam aanch par garam karo. Panko ka ek daana daal kar dekho. Chhote bulbule aayen to tel tayaar hai.", "s": "छोटी कड़ाही में दो उँगली गहरा तेल मध्यम आँच पर गरम करो। पैंको का एक दाना डाल कर देखो। छोटे बुलबुले आएँ तो तेल तैयार है।"},
+        {"t": "Ek baar mein ek hi tukda talo. Dedh minute ek taraf, phir palat kar dedh minute doosri taraf. Sunehra hone par nikal lo aur khada karke tel nikalne do.", "s": "एक बार में एक ही टुकड़ा तलो। डेढ़ मिनट एक तरफ़, फिर पलट कर डेढ़ मिनट दूसरी तरफ़। सुनहरा होने पर निकाल लो और खड़ा करके तेल निकलने दो।"},
+        {"t": "Chicken ko lambi patti mein kaat lo. Plate mein ek taraf chawal rakho, us par chicken tikao, aur bagal mein curry daalo. Bacha tel chhan kar rakh lo.", "s": "चिकन को लंबी पट्टी में काट लो। प्लेट में एक तरफ़ चावल रखो, उस पर चिकन टिकाओ, और बग़ल में करी डालो। बचा तेल छान कर रख लो।"}
+      ]
+    },
+    {
+      "id": "sushi", "name": "Sushi Roll (kheera)", "say": "सुशी रोल", "emoji": "🍣", "time": "1 ghanta 15 min",
+      "src": {"name": "Just One Cookbook", "url": "https://www.justonecookbook.com/how-to-make-sushi-rice/"},
+      "ing": [["sushi_chawal", "2 chhoti katori"], ["nori", "4 sheet"], ["kheera", "1"], ["sirka", "4 badi chammach"], ["chini", "2 badi chammach"], ["namak", "aadhi chhoti chammach"], ["soy_sauce", "saath mein dene ke liye"]],
+      "steps": [
+        {"t": "Sushi chawal ko paani mein halke haath se mal kar dho lo. 4 baar paani badlo, jab tak paani lagbhag saaf ho jaye. Chhalni mein paani nikal do.", "s": "सुशी चावल को पानी में हल्के हाथ से मल कर धो लो। चार बार पानी बदलो, जब तक पानी लगभग साफ़ हो जाए। छलनी में पानी निकाल दो।"},
+        {"t": "Pateele mein chawal aur utna hi paani daalo, yaani 2 chhoti katori paani. 20 minute bheegne do.", "s": "पतीले में चावल और उतना ही पानी डालो, यानी दो छोटी कटोरी पानी। बीस मिनट भीगने दो।"},
+        {"t": "Madhyam aanch par dhakkan thoda khula rakh kar ubaal aane do. Phir aanch sabse dheemi karo, dhakkan poora band karo aur 12 minute pakao.", "s": "मध्यम आँच पर ढक्कन थोड़ा खुला रख कर उबाल आने दो। फिर आँच सबसे धीमी करो, ढक्कन पूरा बंद करो और बारह मिनट पकाओ।"},
+        {"t": "Gas band karo. 10 minute dhaka rehne do. Dhakkan mat kholna.", "s": "गैस बंद करो। दस मिनट ढका रहने दो। ढक्कन मत खोलना।"},
+        {"t": "Chhote bartan mein sirka, chini aur namak halka garam karo aur chalao, jab tak chini ghul jaye. Ubaalna nahi hai.", "s": "छोटे बर्तन में सिरका, चीनी और नमक हल्का गरम करो और चलाओ, जब तक चीनी घुल जाए। उबालना नहीं है।"},
+        {"t": "Garam chawal ko badi thali mein phailao. Upar se sirke wala ghol daalo. Chammach ko tirchha rakh kar chawal ko kaat kaat kar palto. Chawal ko masalna ya ghotna nahi hai. Saath mein pankha karo.", "s": "गरम चावल को बड़ी थाली में फैलाओ। ऊपर से सिरके वाला घोल डालो। चम्मच को तिरछा रख कर चावल को काट काट कर पलटो। चावल को मसलना या घोटना नहीं है। साथ में पंखा करो।"},
+        {"t": "Jab chawal chamakdar aur halka gunguna ho jaye, geele kapde se dhak do. Fridge mein mat rakhna.", "s": "जब चावल चमकदार और हल्का गुनगुना हो जाए, गीले कपड़े से ढक दो। फ़्रिज में मत रखना।"},
+        {"t": "Kheere ke kinare kaato. Lambai mein 4 tukde karo, beej nikal do, phir har tukde ko lambai mein aadha karo. 8 lambi patti banengi.", "s": "खीरे के किनारे काटो। लंबाई में चार टुकड़े करो, बीज निकाल दो, फिर हर टुकड़े को लंबाई में आधा करो। आठ लंबी पट्टी बनेंगी।"},
+        {"t": "Nori ki har sheet ko beech se aadha kaat lo. Ek katori mein paani aur 2 chhoti chammach sirka mila kar rakho, haath geele karne ke liye.", "s": "नोरी की हर शीट को बीच से आधा काट लो। एक कटोरी में पानी और दो छोटी चम्मच सिरका मिला कर रखो, हाथ गीले करने के लिए।"},
+        {"t": "Chatai par aadhi nori sheet rakho, chamakdar taraf neeche. Haath geele karo. Mutthi bhar chawal le kar sheet par patla aur barabar phailao. Door wale kinare par 2 ungli jagah khali chhodo.", "s": "चटाई पर आधी नोरी शीट रखो, चमकदार तरफ़ नीचे। हाथ गीले करो। मुट्ठी भर चावल ले कर शीट पर पतला और बराबर फैलाओ। दूर वाले किनारे पर दो उँगली जगह ख़ाली छोड़ो।"},
+        {"t": "Chawal ke beech mein kheere ki ek patti rakho. Chawal zyada mat bharo, nahi to roll phat jayega.", "s": "चावल के बीच में खीरे की एक पट्टी रखो। चावल ज़्यादा मत भरो, नहीं तो रोल फट जाएगा।"},
+        {"t": "Kheere ko ungli se pakad kar chatai ko apni taraf se utha kar ek baar mein roll karo. Chatai ke upar se halka dabao. Phir ek baar aur ghuma kar khali kinara chipka do.", "s": "खीरे को उँगली से पकड़ कर चटाई को अपनी तरफ़ से उठा कर एक बार में रोल करो। चटाई के ऊपर से हल्का दबाओ। फिर एक बार और घुमा कर ख़ाली किनारा चिपका दो।"},
+        {"t": "Chaku geela karo. Roll ko pehle beech se aadha kaato, phir har hisse ke 3 tukde karo. Har baar chaku ponchh kar geela karo. Soy sauce ke saath do.", "s": "चाकू गीला करो। रोल को पहले बीच से आधा काटो, फिर हर हिस्से के तीन टुकड़े करो। हर बार चाकू पोंछ कर गीला करो। सोया सॉस के साथ दो।"}
+      ]
+    },
+    {
+      "id": "fried_rice", "name": "Egg Fried Rice", "say": "एग फ़्राइड राइस", "emoji": "🍚", "time": "20 min",
+      "src": {"name": "RecipeTin Eats", "url": "https://www.recipetineats.com/egg-fried-rice/"},
+      "prep": {"t": "Aaj hi 1 katori chawal bana kar fridge mein rakh do. Fried rice ke liye ek din purana thanda chawal chahiye.", "s": "आज ही एक कटोरी चावल बना कर फ़्रिज में रख दो। फ़्राइड राइस के लिए एक दिन पुराना ठंडा चावल चाहिए।"},
+      "ing": [["chawal", "1 katori (kal ka bana, thanda)"], ["anda", "3"], ["pyaz", "aadha"], ["lehsun", "2 kali"], ["gajar", "1"], ["matar", "1 mutthi"], ["shimla_mirch", "aadhi"], ["hara_pyaz", "3"], ["soy_sauce", "2 chhoti chammach"], ["oyster_sauce", "2 chhoti chammach"], ["kali_mirch", "2 chutki"], ["tel", "1 badi chammach + 1 chhoti chammach"]],
+      "steps": [
+        {"t": "Fridge wala thanda chawal nikalo aur haath se gaanthen tod do. Taza garam chawal mat lena, chipchipa ho jata hai.", "s": "फ़्रिज वाला ठंडा चावल निकालो और हाथ से गाँठें तोड़ दो। ताज़ा गरम चावल मत लेना, चिपचिपा हो जाता है।"},
+        {"t": "Pyaz, lehsun, gajar aur shimla mirch baarik kaat lo. Hara pyaz kaat lo. Ande katori mein phet lo.", "s": "प्याज़, लहसुन, गाजर और शिमला मिर्च बारीक काट लो। हरा प्याज़ काट लो। अंडे कटोरी में फेंट लो।"},
+        {"t": "Chhoti katori mein soy sauce, oyster sauce, 1 badi chammach paani aur kali mirch mila lo.", "s": "छोटी कटोरी में सोया सॉस, ऑयस्टर सॉस, एक बड़ी चम्मच पानी और काली मिर्च मिला लो।"},
+        {"t": "Kadhai ko tez aanch par khoob garam karo. 1 badi chammach tel daalo. Pyaz aur lehsun dedh minute bhuno.", "s": "कड़ाही को तेज़ आँच पर ख़ूब गरम करो। एक बड़ी चम्मच तेल डालो। प्याज़ और लहसुन डेढ़ मिनट भूनो।"},
+        {"t": "Gajar, matar aur shimla mirch daal kar 2 minute bhuno, jab tak inka paani sookh jaye.", "s": "गाजर, मटर और शिमला मिर्च डाल कर दो मिनट भूनो, जब तक इनका पानी सूख जाए।"},
+        {"t": "Chawal aur sauce wala ghol daalo. Tez aanch par dedh minute chalao, jab tak geelapan sookh jaye.", "s": "चावल और सॉस वाला घोल डालो। तेज़ आँच पर डेढ़ मिनट चलाओ, जब तक गीलापन सूख जाए।"},
+        {"t": "Chawal ko kadhai ke ek taraf kar do. Khali jagah par 1 chhoti chammach tel daalo aur ande daal do. Ande ko chala kar poora paka lo.", "s": "चावल को कड़ाही के एक तरफ़ कर दो। ख़ाली जगह पर एक छोटी चम्मच तेल डालो और अंडे डाल दो। अंडे को चला कर पूरा पका लो।"},
+        {"t": "Anda chawal mein mila do. Hara pyaz daalo. Gas band karo aur turant paroso.", "s": "अंडा चावल में मिला दो। हरा प्याज़ डालो। गैस बंद करो और तुरंत परोसो।"}
+      ]
+    },
+    {
+      "id": "chicken_karaage", "name": "Chicken Karaage", "say": "चिकन करागे, जापानी तला हुआ चिकन", "emoji": "🍗", "time": "25 min + 30 min rakhna",
+      "src": {"name": "Just One Cookbook", "url": "https://www.justonecookbook.com/karaage/"},
+      "prep": {"t": "Raat ko chicken freezer se nikal kar fridge mein rakh do.", "s": "रात को चिकन फ़्रीज़र से निकाल कर फ़्रिज में रख दो।"},
+      "ing": [["chicken", "350 gram (thigh wala)"], ["soy_sauce", "1 chhoti chammach"], ["adrak", "thoda sa"], ["lehsun", "1 chhoti kali"], ["namak", "1 chutki"], ["kali_mirch", "1 chutki"], ["cornflour", "1 badi chammach"], ["maida", "1 badi chammach"], ["tel", "talne ke liye"], ["nimbu", "aadha"]],
+      "steps": [
+        {"t": "Chicken ke barabar size ke bade tukde kaato. Namak aur kali mirch lagao.", "s": "चिकन के बराबर साइज़ के बड़े टुकड़े काटो। नमक और काली मिर्च लगाओ।"},
+        {"t": "Adrak aur lehsun ghis lo. Chicken mein soy sauce, adrak aur lehsun haath se mila do. Dhak kar sirf 30 minute fridge mein rakho. Isse zyada der nahi rakhna.", "s": "अदरक और लहसुन घिस लो। चिकन में सोया सॉस, अदरक और लहसुन हाथ से मिला दो। ढक कर सिर्फ़ तीस मिनट फ़्रिज में रखो। इससे ज़्यादा देर नहीं रखना।"},
+        {"t": "Chhoti gehri kadhai mein 2 ungli gehra tel madhyam dheemi aanch par garam karo. Lakdi ki chammach tel mein daalo. Chhote bulbule aayen to tel tayaar hai. Yeh talne wali cheez hai, isliye isme tel zyada lagega.", "s": "छोटी गहरी कड़ाही में दो उँगली गहरा तेल मध्यम धीमी आँच पर गरम करो। लकड़ी की चम्मच तेल में डालो। छोटे बुलबुले आएँ तो तेल तैयार है। यह तलने वाली चीज़ है, इसलिए इसमें तेल ज़्यादा लगेगा।"},
+        {"t": "Har tukde ko pehle maide mein lapet kar jhatak do. Phir cornflour mein lapet kar jhatak do.", "s": "हर टुकड़े को पहले मैदे में लपेट कर झटक दो। फिर कॉर्नफ़्लोर में लपेट कर झटक दो।"},
+        {"t": "Pehli baar talna. Ek baar mein sirf 4 tukde daalo. Dedh minute talo, jab tak halka sunehra ho. Nikal kar jaali par rakh do.", "s": "पहली बार तलना। एक बार में सिर्फ़ चार टुकड़े डालो। डेढ़ मिनट तलो, जब तक हल्का सुनहरा हो। निकाल कर जाली पर रख दो।"},
+        {"t": "Ab aanch thodi tez karo. Doosri baar talna. Wahi tukde dobara daal kar 45 second talo, jab tak gehre sunehre aur kurkure ho jayen. Do baar talne se bahar kurkura aur andar naram rehta hai.", "s": "अब आँच थोड़ी तेज़ करो। दूसरी बार तलना। वही टुकड़े दोबारा डाल कर पैंतालीस सेकंड तलो, जब तक गहरे सुनहरे और कुरकुरे हो जाएँ। दो बार तलने से बाहर कुरकुरा और अंदर नरम रहता है।"},
+        {"t": "Jaali ya kaagaz par nikal lo. Ek tukda kaat kar dekho, andar se gulabi nahi hona chahiye. Nimbu ke saath do. Bacha tel chhan kar rakh lo.", "s": "जाली या काग़ज़ पर निकाल लो। एक टुकड़ा काट कर देखो, अंदर से गुलाबी नहीं होना चाहिए। नींबू के साथ दो। बचा तेल छान कर रख लो।"}
+      ]
+    },
+    {
+      "id": "chicken_dahi", "name": "Chicken Tikka (tave wala)", "say": "तवे वाला चिकन टिक्का", "emoji": "🍗", "time": "15 min + raat bhar rakhna",
+      "src": {"name": "Swasthi's Recipes", "url": "https://www.indianhealthyrecipes.com/chicken-tikka-in-oven/"},
+      "prep": {"t": "Aaj raat hi chicken mein masala aur dahi laga kar fridge mein rakh do. Yeh recipe ka step 1 aur 2 hai.", "s": "आज रात ही चिकन में मसाला और दही लगा कर फ़्रिज में रख दो। यह रेसिपी का पहला और दूसरा स्टेप है।"},
+      "ing": [["chicken", "250 gram"], ["dahi", "4 badi chammach (gaadha)"], ["adrak", "1 tukda"], ["lehsun", "5 kali"], ["lal_mirch", "aadhi chhoti chammach"], ["haldi", "1 chutki"], ["jeera_powder", "2 chutki"], ["dhaniya_powder", "1 chhoti chammach"], ["garam_masala", "aadhi chhoti chammach"], ["chaat_masala", "aadhi chhoti chammach"], ["kali_mirch", "2 chutki"], ["kasuri_methi", "dedh chhoti chammach"], ["nimbu", "aadha"], ["namak", "aadhi chhoti chammach"], ["tel", "dedh chhoti chammach + tave ke liye thoda"]],
+      "steps": [
+        {"t": "Chicken ke chhote tukde kaato. Isme namak, lal mirch, haldi, jeera powder, dhaniya powder, garam masala, chaat masala, kali mirch, masli hui kasuri methi aur nimbu ka ras mila do. 10 minute rakho.", "s": "चिकन के छोटे टुकड़े काटो। इसमें नमक, लाल मिर्च, हल्दी, जीरा पाउडर, धनिया पाउडर, गरम मसाला, चाट मसाला, काली मिर्च, मसली हुई कसूरी मेथी और नींबू का रस मिला दो। दस मिनट रखो।"},
+        {"t": "Adrak aur lehsun pees lo. Chicken mein adrak lehsun, dedh chhoti chammach tel aur gaadha dahi mila do. Dahi patla nahi hona chahiye.", "s": "अदरक और लहसुन पीस लो। चिकन में अदरक लहसुन, डेढ़ छोटी चम्मच तेल और गाढ़ा दही मिला दो। दही पतला नहीं होना चाहिए।"},
+        {"t": "Dhak kar raat bhar fridge mein rakho. Jaldi ho to kam se kam 30 minute rakho.", "s": "ढक कर रात भर फ़्रिज में रखो। जल्दी हो तो कम से कम तीस मिनट रखो।"},
+        {"t": "Tave par halka sa tel laga kar madhyam aanch par garam karo. Chicken ke tukde alag alag rakho. Saare ek saath mat daalo.", "s": "तवे पर हल्का सा तेल लगा कर मध्यम आँच पर गरम करो। चिकन के टुकड़े अलग अलग रखो। सारे एक साथ मत डालो।"},
+        {"t": "5 minute seko. Phir palat kar 5 minute aur seko, jab tak halke kaale daag aa jayen.", "s": "पाँच मिनट सेको। फिर पलट कर पाँच मिनट और सेको, जब तक हल्के काले दाग़ आ जाएँ।"},
+        {"t": "Ek tukda kaat kar dekho. Andar se gulabi nahi hona chahiye. Garam garam do.", "s": "एक टुकड़ा काट कर देखो। अंदर से गुलाबी नहीं होना चाहिए। गरम गरम दो।"}
+      ]
+    },
+    {
+      "id": "chicken_soy", "name": "Chicken - Soy Adrak Lehsun", "say": "सोया अदरक लहसुन चिकन", "emoji": "🍗", "time": "15 min + raat bhar rakhna",
+      "src": {"name": "RecipeTin Eats", "url": "https://www.recipetineats.com/asian-marinated-chicken/"},
+      "prep": {"t": "Aaj raat hi chicken mein sauce wala masala laga kar fridge mein rakh do. Yeh recipe ka step 1 aur 2 hai.", "s": "आज रात ही चिकन में सॉस वाला मसाला लगा कर फ़्रिज में रख दो। यह रेसिपी का पहला और दूसरा स्टेप है।"},
+      "ing": [["chicken", "300 gram"], ["lehsun", "2 kali"], ["adrak", "1 chhota tukda"], ["soy_sauce", "1 badi chammach"], ["ketchup", "1 badi chammach"], ["oyster_sauce", "1 badi chammach"], ["chini", "1 badi chammach"], ["chilli_sauce", "1 chhoti chammach (chaho to)"], ["nimbu", "thoda sa"], ["tel", "1 chhoti chammach"]],
+      "steps": [
+        {"t": "Chicken mota ho to belan se peet kar barabar patla kar lo. Lehsun aur adrak ghis lo.", "s": "चिकन मोटा हो तो बेलन से पीट कर बराबर पतला कर लो। लहसुन और अदरक घिस लो।"},
+        {"t": "Chicken mein lehsun, adrak, soy sauce, ketchup, oyster sauce, chini, chilli sauce aur thoda nimbu mila do. Namak mat daalo, sauce mein namak hota hai.", "s": "चिकन में लहसुन, अदरक, सोया सॉस, केचप, ऑयस्टर सॉस, चीनी, चिली सॉस और थोड़ा नींबू मिला दो। नमक मत डालो, सॉस में नमक होता है।"},
+        {"t": "Dhak kar raat bhar fridge mein rakho. Jaldi ho to kam se kam 1 ghanta rakho.", "s": "ढक कर रात भर फ़्रिज में रखो। जल्दी हो तो कम से कम एक घंटा रखो।"},
+        {"t": "Tave par 1 chhoti chammach tel madhyam tez aanch par garam karo. Aanch poori tez mat karna, is masale mein chini hai jo jaldi jal jati hai.", "s": "तवे पर एक छोटी चम्मच तेल मध्यम तेज़ आँच पर गरम करो। आँच पूरी तेज़ मत करना, इस मसाले में चीनी है जो जल्दी जल जाती है।"},
+        {"t": "Chicken ke tukde alag alag rakho. Har taraf 3 minute seko, jab tak gehra sunehra ho jaye aur andar tak pak jaye.", "s": "चिकन के टुकड़े अलग अलग रखो। हर तरफ़ तीन मिनट सेको, जब तक गहरा सुनहरा हो जाए और अंदर तक पक जाए।"},
+        {"t": "Plate mein nikal kar 3 minute dhak kar rakho. Ek tukda kaat kar dekho, andar se gulabi nahi hona chahiye.", "s": "प्लेट में निकाल कर तीन मिनट ढक कर रखो। एक टुकड़ा काट कर देखो, अंदर से गुलाबी नहीं होना चाहिए।"}
+      ]
+    },
+    {
+      "id": "chicken_nimbu", "name": "Chicken - Nimbu Lehsun Kali Mirch", "say": "नींबू लहसुन काली मिर्च चिकन", "emoji": "🍗", "time": "20 min + 1 ghanta rakhna",
+      "src": {"name": "Wholesome Yum", "url": "https://www.wholesomeyum.com/lemon-garlic-chicken/"},
+      "prep": {"t": "Raat ko chicken freezer se nikal kar fridge mein rakh do.", "s": "रात को चिकन फ़्रीज़र से निकाल कर फ़्रिज में रख दो।"},
+      "ing": [["chicken", "2 tukde (400 gram)"], ["nimbu", "1"], ["lehsun", "2 kali"], ["kali_mirch", "aadhi chhoti chammach (moti kuti)"], ["mixed_herbs", "aadhi chhoti chammach"], ["namak", "aadhi chhoti chammach"], ["hara_dhaniya", "1 badi chammach"], ["tel", "1 badi chammach + 1 chhoti chammach"]],
+      "steps": [
+        {"t": "Chicken mota ho to belan se peet kar barabar patla kar lo. Lehsun baarik kaat lo. Nimbu ka thoda sa peela chhilka ghis lo.", "s": "चिकन मोटा हो तो बेलन से पीट कर बराबर पतला कर लो। लहसुन बारीक काट लो। नींबू का थोड़ा सा पीला छिलका घिस लो।"},
+        {"t": "Katori mein 1 badi chammach tel, 1 badi chammach nimbu ka ras, ghisa chhilka, lehsun, kali mirch, mixed herbs, namak aur kata hara dhaniya mila lo. Ise chicken par achhe se laga do.", "s": "कटोरी में एक बड़ी चम्मच तेल, एक बड़ी चम्मच नींबू का रस, घिसा छिलका, लहसुन, काली मिर्च, मिक्स्ड हर्ब्स, नमक और कटा हरा धनिया मिला लो। इसे चिकन पर अच्छे से लगा दो।"},
+        {"t": "Dhak kar kam se kam 1 ghanta fridge mein rakho. Ek din se zyada mat rakhna, nimbu se chicken gal jata hai.", "s": "ढक कर कम से कम एक घंटा फ़्रिज में रखो। एक दिन से ज़्यादा मत रखना, नींबू से चिकन गल जाता है।"},
+        {"t": "Bhaari tave par 1 chhoti chammach tel madhyam aanch par achhe se garam karo. Chicken ke tukde alag alag rakho.", "s": "भारी तवे पर एक छोटी चम्मच तेल मध्यम आँच पर अच्छे से गरम करो। चिकन के टुकड़े अलग अलग रखो।"},
+        {"t": "Har taraf 5 minute seko, jab tak brown ho jaye. Chicken mota ho to har taraf 2 minute aur seko.", "s": "हर तरफ़ पाँच मिनट सेको, जब तक ब्राउन हो जाए। चिकन मोटा हो तो हर तरफ़ दो मिनट और सेको।"},
+        {"t": "Plate mein nikal kar 5 minute dhak kar rakho. Kaat kar dekho, andar se gulabi nahi hona chahiye.", "s": "प्लेट में निकाल कर पाँच मिनट ढक कर रखो। काट कर देखो, अंदर से गुलाबी नहीं होना चाहिए।"}
+      ]
+    }
+  ]
+}

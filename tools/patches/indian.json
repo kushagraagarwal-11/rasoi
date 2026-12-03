@@ -1,0 +1,132 @@
+{
+  "ingredients": [
+    {"id": "jeera_powder", "name": "Jeera Powder", "say": "जीरा पाउडर", "emoji": "🟫", "img": "", "link": "", "staple": true},
+    {"id": "kadi_patta", "name": "Kadi Patta", "say": "कड़ी पत्ता", "emoji": "🍃", "img": "", "link": "", "staple": false},
+    {"id": "sabut_lal_mirch", "name": "Sabut Lal Mirch", "say": "साबुत लाल मिर्च", "emoji": "🌶️", "img": "", "link": "", "staple": true}
+  ],
+  "recipes": [
+    {
+      "id": "chicken_tikka_masala", "name": "Chicken Tikka Masala", "say": "चिकन टिक्का मसाला", "emoji": "🍲", "time": "45 min + raat bhar rakhna",
+      "src": {"name": "Swasthi's Recipes", "url": "https://www.indianhealthyrecipes.com/chicken-tikka-masala/"},
+      "prep": {"t": "Aaj raat hi chicken mein dahi aur masala laga kar fridge mein rakh do. Yeh recipe ka step 1 aur 2 hai.", "s": "आज रात ही चिकन में दही और मसाला लगा कर फ़्रिज में रख दो। यह रेसिपी का पहला और दूसरा स्टेप है।"},
+      "ing": [["chicken", "250 gram"], ["dahi", "3 badi chammach (gaadha)"], ["adrak", "1 tukda"], ["lehsun", "6 kali"], ["pyaz", "1 chhota"], ["tamatar", "2"], ["hari_mirch", "1"], ["lal_mirch", "aadhi chhoti chammach"], ["garam_masala", "1 chhoti chammach"], ["dhaniya_powder", "dedh chhoti chammach"], ["jeera_powder", "aadhi chhoti chammach"], ["haldi", "1 chutki"], ["kasuri_methi", "dedh chhoti chammach"], ["nimbu", "aadha"], ["chini", "aadhi chhoti chammach"], ["namak", "thoda"], ["malai", "2 badi chammach"], ["tel", "1 badi chammach"], ["hara_dhaniya", "thoda"]],
+      "steps": [
+        {"t": "Chicken ke chhote tukde kaat lo aur kaagaz se sukha lo. Adrak aur lehsun saath mein pees lo.", "s": "चिकन के छोटे टुकड़े काट लो और काग़ज़ से सुखा लो। अदरक और लहसुन साथ में पीस लो।"},
+        {"t": "Chicken mein 3 badi chammach gaadha dahi, 1 chhoti chammach adrak lehsun, 1 chutki haldi, 2 chutki lal mirch, 2 chutki garam masala, 2 chutki dhaniya powder, 1 chutki jeera powder, 2 chutki namak, 1 chhoti chammach nimbu ka ras, 1 chhoti chammach kasuri methi aur 1 chhoti chammach tel mila do.", "s": "चिकन में तीन बड़ी चम्मच गाढ़ा दही, एक छोटी चम्मच अदरक लहसुन, एक चुटकी हल्दी, दो चुटकी लाल मिर्च, दो चुटकी गरम मसाला, दो चुटकी धनिया पाउडर, एक चुटकी जीरा पाउडर, दो चुटकी नमक, एक छोटी चम्मच नींबू का रस, एक छोटी चम्मच कसूरी मेथी और एक छोटी चम्मच तेल मिला दो।"},
+        {"t": "Dhak kar raat bhar fridge mein rakho. Jaldi ho to kam se kam 3 ghante rakho.", "s": "ढक कर रात भर फ़्रिज में रखो। जल्दी हो तो कम से कम तीन घंटे रखो।"},
+        {"t": "Pyaz baarik kaat lo. Tamatar mixer mein pees lo.", "s": "प्याज़ बारीक काट लो। टमाटर मिक्सर में पीस लो।"},
+        {"t": "Kadhai mein 2 chhoti chammach tel garam karo. Pyaz aur 2 chutki namak daalo. 10 minute bhuno, jab tak pyaz gehra sunehra ho jaye. Chipke to thoda paani daal do.", "s": "कड़ाही में दो छोटी चम्मच तेल गरम करो। प्याज़ और दो चुटकी नमक डालो। दस मिनट भूनो, जब तक प्याज़ गहरा सुनहरा हो जाए। चिपके तो थोड़ा पानी डाल दो।"},
+        {"t": "Bacha hua adrak lehsun aur kati hari mirch daal kar 1 minute bhuno.", "s": "बचा हुआ अदरक लहसुन और कटी हरी मिर्च डाल कर एक मिनट भूनो।"},
+        {"t": "Aanch dheemi karo. 2 chutki lal mirch, 1 chhoti chammach dhaniya powder, aadhi chhoti chammach garam masala aur aadhi chhoti chammach jeera powder daal kar jaldi chalao. Masala jalna nahi chahiye.", "s": "आँच धीमी करो। दो चुटकी लाल मिर्च, एक छोटी चम्मच धनिया पाउडर, आधी छोटी चम्मच गरम मसाला और आधी छोटी चम्मच जीरा पाउडर डाल कर जल्दी चलाओ। मसाला जलना नहीं चाहिए।"},
+        {"t": "Pisa tamatar daalo. 8 minute pakao, jab tak masala bahut gaadha ho jaye.", "s": "पिसा टमाटर डालो। आठ मिनट पकाओ, जब तक मसाला बहुत गाढ़ा हो जाए।"},
+        {"t": "Aadhi katori garam paani daalo. Ubaal aane par dhak kar dheemi aanch par 12 minute pakao.", "s": "आधी कटोरी गरम पानी डालो। उबाल आने पर ढक कर धीमी आँच पर बारह मिनट पकाओ।"},
+        {"t": "Jab tak gravy pak rahi hai, garam tave par chicken ke tukde alag alag rakho. Tez aanch par dono taraf 3-3 minute seko. Chicken ko yahan poora nahi pakana hai, nahi to sookha ho jayega.", "s": "जब तक ग्रेवी पक रही है, गरम तवे पर चिकन के टुकड़े अलग अलग रखो। तेज़ आँच पर दोनों तरफ़ तीन तीन मिनट सेको। चिकन को यहाँ पूरा नहीं पकाना है, नहीं तो सूखा हो जाएगा।"},
+        {"t": "Gravy mein chini aur malai daal kar 2 minute pakao.", "s": "ग्रेवी में चीनी और मलाई डाल कर दो मिनट पकाओ।"},
+        {"t": "Chicken aur haath se masli hui bachi kasuri methi daalo. 3 minute pakao, jab tak chicken naram ho jaye. Namak chakh lo. Upar se hara dhaniya daalo.", "s": "चिकन और हाथ से मसली हुई बची कसूरी मेथी डालो। तीन मिनट पकाओ, जब तक चिकन नरम हो जाए। नमक चख लो। ऊपर से हरा धनिया डालो।"}
+      ]
+    },
+    {
+      "id": "rajma", "name": "Rajma", "say": "राजमा", "emoji": "🫘", "time": "50 min",
+      "src": {"name": "Swasthi's Recipes", "url": "https://www.indianhealthyrecipes.com/rajma-recipe-rajma-masala-recipe/"},
+      "prep": {"t": "Raat ko 1 chhoti katori rajma 3 baar dho kar khoob saare paani mein bhigo do.", "s": "रात को एक छोटी कटोरी राजमा तीन बार धो कर ख़ूब सारे पानी में भिगो दो।"},
+      "ing": [["rajma", "1 chhoti katori (100 gram)"], ["pyaz", "1"], ["tamatar", "2"], ["adrak", "1 chhota tukda"], ["lehsun", "3 kali"], ["hari_mirch", "1"], ["jeera", "2 chutki"], ["lal_mirch", "2 chutki"], ["garam_masala", "aadhi chhoti chammach"], ["dhaniya_powder", "1 chhoti chammach"], ["jeera_powder", "aadhi chhoti chammach"], ["haldi", "1 chutki"], ["kasuri_methi", "1 chhoti chammach"], ["namak", "thoda"], ["tel", "1 badi chammach"], ["hara_dhaniya", "thoda"], ["nimbu", "aadha"]],
+      "steps": [
+        {"t": "Raat ka bheega rajma lo. Bhigone wala paani phenk do aur rajma achhe se dho lo.", "s": "रात का भीगा राजमा लो। भिगोने वाला पानी फेंक दो और राजमा अच्छे से धो लो।"},
+        {"t": "Cooker mein rajma aur dedh katori saaf paani daalo. 5 seeti lagao.", "s": "कुकर में राजमा और डेढ़ कटोरी साफ़ पानी डालो। पाँच सीटी लगाओ।"},
+        {"t": "Ek daana ungli se daba kar dekho. Aasani se dab jana chahiye. Na dabe to 2 seeti aur lagao. Kachcha rajma kabhi nahi khana. Cooker ka paani mat phenko.", "s": "एक दाना उँगली से दबा कर देखो। आसानी से दब जाना चाहिए। न दबे तो दो सीटी और लगाओ। कच्चा राजमा कभी नहीं खाना। कुकर का पानी मत फेंको।"},
+        {"t": "Pyaz baarik kaat lo. Tamatar pees lo. Adrak aur lehsun pees lo.", "s": "प्याज़ बारीक काट लो। टमाटर पीस लो। अदरक और लहसुन पीस लो।"},
+        {"t": "Kadhai mein 1 badi chammach tel garam karo. Jeera daalo. Phir pyaz aur hari mirch daal kar madhyam aanch par gehra sunehra karo. Isi se swad aata hai.", "s": "कड़ाही में एक बड़ी चम्मच तेल गरम करो। जीरा डालो। फिर प्याज़ और हरी मिर्च डाल कर मध्यम आँच पर गहरा सुनहरा करो। इसी से स्वाद आता है।"},
+        {"t": "Adrak lehsun daal kar 1 minute bhuno.", "s": "अदरक लहसुन डाल कर एक मिनट भूनो।"},
+        {"t": "Pisa tamatar daal kar 3 minute pakao, jab tak gaadha ho jaye.", "s": "पिसा टमाटर डाल कर तीन मिनट पकाओ, जब तक गाढ़ा हो जाए।"},
+        {"t": "Lal mirch, 2 chutki garam masala, dhaniya powder, jeera powder aur haldi daal kar 2 minute bhuno.", "s": "लाल मिर्च, दो चुटकी गरम मसाला, धनिया पाउडर, जीरा पाउडर और हल्दी डाल कर दो मिनट भूनो।"},
+        {"t": "Rajma uske paani ke saath daalo. Gravy kam lage to thoda garam paani daalo. Dheemi aanch par 12 minute pakao. 1 chammach rajma masal kar mila do, isse gravy gaadhi hogi.", "s": "राजमा उसके पानी के साथ डालो। ग्रेवी कम लगे तो थोड़ा गरम पानी डालो। धीमी आँच पर बारह मिनट पकाओ। एक चम्मच राजमा मसल कर मिला दो, इससे ग्रेवी गाढ़ी होगी।"},
+        {"t": "Namak chakh lo. Bacha garam masala, masli hui kasuri methi aur hara dhaniya daalo. Gas band karo. Upar se nimbu nichod do.", "s": "नमक चख लो। बचा गरम मसाला, मसली हुई कसूरी मेथी और हरा धनिया डालो। गैस बंद करो। ऊपर से नींबू निचोड़ दो।"}
+      ]
+    },
+    {
+      "id": "kadhi", "name": "Kadhi (bina pakode)", "say": "कढ़ी", "emoji": "🍲", "time": "35 min",
+      "src": {"name": "Dassana's Veg Recipes", "url": "https://www.vegrecipesofindia.com/punjabi-kadhi-recipe-punjabi-kadhi-pakora/"},
+      "ing": [["dahi", "1 chhoti katori (khatta)"], ["besan", "3 badi chammach"], ["haldi", "2 chutki"], ["lal_mirch", "2 chutki"], ["garam_masala", "2 chutki"], ["hing", "2 chutki"], ["namak", "aadhi chhoti chammach"], ["jeera", "aadhi chhoti chammach"], ["methi_dana", "4 daane"], ["pyaz", "aadha"], ["adrak", "1 chhota tukda"], ["lehsun", "3 kali"], ["hari_mirch", "1"], ["sabut_lal_mirch", "1"], ["kadi_patta", "4 patte"], ["tel", "2 chhoti chammach"]],
+      "steps": [
+        {"t": "Dahi ko phet lo. Isme besan, haldi, lal mirch, garam masala, 1 chutki hing aur namak mila do. Phir 2 katori paani daal kar achhe se ghol lo. Ek bhi gaanth nahi rehni chahiye.", "s": "दही को फेंट लो। इसमें बेसन, हल्दी, लाल मिर्च, गरम मसाला, एक चुटकी हींग और नमक मिला दो। फिर दो कटोरी पानी डाल कर अच्छे से घोल लो। एक भी गाँठ नहीं रहनी चाहिए।"},
+        {"t": "Pyaz, adrak, lehsun aur hari mirch baarik kaat lo.", "s": "प्याज़, अदरक, लहसुन और हरी मिर्च बारीक काट लो।"},
+        {"t": "Bada pateela lo, kyunki kadhi ubal kar upar aati hai. 2 chhoti chammach tel garam karo. Dheemi aanch par jeera, methi dana aur 1 chutki hing daalo. Jeera chatakne do.", "s": "बड़ा पतीला लो, क्योंकि कढ़ी उबल कर ऊपर आती है। दो छोटी चम्मच तेल गरम करो। धीमी आँच पर जीरा, मेथी दाना और एक चुटकी हींग डालो। जीरा चटकने दो।"},
+        {"t": "Pyaz daal kar 3 minute bhuno. Phir adrak, lehsun aur hari mirch daal kar 1 minute bhuno.", "s": "प्याज़ डाल कर तीन मिनट भूनो। फिर अदरक, लहसुन और हरी मिर्च डाल कर एक मिनट भूनो।"},
+        {"t": "Kadi patta aur sabut lal mirch daal kar 1 minute bhuno.", "s": "कड़ी पत्ता और साबुत लाल मिर्च डाल कर एक मिनट भूनो।"},
+        {"t": "Dahi wala ghol daalo. Madhyam aanch par ubaal aane tak lagataar chalate raho, nahi to neeche lag jayegi.", "s": "दही वाला घोल डालो। मध्यम आँच पर उबाल आने तक लगातार चलाते रहो, नहीं तो नीचे लग जाएगी।"},
+        {"t": "Ubaal aane ke baad dheemi aanch par 7 minute aur pakao. Chakh kar dekho. Kachche besan ka swad aaye to aur pakao. Zyada gaadhi ho to garam paani daal do.", "s": "उबाल आने के बाद धीमी आँच पर सात मिनट और पकाओ। चख कर देखो। कच्चे बेसन का स्वाद आए तो और पकाओ। ज़्यादा गाढ़ी हो तो गरम पानी डाल दो।"},
+        {"t": "Gas band karo. Upar se 1 chutki garam masala daalo.", "s": "गैस बंद करो। ऊपर से एक चुटकी गरम मसाला डालो।"}
+      ]
+    },
+    {
+      "id": "paratha", "name": "Sada Paratha", "say": "सादा पराँठा", "emoji": "🫓", "time": "20 min + 20 min rakhna",
+      "src": {"name": "Swasthi's Recipes", "url": "https://www.indianhealthyrecipes.com/paratha-recipe-plain-paratha/"},
+      "ing": [["atta", "dedh katori (4 paranthe)"], ["namak", "2 chutki"], ["tel", "1 chhoti chammach"], ["ghee", "1 badi chammach, pighla hua"]],
+      "steps": [
+        {"t": "Paraat mein atta, namak aur 1 chhoti chammach tel lo. Thoda thoda gunguna paani daal kar naram atta goondh lo. Atta haath par chipakna nahi chahiye. 3 minute goondho.", "s": "परात में आटा, नमक और एक छोटी चम्मच तेल लो। थोड़ा थोड़ा गुनगुना पानी डाल कर नरम आटा गूँध लो। आटा हाथ पर चिपकना नहीं चाहिए। तीन मिनट गूँधो।"},
+        {"t": "Aate ko dhak kar 20 minute rakh do. Phir 4 loi bana lo.", "s": "आटे को ढक कर बीस मिनट रख दो। फिर चार लोई बना लो।"},
+        {"t": "Ek loi ki chhoti roti belo. Us par thoda sa pighla ghee phailao aur 2 chutki sookha atta chhidko. Aadha mod do. Phir thoda ghee aur 1 chutki atta laga kar dobara mod do. Tikona ban jayega.", "s": "एक लोई की छोटी रोटी बेलो। उस पर थोड़ा सा पिघला घी फैलाओ और दो चुटकी सूखा आटा छिड़को। आधा मोड़ दो। फिर थोड़ा घी और एक चुटकी आटा लगा कर दोबारा मोड़ दो। तिकोना बन जाएगा।"},
+        {"t": "Halka sookha atta laga kar tikone ko barabar bel lo. Sookha atta zyada mat lagao, nahi to paratha sakht ho jayega.", "s": "हल्का सूखा आटा लगा कर तिकोने को बराबर बेल लो। सूखा आटा ज़्यादा मत लगाओ, नहीं तो पराँठा सख़्त हो जाएगा।"},
+        {"t": "Tava madhyam garam karo. Paratha daalo. Jab upar bulbule dikhen, lagbhag 1 minute mein, palat do aur upar bahut thoda ghee lagao.", "s": "तवा मध्यम गरम करो। पराँठा डालो। जब ऊपर बुलबुले दिखें, लगभग एक मिनट में, पलट दो और ऊपर बहुत थोड़ा घी लगाओ।"},
+        {"t": "Jab phoolne lage to phir palto aur thoda ghee lagao. Palte se halka dabao, kinare bhi dabao. Halke brown daag aane tak seko.", "s": "जब फूलने लगे तो फिर पलटो और थोड़ा घी लगाओ। पलटे से हल्का दबाओ, किनारे भी दबाओ। हल्के ब्राउन दाग़ आने तक सेको।"},
+        {"t": "Paranthe kapde wale dabbe mein rakho, taaki naram rahen.", "s": "पराँठे कपड़े वाले डब्बे में रखो, ताकि नरम रहें।"}
+      ]
+    },
+    {
+      "id": "aloo_paratha", "name": "Aloo Paratha", "say": "आलू पराँठा", "emoji": "🥔", "time": "45 min",
+      "src": {"name": "Swasthi's Recipes", "url": "https://www.indianhealthyrecipes.com/aloo-paratha/"},
+      "ing": [["atta", "sawa katori (4 paranthe)"], ["aloo", "2 (purane wale)"], ["hari_mirch", "1 chhoti"], ["adrak", "thoda sa"], ["hara_dhaniya", "1 badi chammach"], ["garam_masala", "2 chutki"], ["lal_mirch", "2 chutki"], ["dhaniya_powder", "aadhi chhoti chammach"], ["kasuri_methi", "aadhi chhoti chammach"], ["nimbu", "aadha"], ["namak", "thoda"], ["ghee", "1 badi chammach"], ["dahi", "saath mein dene ke liye"]],
+      "steps": [
+        {"t": "Aloo cooker mein 3 seeti laga kar ubaal lo. Aloo galna chahiye par ghulna nahi chahiye. Garam garam chheel lo.", "s": "आलू कुकर में तीन सीटी लगा कर उबाल लो। आलू गलना चाहिए पर घुलना नहीं चाहिए। गरम गरम छील लो।"},
+        {"t": "Aate mein 1 chutki namak daalo. Thoda thoda paani daal kar naram atta goondh lo. Dhak kar rakh do.", "s": "आटे में एक चुटकी नमक डालो। थोड़ा थोड़ा पानी डाल कर नरम आटा गूँध लो। ढक कर रख दो।"},
+        {"t": "Aloo ko kaddukas kar lo ya achhe se masal lo. Ek bhi gaanth nahi rehni chahiye, nahi to paratha phat jayega.", "s": "आलू को कद्दूकस कर लो या अच्छे से मसल लो। एक भी गाँठ नहीं रहनी चाहिए, नहीं तो पराँठा फट जाएगा।"},
+        {"t": "Aloo mein baarik kati hari mirch, adrak, hara dhaniya, garam masala, lal mirch, dhaniya powder, masli kasuri methi, nimbu ka ras aur namak halke haath se mila do. Chakh kar dekho.", "s": "आलू में बारीक कटी हरी मिर्च, अदरक, हरा धनिया, गरम मसाला, लाल मिर्च, धनिया पाउडर, मसली कसूरी मेथी, नींबू का रस और नमक हल्के हाथ से मिला दो। चख कर देखो।"},
+        {"t": "Aate ki 4 loi aur aloo ke 4 gole bana lo.", "s": "आटे की चार लोई और आलू के चार गोले बना लो।"},
+        {"t": "Ek loi ki chhoti roti belo. Beech mein aloo ka gola rakho. Kinare upar la kar katori jaisa band kar do aur chutki se chipka do.", "s": "एक लोई की छोटी रोटी बेलो। बीच में आलू का गोला रखो। किनारे ऊपर ला कर कटोरी जैसा बंद कर दो और चुटकी से चिपका दो।"},
+        {"t": "Sookha atta laga kar pehle haath se dabao, taaki aloo barabar phail jaye. Phir band wali taraf neeche rakh kar halke haath se belo.", "s": "सूखा आटा लगा कर पहले हाथ से दबाओ, ताकि आलू बराबर फैल जाए। फिर बंद वाली तरफ़ नीचे रख कर हल्के हाथ से बेलो।"},
+        {"t": "Tava tez garam karo. Paratha daalo. Dheemi aanch par mat sekna, paratha sakht ho jata hai. Bulbule aane par palat do.", "s": "तवा तेज़ गरम करो। पराँठा डालो। धीमी आँच पर मत सेकना, पराँठा सख़्त हो जाता है। बुलबुले आने पर पलट दो।"},
+        {"t": "Dono taraf daag aane ke baad dono taraf aadhi chhoti chammach ghee lagao. Kinare dabao. Sunehre daag aane tak seko. Dahi ke saath do.", "s": "दोनों तरफ़ दाग़ आने के बाद दोनों तरफ़ आधी छोटी चम्मच घी लगाओ। किनारे दबाओ। सुनहरे दाग़ आने तक सेको। दही के साथ दो।"}
+      ]
+    },
+    {
+      "id": "egg_bhurji", "name": "Egg Bhurji", "say": "अंडा भुर्जी", "emoji": "🍳", "time": "15 min",
+      "src": {"name": "Swasthi's Recipes", "url": "https://www.indianhealthyrecipes.com/egg-bhurji-andhra-egg-porutu/"},
+      "ing": [["anda", "4"], ["pyaz", "1"], ["tamatar", "1 chhota"], ["hari_mirch", "1"], ["adrak", "1 chhota tukda"], ["lehsun", "3 kali"], ["jeera", "aadhi chhoti chammach"], ["haldi", "1 chutki"], ["garam_masala", "1 chhoti chammach se thoda kam"], ["lal_mirch", "aadhi chhoti chammach"], ["namak", "thoda"], ["tel", "1 badi chammach"], ["hara_dhaniya", "thoda"]],
+      "steps": [
+        {"t": "Katori mein ande todo. Namak aur haldi daal kar jhaag aane tak phet lo.", "s": "कटोरी में अंडे तोड़ो। नमक और हल्दी डाल कर झाग आने तक फेंट लो।"},
+        {"t": "Pyaz, tamatar aur hari mirch baarik kaat lo. Adrak aur lehsun pees lo.", "s": "प्याज़, टमाटर और हरी मिर्च बारीक काट लो। अदरक और लहसुन पीस लो।"},
+        {"t": "Kadhai mein 1 badi chammach tel garam karo. Jeera daalo. Chatakne par pyaz aur hari mirch daal kar sunehra karo.", "s": "कड़ाही में एक बड़ी चम्मच तेल गरम करो। जीरा डालो। चटकने पर प्याज़ और हरी मिर्च डाल कर सुनहरा करो।"},
+        {"t": "Adrak lehsun daal kar 1 minute bhuno.", "s": "अदरक लहसुन डाल कर एक मिनट भूनो।"},
+        {"t": "Tamatar daalo aur tab tak pakao jab tak poora gal jaye. Tamatar kachcha raha to ande ki mehak aayegi.", "s": "टमाटर डालो और तब तक पकाओ जब तक पूरा गल जाए। टमाटर कच्चा रहा तो अंडे की महक आएगी।"},
+        {"t": "Ande daalo. Chalate raho aur todte raho.", "s": "अंडे डालो। चलाते रहो और तोड़ते रहो।"},
+        {"t": "Jab anda naram pak jaye, garam masala aur lal mirch daalo. 2 minute aur chalao.", "s": "जब अंडा नरम पक जाए, गरम मसाला और लाल मिर्च डालो। दो मिनट और चलाओ।"},
+        {"t": "Namak chakh lo. Gas band karo. Upar se hara dhaniya daalo.", "s": "नमक चख लो। गैस बंद करो। ऊपर से हरा धनिया डालो।"}
+      ]
+    },
+    {
+      "id": "chawal", "name": "Sada Chawal", "say": "सादा चावल", "emoji": "🍚", "time": "40 min",
+      "src": {"name": "Swasthi's Recipes", "url": "https://www.indianhealthyrecipes.com/basmati-rice/"},
+      "ing": [["chawal", "1 katori"]],
+      "steps": [
+        {"t": "Chawal 3 baar dho lo. 15 minute paani mein bhigo do. Phir saara paani nikal do.", "s": "चावल तीन बार धो लो। पंद्रह मिनट पानी में भिगो दो। फिर सारा पानी निकाल दो।"},
+        {"t": "Pateele mein 2 katori paani tez aanch par ubaal lo.", "s": "पतीले में दो कटोरी पानी तेज़ आँच पर उबाल लो।"},
+        {"t": "Chawal daalo. Dobara ubaal aane do.", "s": "चावल डालो। दोबारा उबाल आने दो।"},
+        {"t": "Aanch sabse dheemi karo aur dhak do. 10 minute pakao, jab tak saara paani sookh jaye. Beech mein chalana nahi hai.", "s": "आँच सबसे धीमी करो और ढक दो। दस मिनट पकाओ, जब तक सारा पानी सूख जाए। बीच में चलाना नहीं है।"},
+        {"t": "Gas band karo. 10 minute dhaka rehne do. Phir halke haath se khol do.", "s": "गैस बंद करो। दस मिनट ढका रहने दो। फिर हल्के हाथ से खोल दो।"}
+      ]
+    },
+    {
+      "id": "roti", "name": "Roti (Phulka)", "say": "रोटी", "emoji": "🫓", "time": "20 min + 30 min rakhna",
+      "src": {"name": "Dassana's Veg Recipes", "url": "https://www.vegrecipesofindia.com/rotis-made-from-whole-wheat-flour/"},
+      "ing": [["atta", "dedh katori (6 roti)"], ["ghee", "chaho to, bahut thoda"]],
+      "steps": [
+        {"t": "Paraat mein atta lo. Thoda thoda paani daal kar achhe se goondho. Atta naram ho, na chipchipa na sakht.", "s": "परात में आटा लो। थोड़ा थोड़ा पानी डाल कर अच्छे से गूँधो। आटा नरम हो, न चिपचिपा न सख़्त।"},
+        {"t": "Atta dhak kar 30 minute rakh do.", "s": "आटा ढक कर तीस मिनट रख दो।"},
+        {"t": "Loi bana kar patli, gol aur barabar roti belo. Sookha atta kam se kam lagao.", "s": "लोई बना कर पतली, गोल और बराबर रोटी बेलो। सूखा आटा कम से कम लगाओ।"},
+        {"t": "Tava tez garam karo. Roti daalo. Pehli taraf bas thoda sa seko aur palat do. Doosri taraf brown daag aane tak seko.", "s": "तवा तेज़ गरम करो। रोटी डालो। पहली तरफ़ बस थोड़ा सा सेको और पलट दो। दूसरी तरफ़ ब्राउन दाग़ आने तक सेको।"},
+        {"t": "Chimte se roti ko seedhi aanch par rakho, kam siki taraf neeche. Roti phool jayegi. Turant palat kar hata lo. Zyada sekogi to kadak ho jayegi.", "s": "चिमटे से रोटी को सीधी आँच पर रखो, कम सिकी तरफ़ नीचे। रोटी फूल जाएगी। तुरंत पलट कर हटा लो। ज़्यादा सेकोगी तो कड़क हो जाएगी।"},
+        {"t": "Roti dabbe mein dhak kar rakho. Ghee lagana ho to bahut halka lagao.", "s": "रोटी डब्बे में ढक कर रखो। घी लगाना हो तो बहुत हल्का लगाओ।"}
+      ]
+    }
+  ]
+}

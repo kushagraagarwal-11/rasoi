@@ -176,7 +176,8 @@
       '<h2>🧺 Saaman (dabao to naam sunai dega)</h2><div class="tiles">' + r.ing.map(function (x) { return tile(x[0], x[1], false); }).join('') + '</div>' +
       '<h2>👩‍🍳 Kaise banana hai</h2>' + r.steps.map(function (s, i) {
         return '<div class="step" id="s' + (i + 1) + '"><span class="n">' + (i + 1) + '</span><p>' + esc(s.t) + '</p><button class="spk" data-src="r/' + id + '_' + (i + 1) + '.mp3">🔊</button></div>';
-      }).join('');
+      }).join('') +
+      (r.src ? '<p class="src">Tareeka: <a href="' + esc(r.src.url) + '" target="_blank" rel="noopener">' + esc(r.src.name) + '</a> (2 log aur kam tel ke liye badla hua)</p>' : '');
   }
 
   /* ---------- router + events ---------- */
