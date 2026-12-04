@@ -1,25 +1,26 @@
 {
-  "_help": "plan = pack planner (see below). dates = kisi ek din ka badlav (YYYY-MM-DD) + note. sheet_csv = Google Sheet ka published CSV link (columns: date, meal, dish, note); sheet ki rows sabse upar chalti hain. Order: sheet > dates > plan > weekly.",
-  "_plan_help": "batches = jo pack kharida (protein: breast / keema / prawn, start = pehla din, kg). portion_g = ek baar ka chicken. Har pake din 1 packet aur rotation ki agli dish lagti hai. skips = woh din jab kuch nahi bana: us din packet nahi ghat-ta, wahi dish agle din aa jati hai. other = baaki meals, roz badalte hain.",
-  "sheet_csv": "",
+  "_help": "backend_url = Apps Script web app link (tools/backend.gs). Khali ho to badlav sirf usi phone par rehte hain. state = shuruaati stock, jab tak backend nahi juda. Roz ke badlav (stock, khana badalna, nahi bana, note) Malik wale page se hote hain, is file se nahi.",
+  "backend_url": "",
   "meals": [
     {"id": "nashta", "name": "Nashta", "emoji": "🌅"},
     {"id": "lunch", "name": "Lunch", "emoji": "☀️"},
     {"id": "dinner", "name": "Dinner", "emoji": "🌙"}
   ],
-  "_shifts_help": "Cook do baar aati hai. meals = us baar kya banta hai. after = banane ke baad ka kaam (jaise lunch pack karna); t = screen par, s = audio ke liye Hindi. Neeche wali line SAMPLE hai.",
+  "_shifts_help": "Cook do baar aati hai. until = is time (India) tak yahi shift dikhegi. meals = us baar kya banta hai. after = banane ke baad ka kaam; t = screen par, s = audio ke liye Hindi. after wali line SAMPLE hai.",
   "shifts": [
-    {"id": "subah", "name": "Subah ka kaam", "emoji": "🌅", "meals": ["nashta", "lunch"],
+    {"id": "subah", "name": "Subah ka kaam", "emoji": "🌅", "until": "14:00", "meals": ["nashta", "lunch"],
      "after": [{"t": "Lunch thanda hone par dabbe mein band karke rakh do.", "s": "लंच ठंडा होने पर डब्बे में बंद करके रख दो।"}]},
     {"id": "shaam", "name": "Shaam ka kaam", "emoji": "🌙", "meals": ["dinner"], "after": []}
   ],
+  "state": {
+    "stock": [{"id": "seed", "protein": "breast", "where": "freezer", "portions": 8, "added": "2026-12-04"}],
+    "days": {},
+    "ticks": {}
+  },
+  "_plan_help": "protein_meal = kis meal mein chicken/prawn banta hai. Har pake din 1 packet aur us protein ki rotation ki agli dish lagti hai. other = baaki meals, roz badalte hain.",
   "plan": {
     "protein_meal": "dinner",
     "portion_g": 250,
-    "batches": [
-      {"protein": "breast", "start": "2026-12-04", "kg": 2}
-    ],
-    "skips": [],
     "rotation": {
       "breast": [
         ["chicken_dahi", "roti"],
@@ -75,7 +76,5 @@
         ["egg_bhurji", "paratha"]
       ]
     }
-  },
-  "weekly": {},
-  "dates": {}
+  }
 }

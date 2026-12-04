@@ -1,0 +1,103 @@
+// Workflow tests: run the real docs/app.js in a stubbed browser and read what each screen shows.
+// Run:  node tools/test_workflows.js
+const fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '..', 'docs');
+const src = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const realNow = Date.now;
+const SEED = { stock: [{ id: 'seed', protein: 'breast', where: 'freezer', portions: 8, added: '2026-12-04' }], days: {}, ticks: {}, holidays: {} };
+
+// dayTime = 'D HH:MM' in India time, December 2026
+async function show(dayTime, state, hash) {
+  const [d, hm] = dayTime.split(' '), app = { innerHTML: '', addEventListener() {} }, mem = { rasoi_state: JSON.stringify(state) };
+  global.document = { getElementById: () => app, querySelectorAll: () => [], querySelector: () => null };
+  global.window = { addEventListener() {}, scrollTo() {} };
+  global.location = { hash: hash || '' };
+  global.localStorage = { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = v; } };
+  global.Audio = class { pause() {} play() { return Promise.resolve(); } };
+  global.fetch = u => Promise.resolve({ json: () => Promise.resolve(JSON.parse(fs.readFileSync(path.join(root, u), 'utf8'))) });
+  Date.now = () => Date.parse(`2026-12-${d.padStart(2, '0')}T${hm}:00+05:30`);
+  new Function(src)();
+  await new Promise(r => setTimeout(r, 20));
+  Date.now = realNow;
+  return app.innerHTML.replace(/<h[123]>/g, '\n## ').replace(/<div class="(?:step prep|empty|pack[^"]*|orow)">/g, '\n * ')
+    .replace(/<a class="dish"[^>]*>.*?<b>(.*?)<\/b>.*?<\/a>/g, '\n [$1]').replace(/<[^>]+>/g, ' ').replace(/🔊|✓/g, '').replace(/[ \t]+/g, ' ');
+}
+const clone = o => JSON.parse(JSON.stringify(o));
+let fails = 0;
+function check(name, text, must, mustNot) {
+  const bad = (must || []).filter(m => !text.includes(m)).map(m => 'missing: ' + m).concat((mustNot || []).filter(m => text.includes(m)).map(m => 'should not show: ' + m));
+  console.log((bad.length ? 'FAIL ' : 'ok   ') + name + (bad.length ? '\n     ' + bad.join('\n     ') : ''));
+  if (bad.length) { fails++; console.log(text); }
+}
+
+(async () => {
+  let s, t;
+
+  // 1. Normal day. Morning shows only the morning visit, with tonight's prep first.
+  t = await show('4 10:00', clone(SEED));
+  check('morning shows morning only, with prep for tonight', t,
+    ['Subah ka kaam', 'Shaam ke chicken ka packet fridge mein hona chahiye', 'dahi ko patle kapde', 'Besan Chilla', 'Chana Masala', 'Lunch thanda hone par'],
+    ['[Chicken Tikka (tave wala)]', 'Jaane se pehle']);
+  t = await show('4 18:00', clone(SEED));
+  check('evening shows dinner and tomorrow prep', t,
+    ['Shaam ka kaam', '[Chicken Tikka (tave wala)]', 'Jaane se pehle', 'Kal ke liye chicken ka 1 packet freezer se', 'Kal ka saaman dekh lo', 'freezer mein 8 packet'],
+    ['Besan Chilla']);
+
+  // 2. "Nothing was cooked" on the 5th: same dish moves to the 6th, the thawed packet is reused, no second thaw.
+  s = clone(SEED); s.days['2026-12-05'] = { skip: true, thawed: true };
+  t = await show('5 18:00', s);
+  check('not cooked: evening of that day asks for no new thaw', t, ['khana nahi banana'], ['Kal ke liye chicken ka 1 packet freezer se', '[Katsu Curry (air fryer)]']);
+  t = await show('6 18:00', s);
+  check('not cooked: dish and packet carry to next day', t, ['[Katsu Curry (air fryer)]', 'freezer mein 6 packet, fridge mein 1 packet']);
+
+  // 3. Last-minute swap of dinner to a vegetarian dish on the 5th: packet waits, katsu comes on the 6th.
+  s = clone(SEED); s.days['2026-12-05'] = { meals: { dinner: ['aloo_matar', 'roti'] }, thawed: true };
+  t = await show('5 18:00', s);
+  check('swap to veg: shows new dish, no new thaw', t, ['[Aloo Matar]'], ['[Katsu Curry (air fryer)]', 'Kal ke liye chicken ka 1 packet freezer se']);
+  t = await show('6 18:00', s);
+  check('swap to veg: planned dish comes next day', t, ['[Katsu Curry (air fryer)]']);
+
+  // 4. Dinner ordered from outside on the 5th.
+  s = clone(SEED); s.days['2026-12-05'] = { meals: { dinner: [] }, thawed: true };
+  t = await show('5 18:00', s);
+  check('meal ordered in: nothing to cook that visit', t, ['Is time khana nahi banana hai'], ['[Katsu Curry (air fryer)]']);
+
+  // 5. Fresh keema from a delivery app lands in the fridge on the 5th: used first, no thaw, then the breast pack resumes.
+  s = clone(SEED); s.stock.push({ id: 'b1', protein: 'keema', where: 'fridge', portions: 1, added: '2026-12-05' });
+  t = await show('5 10:00', s);
+  check('fridge keema: tonight becomes a keema dish, morning check says keema', t, ['Shaam ke keema ka packet fridge mein'], ['Shaam ke chicken ka packet']);
+  t = await show('5 18:00', s);
+  check('fridge keema: dinner is keema; thaw chicken for tomorrow', t, ['[Chicken Keema]', 'Kal ke liye chicken ka 1 packet freezer se']);
+  t = await show('6 18:00', s);
+  check('fridge keema: breast rotation resumes where it left off', t, ['[Katsu Curry (air fryer)]']);
+
+  // 6. Cook on leave on the 5th (marked in advance): nothing shown, nothing thawed for it, rotation continues on the 6th.
+  s = clone(SEED); s.holidays['2026-12-05'] = { k: 'full', thawed: false };
+  t = await show('4 18:00', s);
+  check('leave tomorrow: no thaw tonight', t, ['[Chicken Tikka (tave wala)]'], ['Kal ke liye chicken ka 1 packet freezer se']);
+  t = await show('5 10:00', s);
+  check('leave: her screen says chhutti', t, ['Is time aapki chhutti hai'], ['Dosa']);
+  t = await show('6 10:00', s);
+  check('back from leave: morning check covers the packet not thawed last night', t, ['Agar abhi freezer mein hai, to abhi nikal kar fridge mein rakh do']);
+  t = await show('6 18:00', s);
+  check('back from leave: rotation continues', t, ['[Katsu Curry (air fryer)]', 'freezer mein 7 packet']);
+
+  // 7. Half-day leave (evening of the 5th): morning works, dinner is not cooked.
+  s = clone(SEED); s.holidays['2026-12-05'] = { k: 'shaam', thawed: false };
+  t = await show('5 10:00', s);
+  check('evening leave: morning still cooks, no prep for a dinner that will not happen', t, ['Dosa'], ['Shaam ke chicken ka packet']);
+
+  // 8. Owner page: warning when soaking falls in a visit she is away for (rajma lunch on the 8th, leave on the evening of the 7th).
+  s = clone(SEED); s.holidays['2026-12-07'] = { k: 'shaam', thawed: false };
+  t = await show('7 10:00', s, '#/malik');
+  check('owner warned about prep that cannot happen', t, ['mein chhutti hai, isliye yeh kaam nahi ho payega', 'Rajma bhigo do'], []);
+  check('owner page shows plan, stock, leave tracker', t, ['Aaj', 'Kal', 'Saaman aaya', 'Abhi kya rakha hai', 'Cook ki chhutti', 'Is mahine: 0.5 din']);
+
+  // 9. Ticks show on the owner page.
+  s = clone(SEED); s.ticks['2026-12-04'] = { 'subah|d:besan_chilla': 1 };
+  t = await show('4 12:00', s, '#/malik');
+  check('owner sees what she ticked', t, ['✅ Besan Chilla', '⬜ Chana Masala']);
+
+  console.log(fails ? `\n${fails} FAILED` : '\nall workflow tests passed');
+  process.exit(fails ? 1 : 0);
+})();
