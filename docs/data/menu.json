@@ -1,19 +1,55 @@
 {
-  "_help": "weekly = har hafte ka default menu (SAMPLE, badal do). dates = kisi ek din ka badlav (YYYY-MM-DD), yeh weekly ke upar chalta hai; note = us din ka note. sheet_csv = Google Sheet ka published CSV link (columns: date, meal, dish, note); bhara ho to sheet ki rows sabse upar chalti hain.",
+  "_help": "plan = pack planner (see below). dates = kisi ek din ka badlav (YYYY-MM-DD) + note. sheet_csv = Google Sheet ka published CSV link (columns: date, meal, dish, note); sheet ki rows sabse upar chalti hain. Order: sheet > dates > plan > weekly.",
+  "_plan_help": "batches = jo pack kharida (protein: breast / keema / prawn, start = pehla din, kg). portion_g = ek baar ka chicken. Har pake din 1 packet aur rotation ki agli dish lagti hai. skips = woh din jab kuch nahi bana: us din packet nahi ghat-ta, wahi dish agle din aa jati hai. other = baaki meals, roz badalte hain.",
   "sheet_csv": "",
   "meals": [
     {"id": "nashta", "name": "Nashta", "emoji": "🌅"},
     {"id": "lunch", "name": "Lunch", "emoji": "☀️"},
     {"id": "dinner", "name": "Dinner", "emoji": "🌙"}
   ],
-  "weekly": {
-    "mon": {"nashta": ["egg_bhurji", "roti"], "lunch": ["fried_rice"], "dinner": ["chicken_dahi", "roti"]},
-    "tue": {"nashta": ["egg_bhurji", "roti"], "lunch": ["chicken_soy", "chawal"], "dinner": ["katsu_curry"]},
-    "wed": {"nashta": ["egg_bhurji", "roti"], "lunch": ["fried_rice"], "dinner": ["chicken_tikka_masala", "roti"]},
-    "thu": {"nashta": ["egg_bhurji", "roti"], "lunch": ["chicken_nimbu", "chawal"], "dinner": ["sushi"]},
-    "fri": {"nashta": ["egg_bhurji", "roti"], "lunch": ["fried_rice"], "dinner": ["katsu_curry"]},
-    "sat": {"nashta": ["egg_bhurji", "roti"], "lunch": ["chicken_dahi", "roti"], "dinner": ["chicken_tikka_masala", "chawal"]},
-    "sun": {"nashta": ["egg_bhurji", "roti"], "lunch": ["sushi"], "dinner": ["chicken_soy", "fried_rice"]}
+  "plan": {
+    "protein_meal": "dinner",
+    "portion_g": 250,
+    "batches": [
+      {"protein": "breast", "start": "2026-12-04", "kg": 2}
+    ],
+    "skips": [],
+    "rotation": {
+      "breast": [
+        ["chicken_dahi", "roti"],
+        ["katsu_curry"],
+        ["chicken_soy", "chawal"],
+        ["chicken_tikka_masala", "roti"],
+        ["chicken_nimbu", "chawal"],
+        ["chicken_karaage", "fried_rice"]
+      ],
+      "keema": [
+        ["chicken_keema", "roti"],
+        ["soboro_don"],
+        ["seekh_kabab", "paratha"],
+        ["chicken_meatballs", "chawal"]
+      ],
+      "prawn": []
+    },
+    "other": {
+      "nashta": [
+        ["egg_bhurji", "roti"],
+        ["aloo_paratha"],
+        ["egg_bhurji", "paratha"]
+      ],
+      "lunch": [
+        ["rajma", "chawal"],
+        ["kadhi", "chawal"],
+        ["fried_rice"],
+        ["sushi"]
+      ],
+      "dinner": [
+        ["egg_bhurji", "paratha"],
+        ["rajma", "roti"],
+        ["aloo_paratha"]
+      ]
+    }
   },
+  "weekly": {},
   "dates": {}
 }

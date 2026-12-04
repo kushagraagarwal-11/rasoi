@@ -52,9 +52,42 @@
       return out;
     }
     var dated = (D.menu.dates || {})[day.iso] || {}, week = (D.menu.weekly || {})[day.dow] || {};
-    D.menu.meals.forEach(function (m) { out.meals[m.id] = dated[m.id] || week[m.id] || []; });
+    var plan = planFor(day) || { meals: {} };
+    D.menu.meals.forEach(function (m) { out.meals[m.id] = dated[m.id] || plan.meals[m.id] || week[m.id] || []; });
     out.note = dated.note || '';
+    out.pack = plan.pack || null;
     return out;
+  }
+
+  /* ---------- pack planner ----------
+     The owner buys one protein at a time (e.g. 2 kg breast). The pack is cut into
+     portions; each cooked day uses one portion and the next dish in that protein's
+     list. A day listed in plan.skips ("nothing was cooked") uses no portion, so the
+     same dish simply moves to the next day. Other meals rotate by calendar day. */
+  function dayNum(iso) { return Math.round(Date.parse(iso + 'T00:00:00Z') / 86400000); }
+  function isoOf(n) { return new Date(n * 86400000).toISOString().slice(0, 10); }
+  function planFor(day) {
+    var P = D.menu.plan; if (!P) return null;
+    var out = { meals: {}, pack: null }, n = dayNum(day.iso), skips = P.skips || [], b = null;
+    Object.keys(P.other || {}).forEach(function (meal) {
+      var list = P.other[meal];
+      if (list && list.length) out.meals[meal] = list[n % list.length];
+    });
+    (P.batches || []).forEach(function (x) { if (x.start <= day.iso && (!b || x.start > b.start)) b = x; });
+    if (!b) return out;
+    var total = Math.floor(b.kg * 1000 / (P.portion_g || 250)), used = 0, rot = (P.rotation || {})[b.protein] || [];
+    for (var d = dayNum(b.start); d < n; d++) if (skips.indexOf(isoOf(d)) < 0) used++;
+    out.pack = { protein: b.protein, total: total, left: Math.max(0, total - used) };
+    if (used < total && rot.length) out.meals[P.protein_meal || 'dinner'] = rot[(used + (b.offset || 0)) % rot.length];
+    return out;
+  }
+  var PROTEIN = { breast: 'Chicken breast', keema: 'Chicken keema', prawn: 'Prawn' };
+  function packHTML(p) {
+    if (!p) return '';
+    var name = PROTEIN[p.protein] || p.protein;
+    if (!p.left) return '<div class="pack low">🧊 ' + esc(name) + ' khatam ho gaya. Naya mangwana hai.</div>';
+    return '<div class="pack' + (p.left <= 2 ? ' low' : '') + '">🧊 ' + esc(name) + ': ' + p.total + ' mein se ' + p.left + ' packet bache hain.' +
+      (p.left <= 2 ? ' Naya mangwana hai.' : '') + '</div>';
   }
   function dishesOf(menu) {
     var ids = [];
@@ -141,6 +174,7 @@
     return top('Aaj kya banana hai', day.label, body ? 'aaj' : 'khali') +
       (menu.note ? '<div class="note">📝 ' + esc(menu.note) + '</div>' : '') +
       (body || '<div class="empty">Aaj ka khana abhi tay nahi hua.<br>Didi se pooch lo.</div>') +
+      packHTML(menu.pack) +
       (D.rules.length ? '<h2>📌 Hamesha yaad rakho</h2>' + D.rules.map(function (r, i) {
         return '<div class="step prep"><p>' + esc(r.t) + '</p><button class="spk" data-src="rule/' + (i + 1) + '.mp3">🔊</button></div>';
       }).join('') : '');

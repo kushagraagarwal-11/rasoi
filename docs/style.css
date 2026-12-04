@@ -16,6 +16,8 @@ button { font: inherit; border: 0; cursor: pointer; }
 @keyframes pulse { 50% { transform: scale(1.1); } }
 
 .note { background: #fff3bf; border-left: 6px solid #f59f00; padding: 12px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 1.1rem; }
+.pack { background: #e7f5ff; border-radius: 12px; padding: 12px 14px; margin: 14px 0 0; font-size: 1.05rem; }
+.pack.low { background: #ffe3e3; font-weight: 700; }
 .empty { background: var(--card); border-radius: 14px; padding: 30px 16px; text-align: center; font-size: 1.2rem; }
 
 h2 { font-size: 1.15rem; margin: 20px 0 8px; color: var(--soft); text-transform: uppercase; letter-spacing: .5px; }
