@@ -19,8 +19,8 @@ for key, name in (("recipes", "recipes.json"), ("ingredients", "ingredients.json
             doc["items"][by_id[item["id"]]] = item
         else:
             doc["items"].append(item)
-    # one item per line keeps the file easy to read and edit
+    # one item per line keeps the file easy to read and edit; other top-level keys are kept as they are
+    head = "".join("  %s: %s,\n" % (json.dumps(k), json.dumps(v, ensure_ascii=False)) for k, v in doc.items() if k != "items")
     lines = ",\n".join("    " + json.dumps(x, ensure_ascii=False) for x in doc["items"])
-    head = json.dumps(doc["_help"], ensure_ascii=False)
-    path.write_text('{\n  "_help": ' + head + ',\n  "items": [\n' + lines + "\n  ]\n}\n", "utf-8", newline="\n")
+    path.write_text("{\n" + head + '  "items": [\n' + lines + "\n  ]\n}\n", "utf-8", newline="\n")
     print(name, len(doc["items"]), "items")

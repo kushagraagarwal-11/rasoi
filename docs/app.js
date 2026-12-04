@@ -169,12 +169,115 @@
   }
 
   /* ---------- screens ---------- */
+  /* ---------- shift tasks ----------
+     The cook comes once per shift (morning: nashta + lunch, evening: dinner).
+     Anything that needs a head start is shown in the shift BEFORE the one that cooks it:
+       - recipe.prep (soak, marinate, cook rice ahead): the previous shift
+       - frozen chicken / keema / prawn: into the fridge the evening before, plus a
+         morning check on the day itself in case it was missed.
+     "first" = needed later today, so do it first. "last" = for tomorrow, do before leaving. */
+  var THAW = {
+    chicken: { thaw: 'Kal ke liye chicken ka 1 packet freezer se nikal kar fridge mein rakh do.', check: 'Shaam ke chicken ka packet fridge mein hona chahiye. Agar abhi freezer mein hai, to abhi nikal kar fridge mein rakh do.' },
+    keema: { thaw: 'Kal ke liye keema ka 1 packet freezer se nikal kar fridge mein rakh do.', check: 'Shaam ke keema ka packet fridge mein hona chahiye. Agar abhi freezer mein hai, to abhi nikal kar fridge mein rakh do.' },
+    prawn: { thaw: 'Kal ke liye prawn ka 1 packet freezer se nikal kar fridge mein rakh do.', check: 'Shaam ke prawn ka packet fridge mein hona chahiye. Agar abhi freezer mein hai, to abhi nikal kar fridge mein rakh do.' }
+  };
+  function proteinOf(r) {
+    var ids = r.ing.map(function (x) { return x[0]; });
+    return ids.indexOf('prawn') >= 0 ? 'prawn' : ids.indexOf('chicken_keema') >= 0 ? 'keema' : ids.indexOf('chicken') >= 0 ? 'chicken' : null;
+  }
+  function shiftTasks() {
+    var S = D.menu.shifts || [], last = S.length - 1, seen = {};
+    var out = S.map(function () { return { first: [], last: [] }; });
+    function add(off, si, bucket, task) {
+      if (off !== 0 || si < 0) return;               // only tasks that fall on today
+      var k = si + bucket + task.t; if (seen[k]) return; seen[k] = 1;
+      out[si][bucket].push(task);
+    }
+    [0, 1].forEach(function (off) {                   // today's and tomorrow's menu
+      var menu = menuFor(indiaDay(off)), bucket = off === 0 ? 'first' : 'last';
+      S.forEach(function (sh, si) {
+        var pOff = si > 0 ? off : off - 1, pSi = si > 0 ? si - 1 : last;   // the shift before this one
+        sh.meals.forEach(function (meal) {
+          (menu.meals[meal] || []).forEach(function (id) {
+            var r = D.rec[id]; if (!r) return;
+            (r.prep || []).forEach(function (p, n) { add(pOff, pSi, bucket, { t: p.t, src: 'r/' + id + '_prep' + (n + 1) + '.mp3', rec: id }); });
+            var pr = proteinOf(r); if (!pr) return;
+            add(off - 1, last, 'last', { t: THAW[pr].thaw, src: 'ui/thaw_' + pr + '.mp3' });
+            if (si === last && last > 0) add(off, 0, 'first', { t: THAW[pr].check, src: 'ui/check_' + pr + '.mp3' });
+          });
+        });
+      });
+    });
+    // fridge checks come before marinating: frozen chicken cannot be marinated
+    out.forEach(function (o) { o.first.sort(function (a, b) { return (a.rec ? 1 : 0) - (b.rec ? 1 : 0); }); });
+    return out;
+  }
+  function taskCard(t) {
+    return '<div class="step prep"><p>' + esc(t.t) + (t.rec ? ' <a class="lnk" href="#/r/' + t.rec + '">Tareeka dekho ▶</a>' : '') +
+      '</p><button class="spk" data-src="' + t.src + '">🔊</button></div>';
+  }
+  function indiaHour() { return new Date(Date.now() + 5.5 * 3600 * 1000).getUTCHours(); }
+
+  var QUEUES = {};
+  function shiftHTML(si, menu, tasks, isNow) {
+    var S = D.menu.shifts, sh = S[si], T = tasks[si], q = [], body = '', dishes = '', dq = [];
+    if (T.first.length) {
+      body += '<h3>⏰ Sabse pehle (isme time lagta hai)</h3>' + T.first.map(taskCard).join('');
+      q.push({ src: 'ui/pehle.mp3' }); T.first.forEach(function (t) { q.push({ src: t.src }); });
+    }
+    sh.meals.forEach(function (mid) {
+      var m = D.menu.meals.filter(function (x) { return x.id === mid; })[0] || { name: mid, emoji: '' };
+      var ids = (menu.meals[mid] || []).filter(function (id) { return D.rec[id]; });
+      if (!ids.length) return;
+      dishes += '<h3>' + m.emoji + ' ' + esc(m.name) + '</h3>' + ids.map(dishCard).join('');
+      ids.forEach(function (id) { dq.push({ src: 'r/' + id + '_name.mp3' }); });
+    });
+    if (dishes) { body += dishes; q.push({ src: 'ui/banana.mp3' }); q = q.concat(dq); }
+    else body += '<div class="empty">Is time ka khana abhi tay nahi hua.<br>Didi se pooch lo.</div>';
+    (sh.after || []).forEach(function (a, n) {
+      if (!n) { body += '<h3>📦 Banane ke baad</h3>'; q.push({ src: 'ui/baad.mp3' }); }
+      var t = { t: a.t, src: 'shift/' + sh.id + '_' + (n + 1) + '.mp3' };
+      body += taskCard(t); q.push({ src: t.src });
+    });
+    var isLast = si === S.length - 1;
+    if (T.last.length || isLast) {
+      body += '<h3>🚪 Jaane se pehle (kal ke liye)</h3>' + T.last.map(taskCard).join('');
+      q.push({ src: 'ui/jaane.mp3' }); T.last.forEach(function (t) { q.push({ src: t.src }); });
+      if (isLast) {
+        body += '<a class="dish" href="#/kal"><span class="pic">🧺</span><span><b>Kal ka saaman dekh lo</b><small>Jo nahi hai woh bata do</small></span><span class="go">▶</span></a>';
+        q.push({ src: 'ui/kal_saaman.mp3' });
+      }
+    }
+    QUEUES[sh.id] = q;
+    return '<section class="shift' + (isNow ? ' now' : '') + '"><div class="shead"><h2>' + sh.emoji + ' ' + esc(sh.name) +
+      (isNow ? ' <span class="badge">ABHI</span>' : '') + '</h2><button class="spk" data-q="' + sh.id + '" aria-label="Suno">🔊</button></div>' + body + '</section>';
+  }
+
+  // rows = [[ingredient id, quantity]]; shown under group headings so similar things sit together
+  function tilesByCat(rows, pickable) {
+    var h = '', used = {};
+    (D.cats || []).forEach(function (c) {
+      var part = rows.filter(function (x) { return D.ing[x[0]] && D.ing[x[0]].cat === c.id; });
+      if (!part.length) return;
+      part.forEach(function (x) { used[x[0]] = 1; });
+      h += '<h3>' + c.emoji + ' ' + esc(c.name) + '</h3><div class="tiles">' + part.map(function (x) { return tile(x[0], x[1], pickable); }).join('') + '</div>';
+    });
+    var rest = rows.filter(function (x) { return D.ing[x[0]] && !used[x[0]]; });
+    if (rest.length) h += '<div class="tiles">' + rest.map(function (x) { return tile(x[0], x[1], pickable); }).join('') + '</div>';
+    return h;
+  }
+
   function vAaj() {
-    var day = indiaDay(0), menu = menuFor(day), body = mealsHTML(menu);
-    return top('Aaj kya banana hai', day.label, body ? 'aaj' : 'khali') +
-      (menu.note ? '<div class="note">📝 ' + esc(menu.note) + '</div>' : '') +
-      (body || '<div class="empty">Aaj ka khana abhi tay nahi hua.<br>Didi se pooch lo.</div>') +
-      packHTML(menu.pack) +
+    var day = indiaDay(0), menu = menuFor(day), S = D.menu.shifts || [], h;
+    h = top('Aaj ka kaam', day.label, 'aaj') + (menu.note ? '<div class="note">📝 ' + esc(menu.note) + '</div>' : '');
+    if (S.length) {
+      var tasks = shiftTasks(), now = indiaHour() < 15 ? 0 : S.length - 1, order = S.map(function (x, i) { return i; });
+      if (now > 0) order.reverse();                  // show the visit she is on first
+      order.forEach(function (si) { h += shiftHTML(si, menu, tasks, si === now); });
+    } else {
+      h += mealsHTML(menu) || '<div class="empty">Aaj ka khana abhi tay nahi hua.<br>Didi se pooch lo.</div>';
+    }
+    return h + packHTML(menu.pack) +
       (D.rules.length ? '<h2>📌 Hamesha yaad rakho</h2>' + D.rules.map(function (r, i) {
         return '<div class="step prep"><p>' + esc(r.t) + '</p><button class="spk" data-src="rule/' + (i + 1) + '.mp3">🔊</button></div>';
       }).join('') : '');
@@ -186,22 +289,15 @@
     h = top('Kal kya banana hai', day.label, 'kal') + (menu.note ? '<div class="note">📝 ' + esc(menu.note) + '</div>' : '');
     if (!ids.length) return h + '<div class="empty">Kal ka khana abhi tay nahi hua.</div>';
     h += mealsHTML(menu);
-    var preps = ids.filter(function (id) { return D.rec[id].prep; }), seen = {};
-    preps = preps.filter(function (id) { var t = D.rec[id].prep.t; if (seen[t]) return false; seen[t] = 1; return true; });
-    if (preps.length) {
-      h += '<h2>⏰ Aaj hi karna hai</h2>' + preps.map(function (id) {
-        return '<div class="step prep"><p>' + esc(D.rec[id].prep.t) + '</p><button class="spk" data-src="r/' + id + '_prep.mp3">🔊</button></div>';
-      }).join('');
-    }
     ids.forEach(function (id) { D.rec[id].ing.forEach(function (x) { if (need.indexOf(x[0]) < 0) need.push(x[0]); }); });
-    h += '<h2>🧺 Kal ka saaman - jo nahi hai use dabao</h2><div class="tiles">' + need.map(function (id) { return tile(id, '', true); }).join('') + '</div>';
+    h += '<h2>🧺 Kal ka saaman - jo nahi hai use dabao</h2>' + tilesByCat(need.map(function (id) { return [id, '']; }), true);
     return h + sendBar();
   }
 
   function vKhatam() {
     sendTitle = 'Yeh saaman KHATAM ho gaya / hone wala hai:';
     return top('Kya khatam hai', 'Jo khatam hai use dabao', 'khatam') +
-      '<div class="tiles">' + D.ingList.filter(function (g) { return g.staple; }).map(function (g) { return tile(g.id, '', true); }).join('') + '</div>' + sendBar();
+      tilesByCat(D.ingList.filter(function (g) { return g.staple; }).map(function (g) { return [g.id, '']; }), true) + sendBar();
   }
 
   function vSab() {
@@ -212,7 +308,7 @@
     var r = D.rec[id]; if (!r) return vSab();
     return top(r.name, '⏱ ' + (r.time || ''), '', 'javascript:history.back()') +
       '<button class="big" id="all" data-rec="' + id + '">🔊 Poora tareeka suno</button>' +
-      '<h2>🧺 Saaman (dabao to naam sunai dega)</h2><div class="tiles">' + r.ing.map(function (x) { return tile(x[0], x[1], false); }).join('') + '</div>' +
+      '<h2>🧺 Saaman (dabao to naam sunai dega)</h2>' + tilesByCat(r.ing, false) +
       '<h2>👩‍🍳 Kaise banana hai</h2>' + r.steps.map(function (s, i) {
         return '<div class="step" id="s' + (i + 1) + '"><span class="n">' + (i + 1) + '</span><p>' + esc(s.t) + '</p><button class="spk" data-src="r/' + id + '_' + (i + 1) + '.mp3">🔊</button></div>';
       }).join('') +
@@ -240,6 +336,7 @@
       var id = t.dataset.rec;
       return play(D.rec[id].steps.map(function (s, i) { return { src: 'r/' + id + '_' + (i + 1) + '.mp3', el: document.getElementById('s' + (i + 1)) }; }), t);
     }
+    if (t.dataset.q) return play(QUEUES[t.dataset.q] || [], t);
     if (t.dataset.ui) return play([{ src: 'ui/' + t.dataset.ui + '.mp3' }], t);
     if (t.dataset.src) return play([{ src: t.dataset.src }], t);
     if (t.dataset.ing) {
@@ -257,6 +354,7 @@
   /* ---------- load ---------- */
   Promise.all([getJSON('data/ingredients.json'), getJSON('data/recipes.json'), getJSON('data/menu.json'), getJSON('data/rules.json')]).then(function (a) {
     D.rules = a[3].items || [];
+    D.cats = a[0].cats || [];
     D.ingList = a[0].items; D.ingList.forEach(function (g) { D.ing[g.id] = g; });
     D.recList = a[1].items; D.recList.forEach(function (r) { D.rec[r.id] = r; });
     D.menu = a[2];

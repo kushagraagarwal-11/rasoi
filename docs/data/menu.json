@@ -7,6 +7,12 @@
     {"id": "lunch", "name": "Lunch", "emoji": "☀️"},
     {"id": "dinner", "name": "Dinner", "emoji": "🌙"}
   ],
+  "_shifts_help": "Cook do baar aati hai. meals = us baar kya banta hai. after = banane ke baad ka kaam (jaise lunch pack karna); t = screen par, s = audio ke liye Hindi. Neeche wali line SAMPLE hai.",
+  "shifts": [
+    {"id": "subah", "name": "Subah ka kaam", "emoji": "🌅", "meals": ["nashta", "lunch"],
+     "after": [{"t": "Lunch thanda hone par dabbe mein band karke rakh do.", "s": "लंच ठंडा होने पर डब्बे में बंद करके रख दो।"}]},
+    {"id": "shaam", "name": "Shaam ka kaam", "emoji": "🌙", "meals": ["dinner"], "after": []}
+  ],
   "plan": {
     "protein_meal": "dinner",
     "portion_g": 250,
