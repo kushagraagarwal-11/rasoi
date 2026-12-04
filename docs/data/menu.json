@@ -23,7 +23,13 @@
         ["chicken_nimbu", "chawal"],
         ["chicken_karaage", "fried_rice"],
         ["rice_paper_rolls"],
-        ["nasi_goreng"]
+        ["nasi_goreng"],
+        ["chicken_wrap"],
+        ["sesame_chicken", "chawal"],
+        ["creamy_garlic_chicken", "chawal"],
+        ["chicken_satay", "chawal"],
+        ["curry_chicken", "chawal"],
+        ["chicken_quesadilla"]
       ],
       "keema": [
         ["chicken_keema", "roti"],
@@ -33,24 +39,34 @@
         ["dry_curry"],
         ["chicken_momos"]
       ],
-      "prawn": []
+      "prawn": [
+        ["prawn_masala", "chawal"],
+        ["garlic_prawns", "chawal"],
+        ["prawn_fried_rice"]
+      ]
     },
     "other": {
       "nashta": [
         ["egg_bhurji", "roti"],
+        ["besan_chilla"],
+        ["dosa", "nariyal_chutney"],
         ["aloo_paratha"],
-        ["egg_bhurji", "paratha"]
+        ["idli", "nariyal_chutney"],
+        ["egg_bhurji", "paratha"],
+        ["besan_chilla"]
       ],
       "lunch": [
         ["rajma", "chawal"],
+        ["chana_masala", "chawal"],
         ["kadhi", "chawal"],
-        ["fried_rice"],
-        ["sushi"]
+        ["aloo_matar", "roti"],
+        ["fried_rice"]
       ],
       "dinner": [
-        ["egg_bhurji", "paratha"],
+        ["chana_masala", "roti"],
+        ["aloo_matar", "paratha"],
         ["rajma", "roti"],
-        ["aloo_paratha"]
+        ["egg_bhurji", "paratha"]
       ]
     }
   },

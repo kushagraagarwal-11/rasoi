@@ -71,6 +71,20 @@
     {"id": "cheddar", "name": "Cheddar Cheese", "say": "चेडर चीज़", "emoji": "🧀", "img": "", "link": "", "staple": true},
     {"id": "mushroom", "name": "Mushroom", "say": "मशरूम", "emoji": "🍄", "img": "", "link": "", "staple": false},
     {"id": "patta_gobhi", "name": "Patta Gobhi", "say": "पत्ता गोभी", "emoji": "🥬", "img": "", "link": "", "staple": false},
-    {"id": "noodles", "name": "Patli Rice Noodles", "say": "पतली राइस नूडल्स", "emoji": "🍜", "img": "", "link": "", "staple": false}
+    {"id": "noodles", "name": "Patli Rice Noodles", "say": "पतली राइस नूडल्स", "emoji": "🍜", "img": "", "link": "", "staple": false},
+    {"id": "prawn", "name": "Prawn (jhinga)", "say": "झींगा", "emoji": "🍤", "img": "", "link": "", "staple": true},
+    {"id": "coconut_milk", "name": "Coconut Milk", "say": "नारियल का दूध", "emoji": "🥥", "img": "", "link": "", "staple": false},
+    {"id": "shakarkandi", "name": "Shakarkandi", "say": "शकरकंदी", "emoji": "🍠", "img": "", "link": "", "staple": false},
+    {"id": "baingan", "name": "Lamba Baingan", "say": "लंबा बैंगन", "emoji": "🍆", "img": "", "link": "", "staple": false},
+    {"id": "beans", "name": "Beans", "say": "बीन्स", "emoji": "🫛", "img": "", "link": "", "staple": false},
+    {"id": "tortilla", "name": "Tortilla Wrap", "say": "टॉर्टिला रैप, मैदे की बड़ी रोटी", "emoji": "🫓", "img": "", "link": "", "staple": false},
+    {"id": "lettuce", "name": "Salad Patta (lettuce)", "say": "सलाद का पत्ता", "emoji": "🥬", "img": "", "link": "", "staple": false},
+    {"id": "dosa_batter", "name": "Idli Dosa Batter", "say": "इडली डोसे का घोल", "emoji": "🥣", "img": "", "link": "", "staple": false},
+    {"id": "nariyal", "name": "Nariyal (ghisa hua)", "say": "घिसा हुआ नारियल", "emoji": "🥥", "img": "", "link": "", "staple": false},
+    {"id": "bhuna_chana", "name": "Bhuna Chana Dal", "say": "भुनी चना दाल", "emoji": "🟡", "img": "", "link": "", "staple": true},
+    {"id": "rai", "name": "Rai", "say": "राई", "emoji": "⚫", "img": "", "link": "", "staple": true},
+    {"id": "chana", "name": "Kabuli Chana", "say": "काबुली चना", "emoji": "🫘", "img": "", "link": "", "staple": true},
+    {"id": "ajwain", "name": "Ajwain", "say": "अजवाइन", "emoji": "🌱", "img": "", "link": "", "staple": true},
+    {"id": "amchur", "name": "Amchur", "say": "अमचूर", "emoji": "🟤", "img": "", "link": "", "staple": true}
   ]
 }
