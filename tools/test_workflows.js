@@ -90,8 +90,8 @@ function check(name, text, must, mustNot) {
   // 8. Owner page: warning when soaking falls in a visit she is away for (rajma lunch on the 8th, leave on the evening of the 7th).
   s = clone(SEED); s.holidays['2026-12-07'] = { k: 'shaam', thawed: false };
   t = await show('7 10:00', s, '#/malik');
-  check('owner warned about prep that cannot happen', t, ['mein chhutti hai, isliye yeh kaam nahi ho payega', 'Rajma bhigo do'], []);
-  check('owner page shows plan, stock, leave tracker', t, ['Aaj', 'Kal', 'Saaman aaya', 'Abhi kya rakha hai', 'Cook ki chhutti', 'Is mahine: 0.5 din']);
+  check('owner warned about prep that cannot happen', t, ['the cook is on leave, so this prep will not happen', 'Rajma bhigo do'], []);
+  check('owner page shows plan, stock, leave tracker', t, ['Today', 'Tomorrow', 'Add a delivery', 'In stock now', "Cook's leave", 'This month: 0.5 days']);
 
   // 9. Ticks show on the owner page.
   s = clone(SEED); s.ticks['2026-12-04'] = { 'subah|d:besan_chilla': 1 };

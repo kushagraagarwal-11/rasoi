@@ -2,20 +2,48 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#d9480f">
+<meta name="theme-color" content="#F7F3EE">
 <title>Rasoi</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 5l-7 7 7 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9 4.5l3 2 3-2M9 19.5l3-2 3 2"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3.5h10l4 4v13H5z"/><path d="M15 3.5v4h4M8.5 12h7M8.5 16h5"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></symbol>
+<symbol id="i-pot" viewBox="0 0 24 24"><path d="M3 10h18M5 10v7a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-7M1.5 10H3M21 10h1.5M9.5 7c0-1.2 1-1.8 1-3M13.5 7c0-1.2 1-1.8 1-3"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-basket" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5z"/><path d="M8 10l4-6 4 6M9.5 14v3M14.5 14v3"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4zM20 4.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6z"/></symbol>
+<symbol id="i-spoon" viewBox="0 0 24 24"><ellipse class="f" stroke="none" cx="8" cy="8" rx="3.8" ry="5" transform="rotate(-45 8 8)"/><ellipse fill="none" cx="8" cy="8" rx="3.8" ry="5" transform="rotate(-45 8 8)"/><path fill="none" d="M10.6 10.6L20 20"/></symbol>
+<symbol id="i-bottle" viewBox="0 0 24 24"><path class="f" stroke="none" d="M7.5 12.5h9v7a1.5 1.5 0 0 1-1.5 1.5H9a1.5 1.5 0 0 1-1.5-1.5z"/><path fill="none" d="M9.5 2.5h5M10.5 2.5v4L7.5 10v9.5A1.5 1.5 0 0 0 9 21h6a1.5 1.5 0 0 0 1.5-1.5V10l-3-3.5v-4"/></symbol>
+<symbol id="i-jar" viewBox="0 0 24 24"><path class="f" stroke="none" d="M5.5 12h13v6.5A2.5 2.5 0 0 1 16 21H8a2.5 2.5 0 0 1-2.5-2.5z"/><rect fill="none" x="7" y="3" width="10" height="3.5" rx="1"/><path fill="none" d="M7.5 6.5C6 7.5 5.5 8.5 5.5 10v8.5A2.5 2.5 0 0 0 8 21h8a2.5 2.5 0 0 0 2.5-2.5V10c0-1.5-.5-2.5-2-3.5"/></symbol>
+<symbol id="i-packet" viewBox="0 0 24 24"><path class="f" stroke="none" d="M5 12.5h14v8H5z"/><path fill="none" d="M6.5 3.5h11L19 7v13.5H5V7zM5 7h14M9.5 3.5l-1 3.5M14.5 3.5l1 3.5"/></symbol>
+<symbol id="i-powder" viewBox="0 0 24 24"><path class="f" stroke="none" d="M5.5 12c1.3-3.6 3.6-6 6.5-6s5.2 2.4 6.5 6z"/><path fill="none" d="M5.5 12c1.3-3.6 3.6-6 6.5-6s5.2 2.4 6.5 6M3 12h18a9 9 0 0 1-18 0z"/></symbol>
+<symbol id="i-seeds" viewBox="0 0 24 24"><g class="f" stroke="none"><circle cx="8" cy="9.6" r="1.7"/><circle cx="12" cy="8.4" r="1.7"/><circle cx="16" cy="9.6" r="1.7"/><circle cx="10" cy="5.4" r="1.7"/><circle cx="14" cy="5.2" r="1.7"/></g><path fill="none" d="M3 12h18a9 9 0 0 1-18 0z"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path class="f" stroke="none" d="M5 19C5 10 10 4.5 20 4c-.5 10-6 15-15 15z"/><path fill="none" d="M5 19C5 10 10 4.5 20 4c-.5 10-6 15-15 15zM5 19l9-9"/></symbol>
+<symbol id="i-chilli" viewBox="0 0 24 24"><path class="f" stroke="none" d="M6 9c2 0 3 2 4.5 5s4.5 6 9.5 6.5c-3 1.5-8.5 1.5-12-2S4 11 6 9z"/><path fill="none" d="M6 9c2 0 3 2 4.5 5s4.5 6 9.5 6.5c-3 1.5-8.5 1.5-12-2S4 11 6 9zM6 9c-.5-2 .5-4 2.5-5"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path class="f" stroke="none" d="M12 4c-1 3-7 5-7 10a7 7 0 0 0 14 0c0-5-6-7-7-10z"/><path fill="none" d="M12 4c-1 3-7 5-7 10a7 7 0 0 0 14 0c0-5-6-7-7-10zM12 4V2M12 8.5c-1.5 2-2.5 4.5-2.5 6.5M12 8.5c1.5 2 2.5 4.5 2.5 6.5"/></symbol>
+<symbol id="i-block" viewBox="0 0 24 24"><path class="f" stroke="none" d="M3 11l9-4 9 4-9 4z"/><path fill="none" d="M3 11l9-4 9 4-9 4zM3 11v6l9 4 9-4v-6M12 15v6"/></symbol>
+</svg>
 <main id="app"><p class="loading">Ruko…</p></main>
 <nav id="nav">
-  <a href="#/" data-tab="aaj"><span>🍽️</span>Aaj</a>
-  <a href="#/kal" data-tab="kal"><span>📅</span>Kal</a>
-  <a href="#/khatam" data-tab="khatam"><span>🛒</span>Khatam</a>
-  <a href="#/sab" data-tab="sab"><span>📖</span>Sab khana</a>
+  <a href="#/" data-tab="aaj"><span><svg class="ic"><use href="#i-pot"/></svg></span>Aaj</a>
+  <a href="#/kal" data-tab="kal"><span><svg class="ic"><use href="#i-cal"/></svg></span>Kal</a>
+  <a href="#/khatam" data-tab="khatam"><span><svg class="ic"><use href="#i-basket"/></svg></span>Khatam</a>
+  <a href="#/sab" data-tab="sab"><span><svg class="ic"><use href="#i-book"/></svg></span>Sab khana</a>
 </nav>
+<div id="ov" hidden></div>
 <script src="app.js"></script>
 </body>
 </html>
