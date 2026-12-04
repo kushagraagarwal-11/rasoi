@@ -21,13 +21,17 @@
         ["chicken_soy", "chawal"],
         ["chicken_tikka_masala", "roti"],
         ["chicken_nimbu", "chawal"],
-        ["chicken_karaage", "fried_rice"]
+        ["chicken_karaage", "fried_rice"],
+        ["rice_paper_rolls"],
+        ["nasi_goreng"]
       ],
       "keema": [
         ["chicken_keema", "roti"],
         ["soboro_don"],
         ["seekh_kabab", "paratha"],
-        ["chicken_meatballs", "chawal"]
+        ["chicken_meatballs", "chawal"],
+        ["dry_curry"],
+        ["chicken_momos"]
       ],
       "prawn": []
     },

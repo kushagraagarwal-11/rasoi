@@ -68,6 +68,9 @@
     {"id": "peanut_sauce", "name": "Peanut Sauce", "say": "मूंगफली की सॉस", "emoji": "🥜", "img": "", "link": "", "staple": true},
     {"id": "madras_curry_powder", "name": "Madras Curry Powder (Ship)", "say": "मद्रास करी पाउडर", "emoji": "🟧", "img": "", "link": "", "staple": true},
     {"id": "til", "name": "Bhuna Til", "say": "भुना हुआ तिल", "emoji": "🌾", "img": "", "link": "", "staple": true},
-    {"id": "cheddar", "name": "Cheddar Cheese", "say": "चेडर चीज़", "emoji": "🧀", "img": "", "link": "", "staple": true}
+    {"id": "cheddar", "name": "Cheddar Cheese", "say": "चेडर चीज़", "emoji": "🧀", "img": "", "link": "", "staple": true},
+    {"id": "mushroom", "name": "Mushroom", "say": "मशरूम", "emoji": "🍄", "img": "", "link": "", "staple": false},
+    {"id": "patta_gobhi", "name": "Patta Gobhi", "say": "पत्ता गोभी", "emoji": "🥬", "img": "", "link": "", "staple": false},
+    {"id": "noodles", "name": "Patli Rice Noodles", "say": "पतली राइस नूडल्स", "emoji": "🍜", "img": "", "link": "", "staple": false}
   ]
 }
