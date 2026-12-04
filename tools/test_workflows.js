@@ -98,6 +98,15 @@ function check(name, text, must, mustNot) {
   t = await show('4 12:00', s, '#/malik');
   check('owner sees what she ticked', t, ['✅ Besan Chilla', '⬜ Chana Masala']);
 
+  // 10. Pantry: with garlic and panko marked out, katsu (tomorrow) is flagged and "order garlic" lists what it unlocks.
+  s = clone(SEED); s.out = { lehsun: 1, panko: 1 };
+  t = await show('4 12:00', s, '#/malik');
+  check('pantry: plan gap, can-cook count and one-order-away', t,
+    ['Tomorrow: Katsu Curry (air fryer) needs Panko', 'Can cook now:', 'Order Lehsun', 'and you can also make:', 'Lehsun ✕'], []);
+  s = clone(SEED);
+  t = await show('4 12:00', s, '#/malik');
+  check('pantry: nothing marked, keema and prawn dishes still need stock', t, ['Nothing marked.', 'Order Chicken Keema (mince)', 'Order Prawn (jhinga)'], ['Tomorrow: Katsu']);
+
   console.log(fails ? `\n${fails} FAILED` : '\nall workflow tests passed');
   process.exit(fails ? 1 : 0);
 })();

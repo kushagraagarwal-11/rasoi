@@ -45,6 +45,7 @@
   function setState(s) {
     STATE = s || {}; STATE.stock = STATE.stock || []; STATE.days = STATE.days || {}; STATE.ticks = STATE.ticks || {};
     STATE.holidays = STATE.holidays || {};     // { 'YYYY-MM-DD': { k: 'full' | shift id, thawed } } = the cook's leave
+    STATE.out = STATE.out || {};               // { ingredient id: 1 } = not in the house right now
     SIM = {};
   }
   function applyOp(st, op) {
@@ -58,6 +59,7 @@
     }
     else if (op.type === 'holiday') { st.holidays = st.holidays || {}; if (op.k) st.holidays[op.date] = { k: op.k, thawed: !!op.thawed }; else delete st.holidays[op.date]; }
     else if (op.type === 'note') { d = day(); if (op.text) d.note = String(op.text).slice(0, 200); else delete d.note; }
+    else if (op.type === 'out') { st.out = st.out || {}; if (op.on) st.out[op.id] = 1; else delete st.out[op.id]; }
     else if (op.type === 'stock_add') st.stock.push({ id: op.id, protein: op.protein, where: op.where, portions: Math.max(1, Math.min(40, op.portions | 0)), added: op.added });
     else if (op.type === 'stock_del') st.stock = st.stock.filter(function (s) { return s.id !== op.id; });
     return st;
@@ -83,6 +85,15 @@
     if (!BACKEND) return;
     var pend = store('rasoi_pending') || [];
     pend.push({ a: 'tick', date: date, id: key, on: on ? 1 : 0 });
+    store('rasoi_pending', pend); flush();
+  }
+  // What the cook reports as missing also lands in the shared pantry list, so the owner page knows.
+  function markOut(ids) {
+    ids.forEach(function (id) { STATE.out[id] = 1; });
+    store('rasoi_state', STATE);
+    if (!BACKEND) return;
+    var pend = store('rasoi_pending') || [];
+    pend.push({ a: 'out', ids: ids });
     store('rasoi_pending', pend); flush();
   }
   var flushing = false;
@@ -367,6 +378,7 @@
     var ids = Object.keys(picked); if (!ids.length) return;
     var lines = ids.map(function (id) { var g = D.ing[id]; return '• ' + g.name + (g.link ? ' - ' + g.link : ''); });
     var msg = sendTitle + '\n' + lines.join('\n'); // no emoji: WhatsApp links garble them
+    markOut(ids);
     // No phone number here: WhatsApp opens and she picks the family group.
     location.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
   }
@@ -463,6 +475,57 @@
     });
     return h;
   }
+  /* Pantry: which recipes can be cooked with what is in the house.
+     An ingredient marked "chaho to" (optional) never blocks a dish. Chicken, keema and prawn
+     come from the stock list, not from the pantry marks. */
+  var PROTEIN_ING = { breast: 'chicken', keema: 'chicken_keema', prawn: 'prawn' };
+  function missingFor(r, stock) {
+    var m = r.ing.filter(function (x) { return x[1].indexOf('chaho to') < 0 && STATE.out[x[0]] && !/^(chicken|chicken_keema|prawn)$/.test(x[0]); })
+      .map(function (x) { return x[0]; });
+    var pr = proteinOf(r);
+    if (pr && !stock[pr]) m.push(PROTEIN_ING[pr]);
+    return m;
+  }
+  function ingName(id) { return D.ing[id] ? D.ing[id].name : id; }
+  function pantryHTML() {
+    var stock = dayPlan(indiaDay(0).iso).stock, can = [], one = {}, more = 0, outIds = Object.keys(STATE.out), h;
+    D.recList.forEach(function (r) {
+      var m = missingFor(r, stock);
+      if (!m.length) can.push(r.name); else if (m.length === 1) (one[m[0]] = one[m[0]] || []).push(r.name); else more++;
+    });
+    h = '<h2>🧺 Pantry: what can we cook</h2>';
+    if (O.pantry) {
+      h += '<p class="hint">Tap everything that is NOT in the house right now. Tap again to undo.</p>';
+      D.cats.forEach(function (c) {
+        var items = D.ingList.filter(function (g) { return g.cat === c.id && !/^(chicken|chicken_keema|prawn)$/.test(g.id); });
+        if (items.length) h += '<h3>' + c.emoji + ' ' + esc(c.name) + '</h3><div class="chips">' + items.map(function (g) {
+          return '<button class="chip' + (STATE.out[g.id] ? ' on' : '') + '" data-o="out" data-id="' + g.id + '" data-on="' + (STATE.out[g.id] ? 0 : 1) + '">' + esc(g.name) + '</button>';
+        }).join('') + '</div>';
+      });
+      return h + '<button class="mini wide on" data-o="pantry">Done</button>';
+    }
+    h += '<p class="hint">Not in the house now (tap one when it arrives):</p><div class="chips">' +
+      (outIds.map(function (id) { return '<button class="chip on" data-o="out" data-id="' + esc(id) + '" data-on="0">' + esc(ingName(id)) + ' ✕</button>'; }).join('') || '<span class="hint">Nothing marked.</span>') +
+      '</div><button class="mini wide" data-o="pantry">Mark items that are not available</button>';
+    h += '<div class="orow"><span><b>Can cook now: ' + can.length + ' of ' + D.recList.length + '</b><br>' + esc(can.join(', ') || 'Nothing') + '</span></div>';
+    Object.keys(one).sort(function (a, b) { return one[b].length - one[a].length; }).forEach(function (id) {
+      h += '<div class="orow"><span><b>Order ' + esc(ingName(id)) + '</b> and you can also make: ' + esc(one[id].join(', ')) + '</span></div>';
+    });
+    if (more) h += '<p class="hint">' + more + ' more dishes need two or more missing items.</p>';
+    return h;
+  }
+  function planGaps() {                          // planned dishes for today and tomorrow that need something not in the house
+    var h = '';
+    [0, 1].forEach(function (off) {
+      var d = indiaDay(off), p = dayPlan(d.iso);
+      dishesOf(p).forEach(function (id) {
+        var m = missingFor(D.rec[id], p.stock).filter(function (x) { return !/^(chicken|chicken_keema|prawn)$/.test(x); });
+        if (m.length) h += '<div class="pack low">⚠ ' + (off ? 'Tomorrow' : 'Today') + ': ' + esc(D.rec[id].name) + ' needs ' + esc(m.map(ingName).join(', ')) + ', marked as not available.</div>';
+      });
+    });
+    return h;
+  }
+
   // Leave tracker: tap a date to cycle  kaam par -> poore din chhutti -> sirf subah -> sirf shaam -> kaam par.
   function holidayHTML() {
     var S = D.menu.shifts || [], today = indiaDay(0).iso, month = today.slice(0, 7), total = 0, h;
@@ -495,7 +558,9 @@
       h += '<div class="pack low">⚠ ' + (w.why === 'off' ? esc(w.when) + ' mein chhutti hai, isliye yeh kaam nahi ho payega: ' : esc(w.when) + ' mein yeh kaam hona tha, tick nahi hua: ') +
         esc(w.t) + ' Dish badal do ya khud kar do.</div>';
     });
-    h += ownerDay(0, 'Aaj') + ownerDay(1, 'Kal') + ownerDay(-1, 'Beeta kal') + holidayHTML();
+    h += planGaps();
+    if (O.pantry) return h + pantryHTML();
+    h += ownerDay(0, 'Aaj') + ownerDay(1, 'Kal') + ownerDay(-1, 'Beeta kal') + pantryHTML() + holidayHTML();
     h += '<h2>🛒 Saaman aaya</h2>' + chips('protein', [['breast', 'Chicken breast'], ['keema', 'Keema'], ['prawn', 'Prawn']], O.add.protein) +
       chips('where', [['freezer', 'Freezer mein rakha'], ['fridge', 'Fridge mein hai (1-2 din mein banana hai)']], O.add.where) +
       chips('portions', [[1, '250 g'], [2, '500 g'], [4, '1 kg'], [8, '2 kg']], O.add.portions) +
@@ -515,6 +580,8 @@
     if (o === 'edit') { O.edit = { date: date, meal: t.dataset.meal }; O.sel = (dayPlan(date).meals[t.dataset.meal] || []).slice(); return render(); }
     if (o === 'pickdish') { var i = O.sel.indexOf(t.dataset.id); if (i >= 0) O.sel.splice(i, 1); else if (O.sel.length < 4) O.sel.push(t.dataset.id); return render(); }
     if (o === 'cancel') { O.edit = null; return render(); }
+    if (o === 'pantry') { O.pantry = !O.pantry; render(); return window.scrollTo(0, 0); }
+    if (o === 'out') return ownerOp({ type: 'out', id: t.dataset.id, on: t.dataset.on === '1' });
     if (o === 'nomeal') { var e0 = O.edit; O.edit = null; return ownerOp({ type: 'meal', date: e0.date, meal: e0.meal, dishes: [], thawed: e0.date <= today }); }
     if (o === 'holiday') {
       var cycle = [''].concat(['full'], (D.menu.shifts || []).map(function (sh) { return sh.id; })), next = cycle[(cycle.indexOf(t.dataset.cur) + 1) % cycle.length];
@@ -538,7 +605,7 @@
     app.innerHTML = html;
     [].forEach.call(document.querySelectorAll('#nav a'), function (a) { a.classList.toggle('on', a.dataset.tab === tab); });
   }
-  function go() { O.edit = null; peek = null; render(); window.scrollTo(0, 0); }
+  function go() { O.edit = null; O.pantry = false; peek = null; render(); window.scrollTo(0, 0); }
 
   app.addEventListener('click', function (e) {
     var t = e.target.closest('button'); if (!t) return;

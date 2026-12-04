@@ -24,6 +24,9 @@ function doPost(e) {
       st.ticks[req.date] = st.ticks[req.date] || {};
       if (req.on) { if (Object.keys(st.ticks[req.date]).length < 80) st.ticks[req.date][req.id] = 1; }
       else delete st.ticks[req.date][req.id];
+    } else if (req.a === 'out') {                 // cook reports missing items (can only add; the owner clears them)
+      if (!Array.isArray(req.ids) || req.ids.length > 100 || !req.ids.every(function (i) { return /^[a-z0-9_]{1,40}$/.test(String(i)); })) return out({ error: 'bad' });
+      req.ids.forEach(function (i) { if (Object.keys(st.out).length < 200) st.out[i] = 1; });
     } else if (req.a === 'owner') {
       var pin = PropertiesService.getScriptProperties().getProperty('PIN');
       if (!pin || String(req.pin) !== pin) return out({ error: 'pin' });
@@ -42,7 +45,7 @@ function doPost(e) {
 
 function load() {
   var raw = PropertiesService.getScriptProperties().getProperty('STATE'), st = raw ? JSON.parse(raw) : {};
-  st.stock = st.stock || []; st.days = st.days || {}; st.ticks = st.ticks || {}; st.holidays = st.holidays || {};
+  st.stock = st.stock || []; st.days = st.days || {}; st.ticks = st.ticks || {}; st.holidays = st.holidays || {}; st.out = st.out || {};
   return st;
 }
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -54,7 +57,7 @@ function okOp(op) {
   if (op.type === 'meal') return word.test(String(op.meal)) && (op.dishes === null || (Array.isArray(op.dishes) && op.dishes.every(function (d) { return word.test(String(d)); })));
   if (op.type === 'holiday') return op.k === null || word.test(String(op.k));
   if (op.type === 'stock_add') return word.test(String(op.protein)) && word.test(String(op.where)) && word.test(String(op.id)) && isDate.test(String(op.added));
-  if (op.type === 'stock_del') return word.test(String(op.id));
+  if (op.type === 'stock_del' || op.type === 'out') return word.test(String(op.id));
   return op.type === 'skip' || op.type === 'note';
 }
 
@@ -69,6 +72,7 @@ function applyOp(st, op) {
   }
   else if (op.type === 'holiday') { st.holidays = st.holidays || {}; if (op.k) st.holidays[op.date] = { k: op.k, thawed: !!op.thawed }; else delete st.holidays[op.date]; }
   else if (op.type === 'note') { d = day(); if (op.text) d.note = String(op.text).slice(0, 200); else delete d.note; }
+  else if (op.type === 'out') { st.out = st.out || {}; if (op.on) st.out[op.id] = 1; else delete st.out[op.id]; }
   else if (op.type === 'stock_add') st.stock.push({ id: op.id, protein: op.protein, where: op.where, portions: Math.max(1, Math.min(40, op.portions | 0)), added: op.added });
   else if (op.type === 'stock_del') st.stock = st.stock.filter(function (s) { return s.id !== op.id; });
   return st;
