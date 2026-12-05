@@ -1,6 +1,6 @@
 ﻿"""Make the Hindi audio files for the site.
 
-Run:  tools\\venv\\Scripts\\python.exe tools\\build_audio.py
+Run:  tools/venv/bin/python tools/build_audio.py
 It only makes files that are missing or whose text changed.
 """
 import asyncio

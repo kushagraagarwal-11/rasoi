@@ -1,6 +1,6 @@
 """Merge a patch file into the site data.
 
-Run:  tools\\venv\\Scripts\\python.exe tools\\merge_patch.py <patch.json>
+Run:  tools/venv/bin/python tools/merge_patch.py <patch.json>
 Patch = {"recipes": [...], "ingredients": [...]}. Items replace the one with the same id, or are added.
 """
 import json
@@ -22,5 +22,5 @@ for key, name in (("recipes", "recipes.json"), ("ingredients", "ingredients.json
     # one item per line keeps the file easy to read and edit; other top-level keys are kept as they are
     head = "".join("  %s: %s,\n" % (json.dumps(k), json.dumps(v, ensure_ascii=False)) for k, v in doc.items() if k != "items")
     lines = ",\n".join("    " + json.dumps(x, ensure_ascii=False) for x in doc["items"])
-    path.write_text("{\n" + head + '  "items": [\n' + lines + "\n  ]\n}\n", "utf-8", newline="\n")
+    path.write_bytes(("{\n" + head + '  "items": [\n' + lines + "\n  ]\n}\n").encode("utf-8"))
     print(name, len(doc["items"]), "items")

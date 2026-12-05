@@ -107,6 +107,17 @@ function check(name, text, must, mustNot) {
   t = await show('4 12:00', s, '#/malik');
   check('pantry: nothing marked, keema and prawn dishes still need stock', t, ['Nothing marked.', 'Order Chicken Keema (mince)', 'Order Prawn (jhinga)'], ['Tomorrow: Katsu']);
 
+  // 11. Soaked oats for breakfast on the 9th: she soaks them the evening before, and only stirs and serves in the morning.
+  t = await show('8 18:00', clone(SEED));
+  check('oats: soaking is an evening task the day before', t, ['Jaane se pehle', '1 cup oats, 2 tablespoon chia seeds', 'fridge mein rakh do']);
+  t = await show('9 10:00', clone(SEED));
+  check('oats: breakfast next morning', t, ['Bheege Oats (raat bhar)']);
+
+  // 12. Pantry picker: basics (spices, oils, rice, atta, onion, tomato, garlic) are not offered; other items are.
+  s = clone(SEED);
+  const mem2 = await show('4 12:00', s, '#/malik');
+  check('pantry summary still works with basics hidden', mem2, ['Nothing marked.', 'Can cook now:']);
+
   console.log(fails ? `\n${fails} FAILED` : '\nall workflow tests passed');
   process.exit(fails ? 1 : 0);
 })();

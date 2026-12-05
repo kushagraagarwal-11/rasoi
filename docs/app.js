@@ -256,9 +256,10 @@
     nimbu: 'e:🍋', kadi_patta: 'leaf:#25612C', pudina: 'leaf:#58B368', matar: 'seeds:#6DB33F', mushroom: 'bulb:#D8C7B0',
     patta_gobhi: 'leaf:#9CCB7A', shakarkandi: 'e:🍠', baingan: 'e:🍆', beans: 'leaf:#7DBA55', lettuce: 'leaf:#8BC34A',
     sb_curry: 'packet:#C8102E', nori: 'packet:#1F3A2B', rice_paper: 'packet:#F5F1E6', momo_sheets: 'packet:#F5F1E6',
-    coconut_milk: 'packet:#FFFFFF', tortilla: 'packet:#E9D3A5'
+    coconut_milk: 'packet:#FFFFFF', tortilla: 'packet:#E9D3A5',
+    oats: 'packet:#E6D5B0', chia: 'seeds:#3B3833', doodh: 'e:🥛', shahad: 'jar:#D9981E', kela: 'e:🍌'
   };
-  var DISH_EMOJI = { '🍛': 1, '🍚': 1, '🍣': 1, '🍳': 1, '🍲': 1, '🍗': 1, '🍤': 1, '🧀': 1, '🥔': 1 };
+  var DISH_EMOJI = { '🍛': 1, '🍚': 1, '🍣': 1, '🍳': 1, '🍲': 1, '🍗': 1, '🍤': 1, '🧀': 1, '🥔': 1, '🥣': 1 };
   function dishCat(r) {
     if (proteinOf(r)) return 'protein';
     var first = D.ing[(r.ing[0] || [])[0]];
@@ -696,9 +697,9 @@
     });
     h = '<h2>Pantry: what can we cook</h2>';
     if (O.pantry) {
-      h += '<p class="hint">Tap everything that is NOT in the house right now. Tap again to undo.</p>';
+      h += '<p class="hint">Tap everything that is NOT in the house right now. Tap again to undo. Spices, oils, ghee, rice, atta, onion, tomato, garlic, ginger and green chilli are taken as always there, so they are not listed.</p>';
       D.cats.forEach(function (c) {
-        var items = D.ingList.filter(function (g) { return g.cat === c.id && !/^(chicken|chicken_keema|prawn)$/.test(g.id); });
+        var items = D.ingList.filter(function (g) { return g.cat === c.id && (!g.basic || STATE.out[g.id]) && !/^(chicken|chicken_keema|prawn)$/.test(g.id); });
         if (items.length) h += '<h3>' + esc(c.en || EN_CAT[c.id] || c.name) + '</h3><div class="chips">' + items.map(function (g) {
           return '<button class="chip' + (STATE.out[g.id] ? ' on' : '') + '" data-o="out" data-id="' + g.id + '" data-on="' + (STATE.out[g.id] ? 0 : 1) + '">' + esc(g.name) + '</button>';
         }).join('') + '</div>';
