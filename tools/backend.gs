@@ -53,11 +53,14 @@ function isoDay(offset) { return new Date(Date.now() + 5.5 * 3600 * 1000 + offse
 
 function okOp(op) {
   var isDate = /^\d{4}-\d{2}-\d{2}$/, word = /^[a-z0-9_]{1,40}$/;
-  if (['skip', 'meal', 'note', 'holiday'].indexOf(op.type) >= 0 && !isDate.test(String(op.date))) return false;
+  if (['skip', 'meal', 'note', 'holiday', 'people', 'fb'].indexOf(op.type) >= 0 && !isDate.test(String(op.date))) return false;
   if (op.type === 'meal') return word.test(String(op.meal)) && (op.dishes === null || (Array.isArray(op.dishes) && op.dishes.every(function (d) { return word.test(String(d)); })));
   if (op.type === 'holiday') return op.k === null || word.test(String(op.k));
   if (op.type === 'stock_add') return word.test(String(op.protein)) && word.test(String(op.where)) && word.test(String(op.id)) && isDate.test(String(op.added));
   if (op.type === 'stock_del' || op.type === 'out') return word.test(String(op.id));
+  if (op.type === 'stock_adj') return word.test(String(op.id)) && Math.abs(op.delta | 0) <= 40;
+  if (op.type === 'fb') return word.test(String(op.rec));
+  if (op.type === 'people') return (op.n | 0) >= 1 && (op.n | 0) <= 8;
   return op.type === 'skip' || op.type === 'note';
 }
 
@@ -75,6 +78,9 @@ function applyOp(st, op) {
   else if (op.type === 'out') { st.out = st.out || {}; if (op.on) st.out[op.id] = 1; else delete st.out[op.id]; }
   else if (op.type === 'stock_add') st.stock.push({ id: op.id, protein: op.protein, where: op.where, portions: Math.max(1, Math.min(40, op.portions | 0)), added: op.added });
   else if (op.type === 'stock_del') st.stock = st.stock.filter(function (s) { return s.id !== op.id; });
+  else if (op.type === 'stock_adj') st.stock.forEach(function (s) { if (s.id === op.id) s.portions = Math.max(0, Math.min(40, (s.portions | 0) + (op.delta | 0))); });
+  else if (op.type === 'people') { d = day(); if (op.n && +op.n !== 2) d.n = Math.max(1, Math.min(8, op.n | 0)); else delete d.n; }
+  else if (op.type === 'fb') { st.fb = st.fb || {}; if (op.good || op.text) st.fb[op.rec] = { good: !!op.good, text: String(op.text || '').slice(0, 200), date: op.date }; else delete st.fb[op.rec]; }
   return st;
 }
 

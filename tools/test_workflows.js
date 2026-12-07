@@ -33,22 +33,23 @@ function check(name, text, must, mustNot) {
 (async () => {
   let s, t;
 
+  // Stock lines on her page show what is left AFTER today's packet (the owner page shows the same number).
   // 1. Normal day. Morning shows only the morning visit, with tonight's prep first.
   t = await show('4 10:00', clone(SEED));
   check('morning shows morning only, with prep for tonight', t,
-    ['Subah ka kaam', 'Shaam ke chicken ka packet fridge mein hona chahiye', 'dahi ko patle kapde', 'Besan Chilla', 'Chana Masala', 'Lunch thanda hone par'],
+    ['Subah ka kaam', 'Shaam ke chicken ka packet fridge mein hona chahiye', '1/2 cup dahi patle saaf kapde', 'Cheese Mushroom Omelette', '[Rajma]', 'Banane ke baad'],
     ['[Chicken Tikka (tave wala)]', 'Jaane se pehle']);
   t = await show('4 18:00', clone(SEED));
   check('evening shows dinner and tomorrow prep', t,
-    ['Shaam ka kaam', '[Chicken Tikka (tave wala)]', 'Jaane se pehle', 'Kal ke liye chicken ka 1 packet freezer se', 'Kal ka saaman dekh lo', 'freezer mein 8 packet'],
-    ['Besan Chilla']);
+    ['Shaam ka kaam', '[Chicken Tikka (tave wala)]', 'Jaane se pehle', 'Kal ke liye chicken ka 1 packet freezer se', 'Kal ka saaman dekh lo', 'freezer mein 7 packet'],
+    ['Cheese Mushroom Omelette']);
 
   // 2. "Nothing was cooked" on the 5th: same dish moves to the 6th, the thawed packet is reused, no second thaw.
   s = clone(SEED); s.days['2026-12-05'] = { skip: true, thawed: true };
   t = await show('5 18:00', s);
   check('not cooked: evening of that day asks for no new thaw', t, ['khana nahi banana'], ['Kal ke liye chicken ka 1 packet freezer se', '[Katsu Curry (air fryer)]']);
   t = await show('6 18:00', s);
-  check('not cooked: dish and packet carry to next day', t, ['[Katsu Curry (air fryer)]', 'freezer mein 6 packet, fridge mein 1 packet']);
+  check('not cooked: dish and packet carry to next day', t, ['[Katsu Curry (air fryer)]', 'freezer mein 6 packet'], ['fridge mein 1 packet']);
 
   // 3. Last-minute swap of dinner to a vegetarian dish on the 5th: packet waits, katsu comes on the 6th.
   s = clone(SEED); s.days['2026-12-05'] = { meals: { dinner: ['aloo_matar', 'roti'] }, thawed: true };
@@ -80,23 +81,23 @@ function check(name, text, must, mustNot) {
   t = await show('6 10:00', s);
   check('back from leave: morning check covers the packet not thawed last night', t, ['Agar abhi freezer mein hai, to abhi nikal kar fridge mein rakh do']);
   t = await show('6 18:00', s);
-  check('back from leave: rotation continues', t, ['[Katsu Curry (air fryer)]', 'freezer mein 7 packet']);
+  check('back from leave: rotation continues', t, ['[Katsu Curry (air fryer)]', 'freezer mein 6 packet']);
 
   // 7. Half-day leave (evening of the 5th): morning works, dinner is not cooked.
   s = clone(SEED); s.holidays['2026-12-05'] = { k: 'shaam', thawed: false };
   t = await show('5 10:00', s);
-  check('evening leave: morning still cooks, no prep for a dinner that will not happen', t, ['Dosa'], ['Shaam ke chicken ka packet']);
+  check('evening leave: morning still cooks, no prep for a dinner that will not happen', t, ['Sushi Roll'], ['Shaam ke chicken ka packet']);
 
-  // 8. Owner page: warning when soaking falls in a visit she is away for (rajma lunch on the 8th, leave on the evening of the 7th).
-  s = clone(SEED); s.holidays['2026-12-07'] = { k: 'shaam', thawed: false };
-  t = await show('7 10:00', s, '#/malik');
+  // 8. Owner page: warning when soaking falls in a visit she is away for (rajma lunch on the 11th, leave on the evening of the 10th).
+  s = clone(SEED); s.holidays['2026-12-10'] = { k: 'shaam', thawed: false };
+  t = await show('10 10:00', s, '#/malik');
   check('owner warned about prep that cannot happen', t, ['the cook is on leave, so this prep will not happen', 'Rajma bhigo do'], []);
-  check('owner page shows plan, stock, leave tracker', t, ['Today', 'Tomorrow', 'Add a delivery', 'In stock now', "Cook's leave", 'This month: 0.5 days']);
+  check('owner page shows plan, stock, leave tracker', t, ['Today', 'Tomorrow', 'Add a delivery', 'In stock (after', "Cook's leave", 'This month: 0.5 days']);
 
   // 9. Ticks show on the owner page.
   s = clone(SEED); s.ticks['2026-12-04'] = { 'subah|d:besan_chilla': 1 };
   t = await show('4 12:00', s, '#/malik');
-  check('owner sees what she ticked', t, ['✅ Besan Chilla', '⬜ Chana Masala']);
+  check('without the shared backend, her ticks are not shown as missing (they cannot reach this phone)', t, ['How was it?'], ['✅', '⬜', 'not ticked yet']);
 
   // 10. Pantry: with garlic and panko marked out, katsu (tomorrow) is flagged and "order garlic" lists what it unlocks.
   s = clone(SEED); s.out = { lehsun: 1, panko: 1 };
@@ -107,16 +108,41 @@ function check(name, text, must, mustNot) {
   t = await show('4 12:00', s, '#/malik');
   check('pantry: nothing marked, keema and prawn dishes still need stock', t, ['Nothing marked.', 'Order Chicken Keema (mince)', 'Order Prawn (jhinga)'], ['Tomorrow: Katsu']);
 
-  // 11. Soaked oats for breakfast on the 9th: she soaks them the evening before, and only stirs and serves in the morning.
-  t = await show('8 18:00', clone(SEED));
+  // 11. Soaked oats for breakfast on the 10th: she soaks them the evening before, and only stirs and serves in the morning.
+  t = await show('9 18:00', clone(SEED));
   check('oats: soaking is an evening task the day before', t, ['Jaane se pehle', '1 cup oats, 2 tablespoon chia seeds', 'fridge mein rakh do']);
-  t = await show('9 10:00', clone(SEED));
+  t = await show('10 10:00', clone(SEED));
   check('oats: breakfast next morning', t, ['Bheege Oats (raat bhar)']);
 
   // 12. Pantry picker: basics (spices, oils, rice, atta, onion, tomato, garlic) are not offered; other items are.
   s = clone(SEED);
   const mem2 = await show('4 12:00', s, '#/malik');
   check('pantry summary still works with basics hidden', mem2, ['Nothing marked.', 'Can cook now:']);
+
+  // 13. Guests: 4 people on the 5th -> two packets thawed the evening before, her page says double.
+  s = clone(SEED); s.days['2026-12-05'] = { n: 4 };
+  t = await show('4 18:00', s);
+  check('4 people tomorrow: thaw 2 packets', t, ['Kal ke liye chicken ke 2 packet freezer se']);
+  t = await show('5 18:00', s);
+  check('4 people today: banner and 2 packets used', t, ['4 log ke liye banana hai', 'chicken 2 packet', 'freezer mein 5 packet']);
+
+  // 14. Thawed packet waiting a second day: owner is told to cook it today.
+  s = clone(SEED); s.days['2026-12-05'] = { skip: true, thawed: true }; s.days['2026-12-06'] = { skip: true, thawed: true };
+  t = await show('6 12:00', s, '#/malik');
+  check('owner warned about a thawed packet that has waited', t, ['thawed for Sat, 5 Dec is still in the fridge']);
+
+  // 15. A delivery that arrives later today is not planned for tonight.
+  s = clone(SEED); s.stock = [{ id: 'k1', protein: 'keema', where: 'fridge', portions: 1, added: '2026-12-06' }].concat(s.stock);
+  t = await show('5 18:00', s);
+  check('delivery arriving later: tonight unchanged', t, ['[Katsu Curry (air fryer)]'], ['[Chicken Keema]']);
+
+  // 16. Slow dish first and the lunch box line in the morning.
+  t = await show('11 10:00', clone(SEED));
+  check('morning: start the slow dish first; pack the lunch box', t, ['Sabse pehle Rajma shuru karo', 'Banane ke baad']);
+
+  // 17. Owner: week shopping list and WhatsApp hint.
+  t = await show('4 12:00', clone(SEED), '#/malik');
+  check('owner: week shopping and next days', t, ['Shopping for the week', 'Next 5 days', 'Blinkit', 'tell the cook on WhatsApp']);
 
   console.log(fails ? `\n${fails} FAILED` : '\nall workflow tests passed');
   process.exit(fails ? 1 : 0);

@@ -1,0 +1,192 @@
+{
+ "recipes": {
+  "katsu_curry": {
+   "img": "dish/katsu_curry.jpg",
+   "by": "Andy Li",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chicken_katsu_curry_rice_-_Korpan.jpg"
+  },
+  "sushi": {
+   "img": "dish/sushi.jpg",
+   "by": "Mjyee",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Spam_sushi_with_cucumber_and_avacado_(Maki).jpg"
+  },
+  "fried_rice": {
+   "img": "dish/fried_rice.jpg",
+   "by": "Gaurav Dhwaj Khadka",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Egg_Fried_Rice.jpg"
+  },
+  "chicken_karaage": {
+   "img": "dish/chicken_karaage.jpg",
+   "by": "Ocdp",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chicken_karaage_006.jpg"
+  },
+  "soboro_don": {
+   "img": "dish/soboro_don.jpg",
+   "by": "katorisi",
+   "license": "CC BY 2.5",
+   "url": "https://commons.wikimedia.org/wiki/File:Tori-soboro-don,seasoned-chicken-powder,japan.JPG"
+  },
+  "chicken_meatballs": {
+   "img": "dish/chicken_meatballs.jpg",
+   "by": "Arnold Gatilao from Oakland, CA, USA",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Tsukune_(chicken_meatballs)_(16065642291).jpg"
+  },
+  "chicken_momos": {
+   "img": "dish/chicken_momos.jpg",
+   "by": "Gaurav Dhwaj Khadka",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Momo_2.jpg"
+  },
+  "rice_paper_rolls": {
+   "img": "dish/rice_paper_rolls.jpg",
+   "by": "N509FZ",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:G%E1%BB%8Fi_cu%E1%BB%91n_at_a_Vietnamese-style_restaurant_in_Beijing_(20180103175625).jpg"
+  },
+  "nasi_goreng": {
+   "img": "dish/nasi_goreng.jpg",
+   "by": "Helito",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Nasi_goreng_indonesia.jpg"
+  },
+  "chicken_satay": {
+   "img": "dish/chicken_satay.jpg",
+   "by": "Sumit Surai",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chicken_Satay_With_Peanut_Sauce.jpg"
+  },
+  "sesame_chicken": {
+   "img": "dish/sesame_chicken.jpg",
+   "by": "Paul Keller",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sesame_chicken_wth_broccoli.jpg"
+  },
+  "garlic_prawns": {
+   "img": "dish/garlic_prawns.jpg",
+   "by": "Dixitkedar",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Grilled_Garlic_butter_prawns_with_spicy_prawn_heads.jpg"
+  },
+  "prawn_fried_rice": {
+   "img": "dish/prawn_fried_rice.jpg",
+   "by": "Ralff Nestor Nacor",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Shrimp_Fried_Rice_(Taiwan).jpg"
+  },
+  "chicken_wrap": {
+   "img": "dish/chicken_wrap.jpg",
+   "by": "Miansari66",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Fajitas_Wraps.JPG"
+  },
+  "chicken_quesadilla": {
+   "img": "dish/chicken_quesadilla.jpg",
+   "by": "Daderot",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chicken_quesadilla_-_Massachusetts.jpg"
+  },
+  "dry_curry": {
+   "img": "dish/dry_curry.jpg",
+   "by": "Sig.",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Minoringo%27s_Keema_Curry_(6082188204).jpg"
+  },
+  "seekh_kabab": {
+   "img": "dish/seekh_kabab.jpg",
+   "by": "raasiel",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Seekh_Kebab.JPG"
+  },
+  "chicken_tikka_masala": {
+   "img": "dish/chicken_tikka_masala.jpg",
+   "by": "Oleg Yunakov",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chicken_Tikka_Masala_and_Kadai_Paneer.jpg"
+  },
+  "chicken_nimbu": {
+   "img": "dish/chicken_nimbu.jpg",
+   "by": "FarhanTahir90",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chiken_Steaks_in_Pakistan.jpg"
+  }
+ },
+ "ingredients": {
+  "nori": {
+   "img": "ing/nori.jpg",
+   "by": "Alice Wiegand, (Lyzzy)",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Nori.jpg"
+  },
+  "panko": {
+   "img": "ing/panko.jpg",
+   "by": "Safa.daneshvar",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:011221-Spicy-IMG_3990.jpg"
+  },
+  "chia": {
+   "img": "ing/chia.jpg",
+   "by": "formulatehealth",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chia_Seeds_with_the_word_Chia_spelled_out.jpg"
+  },
+  "oats": {
+   "img": "ing/oats.jpg",
+   "by": "Yonygg",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Rolled_oats_2.jpg"
+  },
+  "rice_paper": {
+   "img": "ing/rice_paper.jpg",
+   "by": "Wanderingspoon",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Handmade_rice_paper_wrappers_drying_on_bamboo_mats.jpg"
+  },
+  "tortilla": {
+   "img": "ing/tortilla.jpg",
+   "by": "Vigilantcosmicpenguin",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Stacks_of_corn_tortillas_and_flour_tortillas_and_a_large_flour_tortilla,_top_view.jpg"
+  },
+  "momo_sheets": {
+   "img": "ing/momo_sheets.jpg",
+   "by": "褒忠國中 雲端網",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Dumpling_wrappers_at_a_culinary_class_in_Baozhong_Junior_High_School_2014-10-31.jpg"
+  },
+  "kecap_manis": {
+   "img": "ing/kecap_manis.jpg",
+   "by": "Jdmtdktdht",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Kecap_manis_%26_kecap_asin.jpg"
+  },
+  "chatai": {
+   "img": "ing/chatai.jpg",
+   "by": "Wikimedia Commons user",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:MakisuMats.Japan.jpg"
+  },
+  "sb_curry": {
+   "img": "ing/sb_curry.jpg",
+   "by": "Motokoka",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Curry_Roux_blocks_02.jpg"
+  },
+  "tofu": {
+   "img": "ing/tofu.jpg",
+   "by": "Fumikas Sagisavas",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Shrimp_cakes_(20241012).jpg"
+  },
+  "til": {
+   "img": "ing/til.jpg",
+   "by": "dabok2014",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Toasted_sesame_seeds_1.jpg"
+  }
+ }
+}

@@ -6,10 +6,9 @@
     {"id": "lunch", "name": "Lunch", "emoji": "☀️"},
     {"id": "dinner", "name": "Dinner", "emoji": "🌙"}
   ],
-  "_shifts_help": "Cook do baar aati hai. until = is time (India) tak yahi shift dikhegi. meals = us baar kya banta hai. after = banane ke baad ka kaam; t = screen par, s = audio ke liye Hindi. after wali line SAMPLE hai.",
+  "_shifts_help": "Cook do baar aati hai. until = is time (India) tak yahi shift dikhegi (subah ka kaam 4 baje tak, taaki lunch pack karte waqt page na badle). meals = us baar kya banta hai. pack = in meals ke dishes ki dabba wali line (recipe.dabba) banane ke baad dikhegi. after = aur koi kaam; t = screen par, s = audio ke liye Hindi.",
   "shifts": [
-    {"id": "subah", "name": "Subah ka kaam", "emoji": "🌅", "until": "14:00", "meals": ["nashta", "lunch"],
-     "after": [{"t": "Lunch thanda hone par dabbe mein band karke rakh do.", "s": "लंच ठंडा होने पर डब्बे में बंद करके रख दो।"}]},
+    {"id": "subah", "name": "Subah ka kaam", "emoji": "🌅", "until": "16:00", "meals": ["nashta", "lunch"], "pack": ["lunch"], "after": []},
     {"id": "shaam", "name": "Shaam ka kaam", "emoji": "🌙", "meals": ["dinner"], "after": []}
   ],
   "state": {
@@ -52,29 +51,37 @@
         ["prawn_fried_rice"]
       ]
     },
+    "_other_help": "7 din ka chakkar (din ke hisaab se). Zyada tar bina Indian khana: owners yahi chahte hain; Indian sirf woh jo unhone maanga (rajma chawal, kadhi, paratha, egg bhurji).",
     "other": {
       "nashta": [
+        ["overnight_oats"],
+        ["cheese_omelette"],
         ["egg_bhurji", "roti"],
-        ["besan_chilla"],
-        ["dosa", "nariyal_chutney"],
-        ["aloo_paratha"],
-        ["idli", "nariyal_chutney"],
-        ["egg_bhurji", "paratha"],
-        ["overnight_oats"]
+        ["pb_overnight_oats"],
+        ["shakshuka"],
+        ["banana_oat_pancakes"],
+        ["aloo_paratha"]
       ],
       "lunch": [
+        ["singapore_noodles"],
         ["rajma", "chawal"],
-        ["chana_masala", "chawal"],
+        ["teriyaki_tofu"],
+        ["pasta_salad"],
         ["kadhi", "chawal"],
-        ["aloo_matar", "roti"],
+        ["veg_quesadilla"],
         ["fried_rice"]
       ],
       "dinner": [
+        ["shakshuka"],
+        ["veg_quesadilla"],
         ["chana_masala", "roti"],
-        ["aloo_matar", "paratha"],
-        ["rajma", "roti"],
-        ["egg_bhurji", "paratha"]
+        ["singapore_noodles"]
       ]
+    },
+    "_weekday_help": "Kisi din ka pakka khana (protein wale meal ko chhod kar). Weekend par owners ghar par hote hain: sushi aur tempura tab.",
+    "weekday": {
+      "sat": {"lunch": ["sushi"]},
+      "sun": {"lunch": ["veg_tempura", "chawal"]}
     }
   }
 }

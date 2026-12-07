@@ -1,8 +1,14 @@
 {
-  "_help": "Woh baatein jo baar baar bolni padti hain. Aaj wale page par 'Hamesha yaad rakho' mein dikhti hain. t = screen par, s = audio ke liye Hindi. Pehli line aapki hai; baaki SAMPLE hain, badal do ya hata do.",
-  "items": [
-    {"t": "Har cheez mein tel kam daalna hai. Jitna likha hai utna hi.", "s": "हर चीज़ में तेल कम डालना है। जितना बताया है, उतना ही।"},
-    {"t": "Kachcha chicken chhoone ke baad haath, chaku aur board sabun se dho lo.", "s": "कच्चा चिकन छूने के बाद हाथ, चाकू और बोर्ड साबुन से धो लो।"},
-    {"t": "Khana banane ke baad gas ka knob band karna mat bhoolo.", "s": "खाना बनाने के बाद गैस का नॉब बंद करना मत भूलो।"}
-  ]
+ "_help": "Woh baatein jo yaad dilani hain. Aaj wale page par 'Yaad rakhna' mein dikhti hain. when = 'protein' ho to sirf chicken/prawn wale din dikhegi. t = screen par, s = audio ke liye Hindi.",
+ "items": [
+  {
+   "t": "Didi ko kam tel pasand hai. Jitna tel likha hai, utna hi daalna.",
+   "s": "दीदी को कम तेल पसंद है। जितना तेल लिखा है, उतना ही डालना।"
+  },
+  {
+   "t": "Kachcha chicken ya prawn chhoone ke baad haath, chaku aur board sabun se dho lo.",
+   "s": "कच्चा चिकन या झींगा छूने के बाद हाथ, चाकू और बोर्ड साबुन से धो लो।",
+   "when": "protein"
+  }
+ ]
 }

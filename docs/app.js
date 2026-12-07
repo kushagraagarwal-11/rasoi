@@ -4,7 +4,7 @@
    document: read from the backend if menu.json has backend_url, else kept on this phone. */
 (function () {
   var app = document.getElementById('app');
-  var D = { ing: {}, ingList: [], cats: [], rec: {}, recList: [], menu: null, rules: [] };
+  var D = { ing: {}, ingList: [], cats: [], rec: {}, recList: [], menu: null, rules: [], mach: {} };
   var DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
   var DAY_NAMES = ['Ravivaar', 'Somvaar', 'Mangalvaar', 'Budhvaar', 'Guruvaar', 'Shukravaar', 'Shanivaar'];
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -46,6 +46,7 @@
     STATE = s || {}; STATE.stock = STATE.stock || []; STATE.days = STATE.days || {}; STATE.ticks = STATE.ticks || {};
     STATE.holidays = STATE.holidays || {};     // { 'YYYY-MM-DD': { k: 'full' | shift id, thawed } } = the cook's leave
     STATE.out = STATE.out || {};               // { ingredient id: 1 } = not in the house right now
+    STATE.fb = STATE.fb || {};                 // { recipe id: {good, text, date} } = the owners' last word on a dish
     SIM = {};
   }
   function applyOp(st, op) {
@@ -62,6 +63,9 @@
     else if (op.type === 'out') { st.out = st.out || {}; if (op.on) st.out[op.id] = 1; else delete st.out[op.id]; }
     else if (op.type === 'stock_add') st.stock.push({ id: op.id, protein: op.protein, where: op.where, portions: Math.max(1, Math.min(40, op.portions | 0)), added: op.added });
     else if (op.type === 'stock_del') st.stock = st.stock.filter(function (s) { return s.id !== op.id; });
+    else if (op.type === 'stock_adj') st.stock.forEach(function (s) { if (s.id === op.id) s.portions = Math.max(0, Math.min(40, (s.portions | 0) + (op.delta | 0))); });
+    else if (op.type === 'people') { d = day(); if (op.n && +op.n !== 2) d.n = Math.max(1, Math.min(8, op.n | 0)); else delete d.n; }
+    else if (op.type === 'fb') { st.fb = st.fb || {}; if (op.good || op.text) st.fb[op.rec] = { good: !!op.good, text: String(op.text || '').slice(0, 200), date: op.date }; else delete st.fb[op.rec]; }
     return st;
   }
   var BACKEND = '', PIN = store('rasoi_pin') || '';
@@ -123,7 +127,7 @@
      rotation. "Not cooked", or a last-minute swap to a dish without that protein, uses no
      portion: the packet thawed for that day waits in the fridge and is used the next day. */
   function runSim(toIso) {
-    var P = D.menu.plan || {}, pm = P.protein_meal || 'dinner', cnt = {}, carry = {};
+    var P = D.menu.plan || {}, pm = P.protein_meal || 'dinner', cnt = {}, carry = {}, since = {};   // since = day a waiting thawed packet was first meant for
     var stocks = STATE.stock.map(function (s) { return { id: s.id, protein: s.protein, where: s.where, added: s.added, total: s.portions, left: s.portions }; })
       .sort(function (a, b) { return a.added < b.added ? -1 : a.added > b.added ? 1 : 0; });
     var end = dayNum(toIso), start = stocks.length ? Math.min(dayNum(stocks[0].added), end) : end;
@@ -134,10 +138,12 @@
       for (i = 0; i < stocks.length; i++) { s = stocks[i]; if (s.where !== 'fridge' && s.left > 0 && s.added <= iso && (!pr || pr === s.protein)) return { kind: 'freezer', protein: s.protein, s: s }; }
       return null;
     }
-    function take(src) { if (src.kind === 'carry') carry[src.protein]--; else src.s.left--; }
+    function take(src) { if (src.kind === 'carry') { if (!--carry[src.protein]) delete since[src.protein]; } else src.s.left--; }
+    function takeN(src, n, iso) { take(src); for (var k = 1; k < n; k++) { var more = pick(src.protein, iso); if (more) take(more); } }
     function keepThawed(wasThawed, iso) {      // the packet thawed for today stays in the fridge
       var src = pick(null, iso);
-      if (src && src.kind === 'freezer' && wasThawed) { src.s.left--; carry[src.protein] = (carry[src.protein] || 0) + 1; }
+      if (src && src.kind === 'freezer' && wasThawed) { src.s.left--; carry[src.protein] = (carry[src.protein] || 0) + 1; if (!since[src.protein]) since[src.protein] = iso; }
+      else if (src && src.kind === 'carry' && !since[src.protein]) since[src.protein] = iso;
     }
     function snapshot(iso) {
       var out = {};
@@ -155,24 +161,35 @@
       var hol = STATE.holidays[iso] || null, offAll = !!day.skip || !!(hol && hol.k === 'full'), off = {};
       (D.menu.shifts || []).forEach(function (sh) { if (offAll || (hol && hol.k === sh.id)) sh.meals.forEach(function (m) { off[m] = 1; }); });
       if (offAll) D.menu.meals.forEach(function (m) { off[m.id] = 1; });
-      var rec = { meals: {}, note: day.note || '', skip: offAll, holiday: hol ? hol.k : null, off: off, from: null, protein: null, stock: snapshot(iso), changed: {} };
+      // a thawed packet that was meant for an earlier day and is still waiting: it must be cooked today
+      var waiting = {}; Object.keys(since).forEach(function (k) { if (carry[k] > 0 && since[k] < iso) waiting[k] = since[k]; });
+      var people = day.n || 2, packs = Math.max(1, Math.ceil(people / 2));
+      var rec = { meals: {}, note: day.note || '', skip: offAll, holiday: hol ? hol.k : null, off: off, from: null, protein: null, stock: snapshot(iso), changed: {}, people: people, packs: packs, waiting: waiting };
       Object.keys(P.other || {}).forEach(function (meal) { var l = P.other[meal]; if (l && l.length) rec.meals[meal] = l[d % l.length]; });
+      // fixed dishes on a weekday (e.g. sushi on Saturday lunch, when the owners are home): plan.weekday.sat.lunch
+      var wk = (P.weekday || {})[DAYS[new Date(d * 86400000).getUTCDay()]] || {};
+      Object.keys(wk).forEach(function (meal) { if (meal !== pm) rec.meals[meal] = wk[meal]; });
       var ov = day.meals && day.meals[pm];
       if (off[pm]) keepThawed(day.skip ? day.thawed !== false : !!(hol && hol.thawed), iso);
       else if (ov) {
         ov.forEach(function (id) { if (!want && D.rec[id]) want = proteinOf(D.rec[id]); });
-        if (want) { src = pick(want, iso); if (src) { take(src); rec.from = src.kind; } rec.protein = want; }
+        if (want) { src = pick(want, iso); if (src) { takeN(src, packs, iso); rec.from = src.kind; } rec.protein = want; }
         else keepThawed(day.thawed !== false, iso);
       } else {
         src = pick(null, iso);
         var rot = src ? (P.rotation || {})[src.protein] || [] : [];
         if (rot.length) {
-          take(src); cnt[src.protein] = cnt[src.protein] || 0;
+          takeN(src, packs, iso); cnt[src.protein] = cnt[src.protein] || 0;
           rec.meals[pm] = rot[cnt[src.protein]++ % rot.length]; rec.from = src.kind; rec.protein = src.protein;
         }
       }
       Object.keys(day.meals || {}).forEach(function (meal) { rec.meals[meal] = day.meals[meal]; rec.changed[meal] = 1; });
+      // no plain rice twice a day: if lunch is a rice dish, the plain rice planned with dinner becomes roti (owner changes are left alone)
+      var riceAt = function (ids) { return (ids || []).some(function (id) { var r = D.rec[id]; return r && r.ing.some(function (x) { return x[0] === 'chawal' || x[0] === 'sushi_chawal'; }); }); };
+      if (!rec.changed[pm] && riceAt(rec.meals.lunch) && (rec.meals[pm] || []).indexOf('chawal') >= 0 && D.rec.roti)
+        rec.meals[pm] = rec.meals[pm].map(function (id) { return id === 'chawal' ? 'roti' : id; });
       Object.keys(off).forEach(function (meal) { rec.meals[meal] = []; });
+      rec.after = snapshot(iso);                 // what is left once today's packet is used: one number for both pages
       rec.stocks = stocks.map(function (s) { return { id: s.id, protein: s.protein, where: s.where, added: s.added, total: s.total, left: s.left }; });
       SIM[iso] = rec;
     }
@@ -303,7 +320,8 @@
   }
   function dishCard(id, key) {
     var r = D.rec[id];
-    var a = '<a class="dish" href="#/r/' + id + '">' + pic(r, 'd') + '<span class="dt"><b>' + esc(r.name) + '</b><small>' + ic('clock') + esc(r.time || '') + '</small></span><span class="go">' + ic('chev') + '</span></a>';
+    var a = '<a class="dish" href="#/r/' + id + '">' + pic(r, 'd') + '<span class="dt"><b>' + esc(r.name) + '</b>' + (key && isNew(id) ? '<em class="new">Nayi dish</em>' : '') +
+      '<small>' + ic('clock') + esc(r.time || '') + '</small></span><span class="go">' + ic('chev') + '</span></a>';
     return key ? '<div class="row' + (ticked(key) ? ' done' : '') + '">' + a + tickBtn(key) + '</div>' : a;
   }
   function taskCard(t) {
@@ -315,13 +333,13 @@
   function cell(id, qty, i) {
     var g = D.ing[id]; if (!g) return '';
     return '<button class="icell" data-zoom="' + i + '" id="c' + i + '">' + pic(g, 'i') + '<span class="ct"><b>' + nameHTML(g.name) + '</b>' +
-      (qty ? '<small>' + spoons(esc(qty)) + '</small>' : '') + '</span></button>';
+      (qty ? '<small>' + spoons(esc(qty)) + '</small>' : '') + (g.hint ? '<span class="hn">' + ic('zoom') + 'Yeh kya hai?</span>' : '') + '</span></button>';
   }
   function pickCell(id, i) {
     var g = D.ing[id]; if (!g) return '';
     return '<div class="cell' + (picked[id] ? ' miss' : '') + '"><button class="zoom" data-zoom="' + i + '" aria-label="Badi photo">' + pic(g, 'i') +
       '<span class="zb">' + ic('zoom') + '</span></button><button class="cbody" data-ing="' + id + '" data-pick="1"><b>' + nameHTML(g.name) + '</b>' +
-      (picked[id] ? '<small>' + ic('close') + 'Nahi hai</small>' : '') + '</button></div>';
+      (picked[id] ? '<small>' + ic('close') + 'Nahi hai</small>' : KQ[id] && location.hash.indexOf('kal') >= 0 ? '<span class="need">' + spoons(esc(KQ[id].join(' + '))) + '</span>' : '') + '</button></div>';
   }
   function mealsHTML(menu) {
     var h = '';
@@ -341,11 +359,29 @@
        - a frozen packet: into the fridge the evening before, plus a morning check.
        - a packet already in the fridge (fresh, or carried over): the morning check only.
      "first" = needed later today, so do it first. "last" = for tomorrow, do before leaving. */
+  // why = said once on every thaw card, so she never thaws on the counter
+  var THAW_WHY = ' Bahar mat rakhna, bahar rakhne se kharab ho jaata hai. Fridge mein raat bhar mein dheere pighal jaata hai.';
   var THAW = {
-    breast: { thaw: 'Kal ke liye chicken ka 1 packet freezer se nikal kar fridge mein rakh do.', check: 'Shaam ke chicken ka packet fridge mein hona chahiye. Agar abhi freezer mein hai, to abhi nikal kar fridge mein rakh do.' },
-    keema: { thaw: 'Kal ke liye keema ka 1 packet freezer se nikal kar fridge mein rakh do.', check: 'Shaam ke keema ka packet fridge mein hona chahiye. Agar abhi freezer mein hai, to abhi nikal kar fridge mein rakh do.' },
-    prawn: { thaw: 'Kal ke liye prawn ka 1 packet freezer se nikal kar fridge mein rakh do.', check: 'Shaam ke prawn ka packet fridge mein hona chahiye. Agar abhi freezer mein hai, to abhi nikal kar fridge mein rakh do.' }
+    breast: { thaw: 'Kal ke liye chicken ka 1 packet freezer se nikal kar fridge mein rakh do.' + THAW_WHY, check: 'Shaam ke chicken ka packet fridge mein hona chahiye. Agar abhi freezer mein hai, to abhi nikal kar fridge mein rakh do.' },
+    keema: { thaw: 'Kal ke liye keema ka 1 packet freezer se nikal kar fridge mein rakh do.' + THAW_WHY, check: 'Shaam ke keema ka packet fridge mein hona chahiye. Agar abhi freezer mein hai, to abhi nikal kar fridge mein rakh do.' },
+    prawn: { thaw: 'Kal ke liye prawn ka 1 packet freezer se nikal kar fridge mein rakh do.' + THAW_WHY, check: 'Shaam ke prawn ka packet fridge mein hona chahiye. Agar abhi freezer mein hai, to abhi nikal kar fridge mein rakh do.' }
   };
+  function thawText(pr, n) { return n > 1 ? THAW[pr].thaw.replace('ka 1 packet', 'ke ' + n + ' packet') : THAW[pr].thaw; }
+  function mins(r) {                             // "50 min", "1 ghanta", "20 min + 30 min rakhna" -> active minutes of the first part
+    var s = String(r.time || '').split(' + ')[0], m = /(\d+)\s*min/.exec(s), h = /(\d+(?:\.\d+)?)\s*ghant/.exec(s);
+    return (h ? Math.round(+h[1] * 60) : 0) + (m ? +m[1] : 0);
+  }
+  // Lunch-box lines for the dishes packed in this visit (recipe.dabba), then the visit's own fixed lines.
+  function afterTasks(sh, menu) {
+    var out = [];
+    (sh.pack || []).forEach(function (meal) {
+      (menu.meals[meal] || []).forEach(function (id) {
+        var r = D.rec[id]; if (r && r.dabba) out.push({ key: sh.id + '|b:' + id, t: r.dabba.t, src: 'r/' + id + '_dabba.mp3' });
+      });
+    });
+    (sh.after || []).forEach(function (a, n) { out.push({ key: sh.id + '|a:' + (n + 1), t: a.t, src: 'shift/' + sh.id + '_' + (n + 1) + '.mp3' }); });
+    return out;
+  }
   // base = which day's task lists to build (0 = today). Also returns "missed": prep that cannot
   // happen because the cook is on leave in that visit, or that is overdue - shown to the owner.
   function shiftTasks(base) {
@@ -372,10 +408,13 @@
         sh.meals.forEach(function (meal) {
           (menu.meals[meal] || []).forEach(function (id) {
             var r = D.rec[id]; if (!r) return;
+            // the slowest dish of a visit is started first (rajma in the cooker before the breakfast)
+            if (mins(r) >= 45 && sh.meals.length > 1) add(off, si, 'first', { key: 's:' + id, t: 'Sabse pehle ' + r.name + ' shuru karo. Isme ' + String(r.time).split(' + ')[0] + ' lagta hai.', src: 'r/' + id + '_name.mp3|ui/shuru.mp3' });
             (r.prep || []).forEach(function (p, n) { add(pOff, pSi, bucket, { key: 'p:' + id + ':' + (n + 1), t: p.t, src: 'r/' + id + '_prep' + (n + 1) + '.mp3', rec: id }); });
             var pr = proteinOf(r); if (!pr) return;
             var frozen = meal === pm ? menu.from === 'freezer' : true;       // planner knows where the protein meal's packet is
-            if (frozen) add(off - 1, last, 'last', { key: 't:' + pr, t: THAW[pr].thaw, src: 'ui/thaw_' + CLIP[pr] + '.mp3' });
+            var np = meal === pm ? menu.packs || 1 : 1;
+            if (frozen) add(off - 1, last, 'last', { key: 't:' + pr, t: thawText(pr, np), src: np > 1 ? 'ui/thaw2_' + CLIP[pr] + '.mp3' : 'ui/thaw_' + CLIP[pr] + '.mp3' });
             if (si === last && last > 0) add(off, 0, 'first', { key: 'c:' + pr, t: THAW[pr].check, src: 'ui/check_' + CLIP[pr] + '.mp3' });
           });
         });
@@ -387,11 +426,12 @@
   }
 
   var QUEUES = {};
+  function qAdd(q, src) { String(src).split('|').forEach(function (s) { q.push({ src: s }); }); }   // one task can be two clips
   function shiftHTML(si, menu, tasks, isNow) {
     var S = D.menu.shifts, sh = S[si], T = tasks[si], q = [], body = '', dishes = '', dq = [];
     if (T.first.length) {
       body += '<h3>' + ic('clock') + 'Sabse pehle (isme time lagta hai)</h3>' + T.first.map(taskCard).join('');
-      q.push({ src: 'ui/pehle.mp3' }); T.first.forEach(function (t) { q.push({ src: t.src }); });
+      q.push({ src: 'ui/pehle.mp3' }); T.first.forEach(function (t) { qAdd(q, t.src); });
     }
     sh.meals.forEach(function (mid) {
       var m = D.menu.meals.filter(function (x) { return x.id === mid; })[0] || { name: mid };
@@ -406,15 +446,14 @@
     if (nothing) body += '<div class="empty">Is time khana nahi banana hai.</div>';
     else if (dishes) { body += dishes; q.push({ src: 'ui/banana.mp3' }); q = q.concat(dq); }
     else body += '<div class="empty">Is time ka khana abhi tay nahi hua.<br>Didi se pooch lo.</div>';
-    if (!nothing) (sh.after || []).forEach(function (a, n) {
+    if (!nothing) afterTasks(sh, menu).forEach(function (t, n) {
       if (!n) { body += '<h3>' + ic('pot') + 'Banane ke baad</h3>'; q.push({ src: 'ui/baad.mp3' }); }
-      var t = { key: sh.id + '|a:' + (n + 1), t: a.t, src: 'shift/' + sh.id + '_' + (n + 1) + '.mp3' };
-      body += taskCard(t); q.push({ src: t.src });
+      body += taskCard(t); qAdd(q, t.src);
     });
     var isLast = si === S.length - 1;
     if (T.last.length || isLast) {
       body += '<h3>' + ic('cal') + 'Jaane se pehle (kal ke liye)</h3>' + T.last.map(taskCard).join('');
-      q.push({ src: 'ui/jaane.mp3' }); T.last.forEach(function (t) { q.push({ src: t.src }); });
+      q.push({ src: 'ui/jaane.mp3' }); T.last.forEach(function (t) { qAdd(q, t.src); });
       if (isLast) {
         var kk = sh.id + '|k';
         body += '<div class="row' + (ticked(kk) ? ' done' : '') + '"><a class="dish" href="#/kal"><span class="pic" data-cat="anaaj">' + ic('basket') + '</span><span class="dt"><b>Kal ka saaman dekh lo</b><small>Jo nahi hai woh bata do</small></span><span class="go">' + ic('chev') + '</span></a>' + tickBtn(kk) + '</div>';
@@ -434,7 +473,7 @@
 
   /* ---------- "nahi hai" picking + WhatsApp ---------- */
   // Picks are kept as a draft on this phone until sent, so opening a dish and coming back keeps them.
-  var picked = {}, sendTitle = '', K = { cat: '' };
+  var picked = {}, sendTitle = '', K = { cat: '' }, KQ = {};
   function draftKey() {
     var h = location.hash.replace(/^#\/?/, '');
     return h === 'kal' ? 'rasoi_draft_kal_' + indiaDay(1).iso : h === 'khatam' ? 'rasoi_draft_khatam' : '';
@@ -450,10 +489,21 @@
     }).join('') + '</div>' : '') +
       '<button class="big send" id="send"' + (n ? '' : ' disabled') + '>WhatsApp par bhejo' + (n ? ' (' + n + ')' : '') + '</button></div>';
   }
+  // Kal: split by when it is needed (morning cooking -> order tonight), with the amount and the dish
+  function kalLines(ids) {
+    function line(id) { var g = D.ing[id]; return '• ' + g.name + (KQ[id] && location.hash.indexOf('kal') >= 0 ? ' - ' + KQ[id].join(' + ') : ''); }
+    if (location.hash.indexOf('kal') < 0) return ids.map(line).join('\n');
+    var S = D.menu.shifts || [], menu = dayPlan(indiaDay(1).iso), early = {};
+    (S[0] ? S[0].meals : []).forEach(function (m) { (menu.meals[m] || []).forEach(function (rid) { if (D.rec[rid]) D.rec[rid].ing.forEach(function (x) { early[x[0]] = 1; }); }); });
+    // anything a dish needs for prep tonight (soaking, marinating) is needed tonight
+    S.forEach(function (sh, si) { if (si === 0) return; sh.meals.forEach(function (m) { (menu.meals[m] || []).forEach(function (rid) { if (D.rec[rid] && (D.rec[rid].prep || []).length) D.rec[rid].ing.forEach(function (x) { early[x[0]] = 1; }); }); }); });
+    var a = ids.filter(function (id) { return early[id]; }), b = ids.filter(function (id) { return !early[id]; });
+    return (a.length ? 'KAL SUBAH ke liye (aaj raat mangwa lo):\n' + a.map(line).join('\n') : '') + (a.length && b.length ? '\n\n' : '') +
+      (b.length ? 'Kal shaam tak chahiye:\n' + b.map(line).join('\n') : '');
+  }
   function sendWhatsApp() {
     var ids = Object.keys(picked); if (!ids.length) return;
-    var lines = ids.map(function (id) { var g = D.ing[id]; return '• ' + g.name + (g.link ? ' - ' + g.link : ''); });
-    var msg = sendTitle + '\n' + lines.join('\n'); // no emoji: WhatsApp links garble them
+    var msg = sendTitle + '\n' + kalLines(ids); // no emoji: WhatsApp links garble them
     markOut(ids);
     var k = draftKey(); if (k) store(k, {});
     picked = {}; render();                       // sent: start the next list empty
@@ -469,6 +519,7 @@
     var x = ZL.rows[OV.i], g = D.ing[x[0]] || { id: x[0], name: x[0] }, n = ZL.rows.length;
     return '<div class="pv" role="dialog" aria-modal="true"><button class="x" data-x="1" aria-label="Band karo">' + ic('close') + '</button>' +
       '<div class="big-pic">' + pic(g, 'i') + '</div><h2>' + nameHTML(g.name) + '</h2>' + (x[1] ? '<p class="qty">' + spoons(esc(x[1])) + '</p>' : '') +
+      (g.hint ? '<p class="ihint">' + esc(g.hint) + '</p>' : '') + (g.credit ? '<p class="credit">Photo: ' + esc(g.credit.by) + ', ' + esc(g.credit.license) + '</p>' : '') +
       '<div class="nav3"><button data-nav="-1"' + (OV.i ? '' : ' disabled') + ' aria-label="Pichhla">' + ic('chev', 'lf') + '</button>' +
       spk('data-say="1"', 'Naam suno') + '<button data-nav="1"' + (OV.i < n - 1 ? '' : ' disabled') + ' aria-label="Agla">' + ic('chev') + '</button></div>' +
       (ZL.pick ? '<div class="toggle"><button data-have="1" class="have' + (picked[g.id] ? '' : ' on') + '">' + ic('check') + 'Hai</button>' +
@@ -547,7 +598,16 @@
   });
 
   /* ---------- cook's screens ---------- */
-  function noteHTML(menu) { return menu.note ? '<div class="note">' + ic('note') + '<span>' + esc(menu.note) + '</span></div>' : ''; }
+  function noteHTML(menu) {
+    return (menu.people > 2 ? '<div class="note big">' + ic('users') + '<span>' + menu.people + ' log ke liye banana hai. Har cheez double karo' + (menu.packs > 1 ? ' (chicken ' + menu.packs + ' packet)' : '') + '.</span>' + spk('data-src="ui/double.mp3"') + '</div>' : '') +
+      (menu.note ? '<div class="note">' + ic('note') + '<span>' + esc(menu.note) + '</span></div>' : '');
+  }
+  // A dish she has never ticked as made on this phone is "new": she gets the picture, the first-time tip and a nudge to listen the evening before.
+  function isNew(id) {
+    var r = D.rec[id]; if (!r || !r.desc) return false;   // only dishes with a description are the unfamiliar ones
+    for (var d in STATE.ticks) for (var k in STATE.ticks[d]) if (k.slice(-(id.length + 3)) === '|d:' + id) return false;
+    return true;
+  }
   function vAaj() {
     var day = indiaDay(0), menu = dayPlan(day.iso), S = D.menu.shifts || [], h;
     TODAY = day.iso;
@@ -563,25 +623,42 @@
       h += now !== clock ? '<button class="other" data-peek="-1">' + ic('back') + 'Abhi ka kaam</button>'
         : '<button class="other" data-peek="' + other + '">' + esc(S[other].name) + ' dekho' + ic('chev') + '</button>';
     }
-    return h + stockHTML(menu.stock) +
-      (D.rules.length ? '<h2>Hamesha yaad rakho</h2>' + D.rules.map(function (r, i) {
-        return '<div class="step prep"><p>' + esc(r.t) + '</p><div class="acts one">' + spk('data-src="rule/' + (i + 1) + '.mp3"', 'Suno') + '</div></div>';
-      }).join('') : '') + '<p class="src"><a href="#/malik">Malik ke liye</a></p>';
+    // rules: only the ones that matter today (the raw-chicken rule on chicken days), never a daily lecture
+    var rules = D.rules.map(function (r, i) { return [r, i]; }).filter(function (x) { return x[0].when !== 'protein' || menu.protein; });
+    return h + stockHTML(menu.after || menu.stock) +
+      (rules.length ? '<h2>Yaad rakhna</h2>' + rules.map(function (x) {
+        return '<div class="step prep"><p>' + esc(x[0].t) + '</p><div class="acts one">' + spk('data-src="rule/' + (x[1] + 1) + '.mp3"', 'Suno') + '</div></div>';
+      }).join('') : '');
   }
 
   function vKal() {
-    var day = indiaDay(1), menu = dayPlan(day.iso), ids = dishesOf(menu), need = [], h;
+    var day = indiaDay(1), menu = dayPlan(day.iso), ids = dishesOf(menu), need = [], qty = {}, h;
     sendTitle = 'Kal (' + day.label + ') ke liye yeh saaman NAHI hai:';
     h = top('Kal kya banana hai', day.label, 'kal') + noteHTML(menu);
     if (!ids.length) return h + '<div class="empty">' + (menu.skip ? 'Kal khana nahi banana hai.' : 'Kal ka khana abhi tay nahi hua.') + '</div>';
     h += '<div class="meals">' + mealsHTML(menu) + '</div>';
-    ids.forEach(function (id) { D.rec[id].ing.forEach(function (x) { if (need.indexOf(x[0]) < 0 && D.ing[x[0]]) need.push(x[0]); }); });
+    var fresh = ids.filter(isNew);
+    if (fresh.length) h += '<div class="note new">' + ic('book') + '<span><b>Nayi dish: ' + esc(fresh.map(function (id) { return D.rec[id].name; }).join(', ')) +
+      '.</b> Aaj ghar jaane se pehle ek baar photo dekh lo aur tareeka sun lo.</span></div>';
+    ids.forEach(function (id) {
+      D.rec[id].ing.forEach(function (x) {
+        if (!D.ing[x[0]]) return;
+        if (need.indexOf(x[0]) < 0) need.push(x[0]);
+        (qty[x[0]] = qty[x[0]] || []).push(x[1]);
+      });
+    });
     // like things next to each other (vegetables, then fridge, ...), so she can check one shelf at a time; no headings
     var co = D.cats.map(function (c) { return c.id; }), pos = function (id) { var k = co.indexOf(D.ing[id].cat); return k < 0 ? co.length : k; };
     need = need.map(function (id, n) { return [id, n]; }).sort(function (a, b) { return pos(a[0]) - pos(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
-    ZL = { rows: need.map(function (id) { return [id, '']; }), pick: true };
-    h += '<h2>Kal ka saaman · ' + need.length + '</h2><p class="hint">Jo ghar mein nahi hai, uspe dabao. Photo dabao to badi photo dikhegi.</p>' +
-      '<div class="igrid">' + need.map(pickCell).join('') + '</div>';
+    // everyday basics (masale, tel, chawal, atta, pyaz...) go in a folded list at the end: they are rarely missing
+    var main = need.filter(function (id) { return !D.ing[id].basic; }), basic = need.filter(function (id) { return D.ing[id].basic; });
+    KQ = qty;
+    ZL = { rows: main.concat(basic).map(function (id) { return [id, qty[id].join(' + ')]; }), pick: true };
+    h += '<h2>Kal ka saaman · ' + main.length + '</h2><p class="hint">Jo ghar mein nahi hai, uspe dabao. Photo dabao to badi photo dikhegi.</p>' +
+      '<button class="mini wide" data-zoom="0">' + ic('zoom') + 'Ek ek karke dekho</button>' +
+      '<div class="igrid">' + main.map(pickCell).join('') + '</div>';
+    if (basic.length) h += '<details class="more"><summary>Roz ka saaman (' + basic.length + '): namak, masale, tel, chawal…</summary><div class="igrid">' +
+      basic.map(function (id, i) { return pickCell(id, main.length + i); }).join('') + '</div></details>';
     return h + sendBar();
   }
 
@@ -609,11 +686,18 @@
     if (!G || G.id !== id) G = gInit(r);
     ZL = { rows: r.ing, pick: false };
     var parts = String(r.time || '').split(' + '), np = (r.prep || []).length;
-    return '<div class="hero' + (r.img ? '' : ' ph') + '" data-cat="' + dishCat(r) + '">' + (r.img ? '<img src="img/' + esc(r.img) + '" alt="">' : ic('pot')) +
+    var fb = STATE.fb[id], fryer = r.steps.some(function (s) { return /air ?fryer/i.test(s.t); });
+    return '<div class="hero' + (r.img ? '' : ' ph') + '" data-cat="' + dishCat(r) + '">' + (r.img ? '<img src="img/' + esc(r.img) + '" alt="">' +
+        '<span class="cap">Aisa dikhna chahiye</span>' : ic('pot')) +
       '<button class="back" data-back="1" aria-label="Wapas">' + ic('back') + '</button></div>' +
+      (r.credit ? '<p class="credit">Photo: ' + esc(r.credit.by) + ', ' + esc(r.credit.license) + ' (<a href="#/credits">sab photo</a>)</p>' : '') +
       '<div class="rhead"><h1>' + nameHTML(r.name) + '</h1>' + spk('data-src="r/' + id + '_name.mp3"') + '</div>' +
+      (r.desc ? '<p class="desc">' + esc(r.desc) + '</p>' : '') +
       '<div class="meta"><span>' + ic('clock') + esc(parts[0]) + '</span><span>' + ic('users') + '2 log</span>' +
       (parts.length > 1 ? '<span class="ahead">' + ic('clock') + esc(parts.slice(1).join(' + ')) + '</span>' : '') + '</div>' +
+      (fb ? '<div class="note' + (fb.good ? ' good' : '') + '">' + ic(fb.good ? 'check' : 'note') + '<span>' + (fb.good ? '<b>Didi ko pasand aaya!</b> ' : '<b>Didi ne kaha:</b> ') + esc(fb.text) + '</span></div>' : '') +
+      (r.firsttime && isNew(id) ? '<div class="note new">' + ic('book') + '<span><b>Pehli baar bana rahi ho:</b> ' + esc(r.firsttime.t) + '</span>' + spk('data-src="r/' + id + '_first.mp3"') + '</div>' : '') +
+      (fryer ? '<a class="machine" href="#/m/airfryer">' + ic('pot') + '<span><b>Isme air fryer lagta hai</b><small>Air fryer kaise chalayein, dekh lo</small></span>' + ic('chev') + '</a>' : '') +
       (np ? '<details class="prepbox"><summary>' + ic('clock') + '<span>Pehle se taiyaari (' + np + ')</span>' + ic('chev', 'dn') + '</summary>' + r.prep.map(function (p, i) {
         return '<div class="prow"><p>' + esc(p.t) + '</p>' + spk('data-src="r/' + id + '_prep' + (i + 1) + '.mp3"') + '</div>';
       }).join('') + '</details>' : '') +
@@ -623,19 +707,34 @@
       '<p class="hint">Step dabao to woh sunai dega.</p><div class="method">' + r.steps.map(function (s, i) {
         var n = i + 1;
         return '<div class="step' + (G.i && n < G.i ? ' done' : '') + (n === G.i ? ' cur' : '') + '" id="s' + n + '" data-step="' + n + '" role="button" tabindex="0"><span class="n">' + n + '</span>' +
-          ic('speaker', 'sh') + ic('check', 'ok') + '<p>' + spoons(esc(s.t)) + '</p></div>';
+          ic('speaker', 'sh') + ic('check', 'ok') + '<p>' + spoons(esc(s.t)) + (/air ?fryer/i.test(s.t) ? ' <a class="lnk" href="#/m/airfryer">Air fryer kaise chalayein' + ic('chev') + '</a>' : '') + '</p></div>';
       }).join('') + '</div>' +
       (r.src ? '<p class="src">Tareeka: <a href="' + esc(r.src.url) + '" target="_blank" rel="noopener">' + esc(r.src.name) + '</a> (2 log aur kam tel ke liye badla hua)</p>' : '') +
       sbarHTML();
   }
 
+  // How to use a kitchen machine (data/machines.json), one step per card with its own audio
+  function vMachine(id) {
+    var m = D.mach[id];
+    return top(m.name, m.sub || '', '', '#/') + (m.img ? '<div class="hero"><img src="img/' + esc(m.img) + '" alt=""></div>' : '') +
+      '<div class="method">' + m.steps.map(function (s, i) {
+        return '<div class="step" id="s' + (i + 1) + '" data-msrc="m/' + id + '_' + (i + 1) + '.mp3" role="button" tabindex="0"><span class="n">' + (i + 1) + '</span>' + ic('speaker', 'sh') + '<p>' + esc(s.t) + '</p></div>';
+      }).join('') + '</div><button class="say" id="mall" data-m="' + id + '">' + ic('speaker', 'pl') + EQ + '<span>Poora ek saath suno</span></button>';
+  }
+  function vCredits() {
+    var rows = D.recList.filter(function (r) { return r.credit; }).concat(D.ingList.filter(function (g) { return g.credit; }));
+    return top('Photo credits', 'Wikimedia Commons', '', '#/sab') + '<p class="hint">These photos are from Wikimedia Commons and are used under their free licences.</p>' +
+      rows.map(function (o) { return '<div class="orow"><span><b>' + esc(o.name) + '</b><br><span class="sub">' + esc(o.credit.by) + ' · ' + esc(o.credit.license) + ' · <a href="' + esc(o.credit.url) + '" target="_blank" rel="noopener">source</a></span></span></div>'; }).join('');
+  }
+
   /* ---------- owner's screen (#/malik): English ---------- */
-  var O = { edit: null, sel: [], det: {}, add: { protein: 'breast', where: 'freezer', portions: 8 } };
+  var O = { edit: null, sel: [], det: {}, add: { protein: 'breast', where: 'freezer', portions: 8, when: 'now' }, tell: '', fb: '' };
   var EN_MEAL = { nashta: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner' }, EN_SHIFT = { subah: 'Morning visit', shaam: 'Evening visit' };
   var EN_CAT = { protein: 'Chicken, eggs, prawn', sabzi: 'Vegetables', fridge: 'Fridge', anaaj: 'Flour, rice, dal', masala: 'Spices', sauce: 'Oils & sauces', packet: 'Packets' };
   var EN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   function enDay(iso) { var d = new Date(iso + 'T00:00:00Z'); return EN_DAYS[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]; }
   function enDate(iso) { var d = new Date(iso + 'T00:00:00Z'); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]; }
+  function mealHi(id) { return { nashta: 'nashte', lunch: 'lunch', dinner: 'raat ke khane' }[id] || id; }
   function mealEn(m) { return m.en || EN_MEAL[m.id] || m.name; }
   function shiftEn(sh) { return sh.en || EN_SHIFT[sh.id] || sh.name; }
   function chips(name, opts, cur) {
@@ -654,10 +753,26 @@
         '<button class="mini" data-o="edit" data-date="' + d.iso + '" data-meal="' + m.id + '">Change</button></span></div>';
     });
     if (!p.holiday || p.holiday !== 'full') h += '<button class="mini wide' + (raw.skip ? ' on' : '') + '" data-o="skip" data-date="' + d.iso + '" data-on="' + (raw.skip ? 0 : 1) + '">' +
-      (raw.skip ? 'Undo: food will be cooked' : (off < 0 ? 'Mark yesterday as not cooked' : off === 0 ? 'Mark today as not cooked' : 'Nothing will be cooked tomorrow')) + '</button>';
+      (raw.skip ? 'Undo: food will be cooked' : (off < 0 ? 'Mark yesterday as not cooked' : off === 0 ? 'No cooking today (whole day)' : off === 1 ? 'No cooking tomorrow (whole day)' : 'No cooking this day')) + '</button>';
+    if (off >= 0 && !p.skip) h += '<div class="orow"><span>People eating</span><span class="btns">' + [2, 4].map(function (n) {
+      return '<button class="mini' + ((raw.n || 2) === n ? ' on' : '') + '" data-o="people" data-date="' + d.iso + '" data-n="' + n + '">' + n + '</button>';
+    }).join('') + '</span></div>';
     if (off >= 0) h += '<div class="orow"><input id="note' + off + '" maxlength="200" placeholder="Note for the cook, e.g. mirch kam" value="' + esc(raw.note || '') + '">' +
       '<button class="mini" data-o="note" data-date="' + d.iso + '" data-in="note' + off + '">Save</button></div>';
+    if (off <= 0 && !p.skip) h += fbHTML(d.iso, dishesOf(p).filter(function (id) { return !/^(roti|chawal|paratha)$/.test(id); }));
     return h;
+  }
+  // "How was it?": one tap. It shows on her recipe page next time she opens the dish.
+  function fbHTML(iso, ids) {
+    if (!ids.length) return '';
+    return '<h3 class="sub">How was it?</h3>' + ids.map(function (id) {
+      var f = STATE.fb[id], r = D.rec[id];
+      if (O.fb === id) return '<div class="orow"><input id="fbtext" maxlength="200" placeholder="What to change next time (her language is fine)" value="' + esc(f && !f.good ? f.text : '') + '">' +
+        '<button class="mini on" data-o="fbsave" data-id="' + id + '" data-date="' + iso + '">Save</button></div>';
+      return '<div class="orow"><span>' + esc(r.name) + (f ? '<br><span class="sub">' + (f.good ? 'Liked' : 'Said: ' + esc(f.text)) + '</span>' : '') + '</span><span class="btns">' +
+        '<button class="mini' + (f && f.good ? ' on' : '') + '" data-o="fbgood" data-id="' + id + '" data-date="' + iso + '">Good</button>' +
+        '<button class="mini" data-o="fbopen" data-id="' + id + '">Change…</button></span></div>';
+    }).join('');
   }
   function ownerTicks() {
     var day = indiaDay(0), S = D.menu.shifts || [], tasks, h = '';
@@ -668,7 +783,7 @@
       tasks[si].first.forEach(function (t) { rows.push([t.key, t.t]); });
       sh.meals.forEach(function (mid) { (menu.meals[mid] || []).forEach(function (id) { if (D.rec[id]) rows.push([sh.id + '|d:' + id, D.rec[id].name]); }); });
       var nothing = sh.meals.every(function (m) { return menu.off[m] || (menu.changed[m] && !(menu.meals[m] || []).length); });
-      if (!nothing) (sh.after || []).forEach(function (a, n) { rows.push([sh.id + '|a:' + (n + 1), a.t]); });   // same rule as her screen
+      if (!nothing) afterTasks(sh, menu).forEach(function (a) { rows.push([a.key, a.t]); });   // same rule as her screen
       tasks[si].last.forEach(function (t) { rows.push([t.key, t.t]); });
       var n = rows.filter(function (r) { return ticks[r[0]]; }).length;
       h += '<h3>' + esc(shiftEn(sh)) + ' · ' + n + '/' + rows.length + '</h3>' + rows.map(function (r) {
@@ -716,6 +831,28 @@
     if (more) h += '<p class="hint">' + more + ' more dishes need two or more missing items.</p>';
     return h;
   }
+  // Shopping for the next 7 days: everything the planned dishes need except the everyday basics and the chicken/prawn
+  // (stock is tracked separately). Each row searches Blinkit, so ordering is a tap per item.
+  function shopHTML() {
+    var need = {}, order = [];
+    for (var off = 0; off < 7; off++) {
+      var d = indiaDay(off);
+      dishesOf(dayPlan(d.iso)).forEach(function (id) {
+        D.rec[id].ing.forEach(function (x) {
+          var g = D.ing[x[0]]; if (!g || g.basic || /^(chicken|chicken_keema|prawn)$/.test(g.id)) return;
+          if (!need[g.id]) { need[g.id] = { off: off, iso: d.iso, dishes: [] }; order.push(g.id); }
+          if (need[g.id].dishes.indexOf(D.rec[id].name) < 0) need[g.id].dishes.push(D.rec[id].name);
+        });
+      });
+    }
+    var text = order.map(function (id) { return '- ' + ingName(id); }).join('\n');
+    return '<p class="hint">Everything the next 7 days need, except everyday basics. First needed day first. Red = marked as not in the house.</p>' +
+      order.map(function (id) {
+        var g = D.ing[id], n = need[id], q = (g.buy || g.name.replace(/\s*\(.*\)\s*/, '')).trim();
+        return '<div class="orow' + (STATE.out[id] ? ' miss' : '') + '"><span><b>' + esc(g.name) + '</b><br><span class="sub">' + esc(n.off === 0 ? 'Today' : n.off === 1 ? 'Tomorrow' : enDay(n.iso)) + ' · ' + esc(n.dishes.join(', ')) + '</span></span>' +
+          '<a class="mini" href="https://blinkit.com/s/?q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">Blinkit</a></div>';
+      }).join('') + '<a class="mini wide" href="https://wa.me/?text=' + encodeURIComponent('Shopping, next 7 days:\n' + text) + '">Send this list on WhatsApp</a>';
+  }
   function planGaps() {                          // planned dishes for today and tomorrow that need something not in the house
     var rows = [], top = '';
     [0, 1].forEach(function (off) {
@@ -737,11 +874,16 @@
     // Prep that will not happen: she is on leave in that visit, or it is overdue and not ticked.
     shiftTasks(0).missed.concat(shiftTasks(1).missed).forEach(function (w) {
       var sh = S[w.si] || {}, off = w.why === 'off';
+      if (!off && !BACKEND) return;               // her ticks cannot reach this phone yet: "not ticked" would be a false alarm
       h += '<div class="pack low">' + ic('alert') + '<span>' + esc(off ? enDay(w.iso) + ', ' + shiftEn(sh).toLowerCase() : shiftEn(sh)) +
-        (off ? ': the cook is on leave, so this prep will not happen: “' : ': not ticked yet: “') + esc(w.t.replace(/[.\s]+$/, '')) + '”. Change the dish or do it yourself.</span></div>';
+        (off ? ': the cook is on leave, so this prep will not happen: “' : ': not ticked yet: “') + esc(w.t.replace(/[.\s]+$/, '')) + '”. ' + (off ? 'Change the dish.' : 'Check with the cook.') + '</span></div>';
     });
     h += planGaps();
-    var stock = dayPlan(indiaDay(0).iso).stock, keys = Object.keys(stock);
+    var wait = dayPlan(indiaDay(0).iso).waiting || {};
+    Object.keys(wait).forEach(function (k) {
+      h += '<div class="pack low">' + ic('alert') + '<span>' + esc(PROTEIN[k] || k) + ' thawed for ' + esc(enDay(wait[k])) + ' is still in the fridge. It must be cooked today; if today is skipped too, throw it away.</span></div>';
+    });
+    var stock = dayPlan(indiaDay(0).iso).after || dayPlan(indiaDay(0).iso).stock, keys = Object.keys(stock);
     if (!keys.length) h += '<div class="pack low">' + ic('alert') + '<span>No chicken, keema or prawn left. Add a delivery below when it comes.</span></div>';
     keys.forEach(function (k) {
       var n = stock[k].freezer + stock[k].fridge;
@@ -762,10 +904,26 @@
     }
     return h + '</div>';
   }
+  function stockPanel() {
+    var p = dayPlan(indiaDay(0).iso);
+    return '<h3>In stock (after today\'s cooking)</h3>' + (p.stocks.filter(function (s) { return s.left > 0 || s.total > 0; }).filter(function (s) { return s.left > 0; }).map(function (s) {
+      return '<div class="orow"><span>' + esc(PROTEIN[s.protein] || s.protein) + ' · ' + (s.where === 'fridge' ? 'fridge' : 'freezer') + ' · <b>' + s.left + '</b> packet' + (s.left === 1 ? '' : 's') + ' (added ' + esc(enDate(s.added)) + ')</span>' +
+        '<span class="btns"><button class="mini" data-o="adj" data-id="' + esc(s.id) + '" data-d="-1" aria-label="One less">−1</button><button class="mini" data-o="adj" data-id="' + esc(s.id) + '" data-d="1" aria-label="One more">+1</button>' +
+        '<button class="mini" data-o="delstock" data-id="' + esc(s.id) + '">Remove</button></span></div>';
+    }).join('') || '<div class="empty">Nothing in stock.</div>') +
+      '<p class="hint">Count wrong? Use −1 / +1 after the cook tells you the real count.</p>' +
+      '<h3>Add a delivery</h3><p class="lbl">Item</p>' + chips('protein', [['breast', 'Chicken breast'], ['keema', 'Chicken keema'], ['prawn', 'Prawn']], O.add.protein) +
+      '<p class="lbl">When</p>' + chips('when', [['now', 'In the house now'], ['later', 'Arrives later today']], O.add.when) +
+      '<p class="lbl">Amount</p>' + chips('portions', [[1, '250 g'], [2, '500 g'], [4, '1 kg'], [8, '2 kg']], O.add.portions) +
+      '<p class="hint">The cook splits it into 250 g bags: 1 bag in the fridge for the next dinner, the rest in the freezer. She gets that as a note.</p>' +
+      '<button class="mini wide on" data-o="addstock">Add</button>';
+  }
   function vMalik() {
     var today = indiaDay(0), p = dayPlan(today.iso), h;
-    h = top('Kitchen control panel', BACKEND ? 'Synced with the cook\'s phone' : 'Saved on this phone only (backend not connected)', '', '#/');
+    h = top('Kitchen', BACKEND ? 'Synced with the cook\'s phone' : 'Changes stay on this phone: tell the cook on WhatsApp', '', '#/');
     if (ownerMsg) h += '<div class="pack low">' + ic('alert') + '<span>' + esc(ownerMsg) + '</span></div>';
+    if (O.tell) h += '<div class="tell"><p>Tell the cook:</p><blockquote>' + esc(O.tell) + '</blockquote><div class="btns">' +
+      '<a class="mini on" href="https://wa.me/?text=' + encodeURIComponent(O.tell) + '" data-told="1">Send on WhatsApp</a><button class="mini" data-o="told">Not needed</button></div></div>';
     if (O.edit) {                                 // dish picker for one meal
       var m = D.menu.meals.filter(function (x) { return x.id === O.edit.meal; })[0];
       h += '<h2>What\'s for ' + esc(mealEn(m)) + '? Pick up to 4</h2>' +
@@ -778,43 +936,60 @@
     }
     h += attention();
     if (O.pantry) return h + pantryHTML();
-    h += '<section class="panel"><h2>Today <small>' + esc(enDay(today.iso)) + '</small></h2>' + ownerDay(0) + '<h3 class="sub">Done so far</h3>' + ownerTicks() + '</section>';
+    function fold(key, title, body, open) {
+      return '<details class="panel"' + (O.det[key] || open ? ' open' : '') + '><summary data-det="' + key + '">' + title + '</summary>' + body + '</details>';
+    }
+    h += '<section class="panel"><h2>Today <small>' + esc(enDay(today.iso)) + '</small></h2>' + ownerDay(0) +
+      (BACKEND ? '<h3 class="sub">Done so far</h3>' + ownerTicks() : '') + '</section>';
     h += '<section class="panel"><h2>Tomorrow <small>' + esc(enDay(indiaDay(1).iso)) + '</small></h2>' + ownerDay(1) + '</section>';
-    h += '<section class="panel">' + pantryHTML() + '</section>';
-    h += '<section class="panel"><h2>Chicken &amp; prawn stock</h2><h3>In stock now</h3>' + (p.stocks.filter(function (s) { return s.left > 0; }).map(function (s) {
-      return '<div class="orow"><span>' + esc(PROTEIN[s.protein] || s.protein) + ' · ' + (s.where === 'fridge' ? 'fridge' : 'freezer') + ' · ' + s.left + ' packet' + (s.left === 1 ? '' : 's') + ' left (added ' + esc(enDate(s.added)) + ')</span>' +
-        '<button class="mini" data-o="delstock" data-id="' + esc(s.id) + '">Remove</button></div>';
-    }).join('') || '<div class="empty">Nothing in stock.</div>') +
-      '<h3>Add a delivery</h3><p class="lbl">Item</p>' + chips('protein', [['breast', 'Chicken breast'], ['keema', 'Chicken keema'], ['prawn', 'Prawn']], O.add.protein) +
-      '<p class="lbl">Stored in</p>' + chips('where', [['freezer', 'Freezer'], ['fridge', 'Fridge (cook in 1–2 days)']], O.add.where) +
-      '<p class="lbl">Amount</p>' + chips('portions', [[1, '250 g'], [2, '500 g'], [4, '1 kg'], [8, '2 kg']], O.add.portions) +
-      '<button class="mini wide on" data-o="addstock">Add</button></section>';
-    h += '<section class="panel">' + holidayHTML() + '</section>';
-    h += '<details class="panel"' + (O.det.y ? ' open' : '') + '><summary data-det="y">Yesterday <small>' + esc(enDay(indiaDay(-1).iso)) + '</small></summary>' + ownerDay(-1) + '</details>';
-    h += '<details class="panel"' + (O.det.s || (BACKEND && !PIN) ? ' open' : '') + '><summary data-det="s">Settings</summary>' +
-      (BACKEND ? '<div class="orow"><input id="pin" type="password" inputmode="numeric" placeholder="PIN" value="' + esc(PIN) + '"><button class="mini" data-o="pin">Save PIN</button></div>'
-        : '<p class="hint">No backend connected: changes are saved on this phone only.</p>') +
-      '<p><a class="lnk" href="#/">Open the cook\'s view' + ic('chev') + '</a></p></details>';
+    var later = ''; for (var k = 2; k < 7; k++) later += '<h3>' + esc(enDay(indiaDay(k).iso)) + '</h3>' + ownerDay(k);
+    h += fold('w', 'Next 5 days <small>plan ahead: eating out, guests</small>', later);
+    h += fold('shop', 'Shopping for the week', shopHTML());
+    h += fold('st', 'Chicken &amp; prawn stock', stockPanel());
+    h += fold('p', 'Pantry: what can we cook', pantryHTML());
+    h += fold('l', 'Cook\'s leave', holidayHTML());
+    h += fold('y', 'Yesterday <small>' + esc(enDay(indiaDay(-1).iso)) + '</small>', ownerDay(-1));
+    h += fold('s', 'Settings', (BACKEND ? '<div class="orow"><input id="pin" type="password" inputmode="numeric" placeholder="PIN" value="' + esc(PIN) + '"><button class="mini" data-o="pin">Save PIN</button></div>'
+        : '<p class="hint">The two phones are not connected yet, so changes stay on this phone. After each change, use the WhatsApp button to tell the cook.</p>') +
+      '<p><a class="lnk" href="#/">Open the cook\'s view' + ic('chev') + '</a></p>', BACKEND && !PIN);
     return h;
   }
+  // The WhatsApp line for a change, in her language, until the two phones are connected.
+  function dayWord(iso) { var o = dayNum(iso) - dayNum(indiaDay(0).iso); return o === 0 ? 'Aaj' : o === 1 ? 'Kal' : o === -1 ? 'Kal (beeta hua)' : enDay(iso); }
+  function tell(msg) { if (!BACKEND) O.tell = msg; }
   function ownerClick(t) {
     var o = t.dataset.o, date = t.dataset.date, today = indiaDay(0).iso;
+    if (o === 'told') { O.tell = ''; return render(); }
+    if (o === 'people') { tell(dayWord(date) + ' ' + t.dataset.n + ' log khayenge.' + (+t.dataset.n > 2 ? ' Sab double banana hai.' : '')); return ownerOp({ type: 'people', date: date, n: +t.dataset.n }); }
+    if (o === 'fbgood') { tell(D.rec[t.dataset.id].name + ' bahut accha bana tha. Thank you!'); return ownerOp({ type: 'fb', rec: t.dataset.id, good: true, text: '', date: date }); }
+    if (o === 'fbopen') { O.fb = t.dataset.id; return render(); }
+    if (o === 'fbsave') { var ft = document.getElementById('fbtext').value.trim(); O.fb = ''; if (ft) tell(D.rec[t.dataset.id].name + ' agli baar: ' + ft); return ownerOp({ type: 'fb', rec: t.dataset.id, good: false, text: ft, date: date }); }
+    if (o === 'adj') return ownerOp({ type: 'stock_adj', id: t.dataset.id, delta: +t.dataset.d });
     if (o === 'pin') { PIN = document.getElementById('pin').value.trim(); store('rasoi_pin', PIN); ownerMsg = 'PIN saved.'; return render(); }
-    if (o === 'skip') return ownerOp({ type: 'skip', date: date, on: t.dataset.on === '1', thawed: date <= today });
-    if (o === 'note') return ownerOp({ type: 'note', date: date, text: document.getElementById(t.dataset.in).value.trim() });
+    if (o === 'skip') { tell(t.dataset.on === '1' ? dayWord(date) + ' khana nahi banana hai.' + (date <= today ? ' Jo chicken fridge mein hai, woh kal banega.' : '') : dayWord(date) + ' khana banana hai, jaise app mein likha hai.'); return ownerOp({ type: 'skip', date: date, on: t.dataset.on === '1', thawed: date <= today }); }
+    if (o === 'note') { var nt = document.getElementById(t.dataset.in).value.trim(); if (nt) tell(dayWord(date) + ': ' + nt); return ownerOp({ type: 'note', date: date, text: nt }); }
     if (o === 'unmeal') return ownerOp({ type: 'meal', date: date, meal: t.dataset.meal, dishes: null });
     if (o === 'edit') { O.edit = { date: date, meal: t.dataset.meal }; O.sel = (dayPlan(date).meals[t.dataset.meal] || []).slice(); render(); return window.scrollTo(0, 0); }
     if (o === 'pickdish') { var i = O.sel.indexOf(t.dataset.id); if (i >= 0) O.sel.splice(i, 1); else if (O.sel.length < 4) O.sel.push(t.dataset.id); return render(); }
     if (o === 'cancel') { O.edit = null; return render(); }
     if (o === 'pantry') { O.pantry = !O.pantry; render(); return window.scrollTo(0, 0); }
     if (o === 'out') return ownerOp({ type: 'out', id: t.dataset.id, on: t.dataset.on === '1' });
-    if (o === 'nomeal') { var e0 = O.edit; O.edit = null; return ownerOp({ type: 'meal', date: e0.date, meal: e0.meal, dishes: [], thawed: e0.date <= today }); }
+    if (o === 'nomeal') { var e0 = O.edit; O.edit = null; tell(dayWord(e0.date) + ' ' + mealHi(e0.meal) + ' nahi banana hai.'); return ownerOp({ type: 'meal', date: e0.date, meal: e0.meal, dishes: [], thawed: e0.date <= today }); }
     if (o === 'holiday') {
       var cycle = [''].concat(['full'], (D.menu.shifts || []).map(function (sh) { return sh.id; })), next = cycle[(cycle.indexOf(t.dataset.cur) + 1) % cycle.length];
       return ownerOp({ type: 'holiday', date: date, k: next || null, thawed: date <= today });
     }
-    if (o === 'savemeal') { var e = O.edit; O.edit = null; return ownerOp({ type: 'meal', date: e.date, meal: e.meal, dishes: O.sel, thawed: e.date <= today }); }
-    if (o === 'addstock') return ownerOp({ type: 'stock_add', id: 's' + Date.now().toString(36), protein: O.add.protein, where: O.add.where, portions: +O.add.portions, added: today });
+    if (o === 'savemeal') { var e = O.edit; O.edit = null; tell(dayWord(e.date) + ' ' + mealHi(e.meal) + ' mein ' + O.sel.map(function (id) { return D.rec[id].name; }).join(' + ') + ' banana hai.'); return ownerOp({ type: 'meal', date: e.date, meal: e.meal, dishes: O.sel, thawed: e.date <= today }); }
+    if (o === 'addstock') {
+      // a delivery that arrives later today is used from tomorrow; the cook splits it into 250 g bags (1 fridge, rest freezer)
+      var n = +O.add.portions, when = O.add.when === 'later' ? indiaDay(1).iso : today, base = 's' + Date.now().toString(36), nm = { breast: 'chicken', keema: 'keema', prawn: 'prawn' }[O.add.protein];
+      var split = n > 1 ? 'Naya ' + nm + ' aaya hai: ' + n + ' packet banao (har packet 250 gram, ' + n + ' baraabar hisse). 1 packet fridge mein, baaki freezer mein.' : 'Naya ' + nm + ' aaya hai: fridge mein rakh do.';
+      tell(split);
+      var cur = (STATE.days[today] || {}).note || '';
+      ownerOp({ type: 'stock_add', id: base + 'a', protein: O.add.protein, where: 'fridge', portions: 1, added: when });
+      if (n > 1) ownerOp({ type: 'stock_add', id: base + 'b', protein: O.add.protein, where: 'freezer', portions: n - 1, added: when });
+      return ownerOp({ type: 'note', date: today, text: (cur ? cur + ' ' : '') + split });
+    }
     if (o === 'delstock') return ownerOp({ type: 'stock_del', id: t.dataset.id });
   }
 
@@ -829,6 +1004,8 @@
     else if (h === 'malik') { tab = ''; cls = 'owner'; html = vMalik(); }
     else if (h.indexOf('r/') === 0 && D.rec[h.slice(2)]) { tab = ''; cls = 'recipe'; html = vRecipe(h.slice(2)); }
     else if (h.indexOf('r/') === 0) { tab = 'sab'; html = vSab(); }
+    else if (h.indexOf('m/') === 0 && D.mach[h.slice(2)]) { tab = ''; cls = 'recipe'; html = vMachine(h.slice(2)); }
+    else if (h === 'credits') { tab = 'sab'; html = vCredits(); }
     else html = vAaj();
     app.className = cls;
     app.innerHTML = html;
@@ -841,9 +1018,10 @@
   }
 
   app.addEventListener('click', function (e) {
+    if (e.target.closest('a[href]')) return;          // links navigate; nothing else to do
     var s = e.target.closest('summary[data-det]');
     if (s) { O.det[s.dataset.det] = !s.parentNode.open; return; }
-    var t = e.target.closest('button, [data-step]'); if (!t) return;
+    var t = e.target.closest('button, [data-step], [data-msrc]'); if (!t) return;
     if (t.dataset.tick) {
       var on = !t.classList.contains('on'), row = t.closest('.row');
       t.classList.toggle('on', on);
@@ -872,6 +1050,8 @@
       if (g === 'next') return G.i >= G.n ? gEnd() : gGo(G.i + 1);
     }
     if (t.dataset.step) return gGo(+t.dataset.step);
+    if (t.dataset.msrc) return play([{ src: t.dataset.msrc, el: t }], t);
+    if (t.id === 'mall') { var mm = D.mach[t.dataset.m]; return play(mm.steps.map(function (s, i) { return { src: 'm/' + t.dataset.m + '_' + (i + 1) + '.mp3', el: document.getElementById('s' + (i + 1)) }; }), t); }
     if (t.dataset.zoom) return ovOpen(+t.dataset.zoom);
     if (t.id === 'all') {
       var id = t.dataset.rec;
@@ -880,7 +1060,7 @@
     if (t.id === 'names') return play(ZL.rows.map(function (x, i) { return { src: 'i/' + x[0] + '.mp3', el: document.getElementById('c' + i) }; }), t);
     if (t.dataset.q) return play(QUEUES[t.dataset.q] || [], t);
     if (t.dataset.ui) return play([{ src: 'ui/' + t.dataset.ui + '.mp3' }], t);
-    if (t.dataset.src) return play([{ src: t.dataset.src }], t);
+    if (t.dataset.src) return play(t.dataset.src.split('|').map(function (s) { return { src: s }; }), t);
     if (t.dataset.ing) {
       var gi = t.dataset.ing;
       if (t.dataset.pick) { togglePick(gi); render(); }
@@ -890,7 +1070,9 @@
   window.addEventListener('hashchange', function () { inApp = true; go(); });
 
   /* ---------- load ---------- */
-  Promise.all([getJSON('data/ingredients.json'), getJSON('data/recipes.json'), getJSON('data/menu.json'), getJSON('data/rules.json')]).then(function (a) {
+  Promise.all([getJSON('data/ingredients.json'), getJSON('data/recipes.json'), getJSON('data/menu.json'), getJSON('data/rules.json'),
+    getJSON('data/machines.json').catch(function () { return { items: [] }; })]).then(function (a) {
+    (a[4].items || []).forEach(function (m) { D.mach[m.id] = m; });
     D.cats = a[0].cats || [];
     D.ingList = a[0].items; D.ingList.forEach(function (g) { D.ing[g.id] = g; });
     D.recList = a[1].items; D.recList.forEach(function (r) { D.rec[r.id] = r; });
