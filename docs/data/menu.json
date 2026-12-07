@@ -16,7 +16,7 @@
     "days": {},
     "ticks": {}
   },
-  "_plan_help": "protein_meal = kis meal mein chicken/prawn banta hai. Har pake din 1 packet aur us protein ki rotation ki agli dish lagti hai. other = baaki meals, roz badalte hain.",
+  "_plan_help": "protein_meal = roz chicken/prawn wala meal (dinner). Lunch ki rotation mein chicken/keema dish ho to woh bhi ek packet leti hai (packet na ho to fallback veg dish). Har pake din 1 packet aur us protein ki rotation ki agli dish lagti hai. other = baaki meals, roz badalte hain.",
   "plan": {
     "protein_meal": "dinner",
     "portion_g": 250,
@@ -28,9 +28,7 @@
         ["chicken_tikka_masala", "roti"],
         ["chicken_nimbu", "chawal"],
         ["chicken_karaage", "fried_rice"],
-        ["rice_paper_rolls"],
         ["nasi_goreng"],
-        ["chicken_wrap"],
         ["sesame_chicken", "chawal"],
         ["creamy_garlic_chicken", "chawal"],
         ["chicken_satay", "chawal"],
@@ -39,7 +37,6 @@
       ],
       "keema": [
         ["chicken_keema", "roti"],
-        ["soboro_don"],
         ["seekh_kabab", "paratha"],
         ["chicken_meatballs", "chawal"],
         ["dry_curry"],
@@ -63,13 +60,13 @@
         ["aloo_paratha"]
       ],
       "lunch": [
-        ["singapore_noodles"],
+        ["chicken_wrap"],
         ["rajma", "chawal"],
+        ["soboro_don"],
+        ["singapore_noodles"],
+        ["rice_paper_rolls"],
         ["teriyaki_tofu"],
-        ["pasta_salad"],
-        ["kadhi", "chawal"],
-        ["veg_quesadilla"],
-        ["fried_rice"]
+        ["kadhi", "chawal"]
       ],
       "dinner": [
         ["shakshuka"],
@@ -77,6 +74,10 @@
         ["chana_masala", "roti"],
         ["singapore_noodles"]
       ]
+    },
+    "_fallback_help": "Agar lunch ki chicken/keema wali dish ke liye packet nahi hai, to yeh veg dish banegi.",
+    "fallback": {
+      "lunch": [["pasta_salad"], ["veg_quesadilla"], ["fried_rice"]]
     },
     "_weekday_help": "Kisi din ka pakka khana (protein wale meal ko chhod kar). Weekend par owners ghar par hote hain: sushi aur tempura tab.",
     "weekday": {

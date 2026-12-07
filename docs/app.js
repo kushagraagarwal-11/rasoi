@@ -165,10 +165,28 @@
       var waiting = {}; Object.keys(since).forEach(function (k) { if (carry[k] > 0 && since[k] < iso) waiting[k] = since[k]; });
       var people = day.n || 2, packs = Math.max(1, Math.ceil(people / 2));
       var rec = { meals: {}, note: day.note || '', skip: offAll, holiday: hol ? hol.k : null, off: off, from: null, protein: null, stock: snapshot(iso), changed: {}, people: people, packs: packs, waiting: waiting };
-      Object.keys(P.other || {}).forEach(function (meal) { var l = P.other[meal]; if (l && l.length) rec.meals[meal] = l[d % l.length]; });
-      // fixed dishes on a weekday (e.g. sushi on Saturday lunch, when the owners are home): plan.weekday.sat.lunch
+      // fixed dishes on a weekday (e.g. sushi on Saturday lunch, when the owners are home): plan.weekday.sat.lunch;
+      // the meal's rotation skips those days, so no dish in it is lost
       var wk = (P.weekday || {})[DAYS[new Date(d * 86400000).getUTCDay()]] || {};
+      Object.keys(P.other || {}).forEach(function (meal) { var l = P.other[meal]; if (l && l.length) rec.meals[meal] = l[slot(d, meal) % l.length]; });
       Object.keys(wk).forEach(function (meal) { if (meal !== pm) rec.meals[meal] = wk[meal]; });
+      // Chicken/prawn in a meal other than the main protein meal (e.g. lunch): it takes a packet as well, before dinner does.
+      // A planned one with no packet in the house becomes the fallback dish for that meal; an owner pick stays and is flagged.
+      rec.prot = {};
+      D.menu.meals.forEach(function (mm) {
+        var meal = mm.id; if (meal === pm) return;
+        var over = day.meals && day.meals[meal], planned = rec.meals[meal] || [], ids = over || planned;
+        var prOf = function (list) { var w = null; (list || []).forEach(function (id) { if (!w && D.rec[id]) w = proteinOf(D.rec[id]); }); return w; };
+        var w = prOf(ids), pw = prOf(planned);
+        if (off[meal] || !w) {                     // not cooked, or swapped to a dish without it: the packet thawed for it waits
+          if (pw && (off[meal] ? (day.skip ? day.thawed !== false : !!(hol && hol.thawed)) : day.thawed !== false)) keepThawed(true, iso);
+          return;
+        }
+        var s2 = pick(w, iso);
+        if (s2) { takeN(s2, packs, iso); rec.prot[meal] = { from: s2.kind, protein: w }; }
+        else if (!over && (P.fallback || {})[meal]) { var fl = P.fallback[meal]; rec.meals[meal] = fl[d % fl.length]; }
+        else rec.prot[meal] = { from: null, protein: w };
+      });
       var ov = day.meals && day.meals[pm];
       if (off[pm]) keepThawed(day.skip ? day.thawed !== false : !!(hol && hol.thawed), iso);
       else if (ov) {
@@ -189,10 +207,19 @@
       if (!rec.changed[pm] && riceAt(rec.meals.lunch) && (rec.meals[pm] || []).indexOf('chawal') >= 0 && D.rec.roti)
         rec.meals[pm] = rec.meals[pm].map(function (id) { return id === 'chawal' ? 'roti' : id; });
       Object.keys(off).forEach(function (meal) { rec.meals[meal] = []; });
+      rec.prot[pm] = { from: rec.from, protein: rec.protein };
       rec.after = snapshot(iso);                 // what is left once today's packet is used: one number for both pages
       rec.stocks = stocks.map(function (s) { return { id: s.id, protein: s.protein, where: s.where, added: s.added, total: s.total, left: s.left }; });
       SIM[iso] = rec;
     }
+  }
+  // How many days up to day d use this meal's rotation (weekday-fixed days do not count). Same answer on every phone.
+  function slot(d, meal) {
+    var W = D.menu.plan.weekday || {}, fixed = DAYS.map(function (k) { return !!(W[k] && W[k][meal]); }), per = fixed.filter(function (x) { return !x; }).length;
+    if (!per) return d;
+    var weeks = Math.floor(d / 7), n = weeks * per;
+    for (var k = weeks * 7; k < d; k++) if (!fixed[new Date(k * 86400000).getUTCDay()]) n++;
+    return n;
   }
   function dayPlan(iso) { if (!SIM[iso]) runSim(iso); return SIM[iso]; }
   function dishesOf(menu) {
@@ -402,7 +429,7 @@
       out[si][bucket].push(task);
     }
     [base, base + 1].forEach(function (off) {         // the base day's menu and the next day's
-      var menu = dayPlan(indiaDay(off).iso), bucket = off === base ? 'first' : 'last';
+      var menu = dayPlan(indiaDay(off).iso), bucket = off === base ? 'first' : 'last', thawN = {}, seenMeal = {};
       S.forEach(function (sh, si) {
         var pOff = si > 0 ? off : off - 1, pSi = si > 0 ? si - 1 : last;   // the shift before this one
         sh.meals.forEach(function (meal) {
@@ -411,13 +438,17 @@
             // the slowest dish of a visit is started first (rajma in the cooker before the breakfast)
             if (mins(r) >= 45 && sh.meals.length > 1) add(off, si, 'first', { key: 's:' + id, t: 'Sabse pehle ' + r.name + ' shuru karo. Isme ' + String(r.time).split(' + ')[0] + ' lagta hai.', src: 'r/' + id + '_name.mp3|ui/shuru.mp3' });
             (r.prep || []).forEach(function (p, n) { add(pOff, pSi, bucket, { key: 'p:' + id + ':' + (n + 1), t: p.t, src: 'r/' + id + '_prep' + (n + 1) + '.mp3', rec: id }); });
-            var pr = proteinOf(r); if (!pr) return;
-            var frozen = meal === pm ? menu.from === 'freezer' : true;       // planner knows where the protein meal's packet is
-            var np = meal === pm ? menu.packs || 1 : 1;
-            if (frozen) add(off - 1, last, 'last', { key: 't:' + pr, t: thawText(pr, np), src: np > 1 ? 'ui/thaw2_' + CLIP[pr] + '.mp3' : 'ui/thaw_' + CLIP[pr] + '.mp3' });
+            var pr = proteinOf(r); if (!pr || seenMeal[meal]) return;
+            seenMeal[meal] = 1;                                              // one packet set per meal, however many dishes
+            var pi = (menu.prot || {})[meal];                                // planner knows where each meal's packet comes from
+            if (!pi || pi.from === 'freezer') thawN[pr] = (thawN[pr] || 0) + (pi ? menu.packs || 1 : 1);
             if (si === last && last > 0) add(off, 0, 'first', { key: 'c:' + pr, t: THAW[pr].check, src: 'ui/check_' + CLIP[pr] + '.mp3' });
           });
         });
+      });
+      Object.keys(thawN).forEach(function (pr) {        // all of tomorrow's frozen packets of one kind on one card
+        var n = Math.min(thawN[pr], 4);
+        add(off - 1, last, 'last', { key: 't:' + pr, t: thawText(pr, n), src: 'ui/thaw' + (n > 1 ? n : '') + '_' + CLIP[pr] + '.mp3' });
       });
     });
     // fridge checks come before marinating: frozen chicken cannot be marinated
@@ -858,8 +889,11 @@
     [0, 1].forEach(function (off) {
       var d = indiaDay(off), p = dayPlan(d.iso);
       // the owner picked a chicken/keema/prawn dish but there is no packet for it (always shown, never folded)
-      if (p.protein && !p.from && !p.off[(D.menu.plan || {}).protein_meal || 'dinner'])
-        top += ('<div class="pack low">' + ic('alert') + '<span>' + (off ? 'Tomorrow' : 'Today') + ': no ' + esc((PROTEIN[p.protein] || p.protein).toLowerCase()) + ' in stock for the planned dish. Add a delivery below or change the dish.</span></div>');
+      Object.keys(p.prot || {}).forEach(function (meal) {
+        var pi = p.prot[meal];
+        if (pi.protein && !pi.from && !p.off[meal])
+          top += ('<div class="pack low">' + ic('alert') + '<span>' + (off ? 'Tomorrow' : 'Today') + ' ' + esc(EN_MEAL[meal] || meal).toLowerCase() + ': no ' + esc((PROTEIN[pi.protein] || pi.protein).toLowerCase()) + ' in stock for the planned dish. Add a delivery or change the dish.</span></div>');
+      });
       dishesOf(p).forEach(function (id) {
         var m = missingFor(D.rec[id], p.stock).filter(function (x) { return !/^(chicken|chicken_keema|prawn)$/.test(x); });
         if (m.length) rows.push('<div class="pack low">' + ic('alert') + '<span>' + (off ? 'Tomorrow' : 'Today') + ': ' + esc(D.rec[id].name) + ' needs ' + esc(m.map(ingName).join(', ')) + ', marked as not available.</span></div>');

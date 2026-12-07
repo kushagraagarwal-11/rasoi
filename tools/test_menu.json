@@ -1,0 +1,88 @@
+{
+  "_help": "backend_url = Apps Script web app link (tools/backend.gs). Khali ho to badlav sirf usi phone par rehte hain. state = shuruaati stock, jab tak backend nahi juda. Roz ke badlav (stock, khana badalna, nahi bana, note) Malik wale page se hote hain, is file se nahi.",
+  "backend_url": "",
+  "meals": [
+    {"id": "nashta", "name": "Nashta", "emoji": "🌅"},
+    {"id": "lunch", "name": "Lunch", "emoji": "☀️"},
+    {"id": "dinner", "name": "Dinner", "emoji": "🌙"}
+  ],
+  "_shifts_help": "Cook do baar aati hai. until = is time (India) tak yahi shift dikhegi (subah ka kaam 4 baje tak, taaki lunch pack karte waqt page na badle). meals = us baar kya banta hai. pack = in meals ke dishes ki dabba wali line (recipe.dabba) banane ke baad dikhegi. after = aur koi kaam; t = screen par, s = audio ke liye Hindi.",
+  "shifts": [
+    {"id": "subah", "name": "Subah ka kaam", "emoji": "🌅", "until": "16:00", "meals": ["nashta", "lunch"], "pack": ["lunch"], "after": []},
+    {"id": "shaam", "name": "Shaam ka kaam", "emoji": "🌙", "meals": ["dinner"], "after": []}
+  ],
+  "state": {
+    "stock": [{"id": "seed", "protein": "breast", "where": "freezer", "portions": 8, "added": "2026-12-04"}],
+    "days": {},
+    "ticks": {}
+  },
+  "_plan_help": "protein_meal = roz chicken/prawn wala meal (dinner). Lunch ki rotation mein chicken/keema dish ho to woh bhi ek packet leti hai (packet na ho to fallback veg dish). Har pake din 1 packet aur us protein ki rotation ki agli dish lagti hai. other = baaki meals, roz badalte hain.",
+  "plan": {
+    "protein_meal": "dinner",
+    "portion_g": 250,
+    "rotation": {
+      "breast": [
+        ["chicken_dahi", "roti"],
+        ["katsu_curry"],
+        ["chicken_soy", "chawal"],
+        ["chicken_tikka_masala", "roti"],
+        ["chicken_nimbu", "chawal"],
+        ["chicken_karaage", "fried_rice"],
+        ["nasi_goreng"],
+        ["sesame_chicken", "chawal"],
+        ["creamy_garlic_chicken", "chawal"],
+        ["chicken_satay", "chawal"],
+        ["curry_chicken", "chawal"],
+        ["chicken_quesadilla"]
+      ],
+      "keema": [
+        ["chicken_keema", "roti"],
+        ["seekh_kabab", "paratha"],
+        ["chicken_meatballs", "chawal"],
+        ["dry_curry"],
+        ["chicken_momos"]
+      ],
+      "prawn": [
+        ["prawn_masala", "chawal"],
+        ["garlic_prawns", "chawal"],
+        ["prawn_fried_rice"]
+      ]
+    },
+    "_other_help": "7 din ka chakkar (din ke hisaab se). Zyada tar bina Indian khana: owners yahi chahte hain; Indian sirf woh jo unhone maanga (rajma chawal, kadhi, paratha, egg bhurji).",
+    "other": {
+      "nashta": [
+        ["overnight_oats"],
+        ["cheese_omelette"],
+        ["egg_bhurji", "roti"],
+        ["pb_overnight_oats"],
+        ["shakshuka"],
+        ["banana_oat_pancakes"],
+        ["aloo_paratha"]
+      ],
+      "lunch": [
+        ["chicken_wrap"],
+        ["rajma", "chawal"],
+        ["soboro_don"],
+        ["singapore_noodles"],
+        ["rice_paper_rolls"],
+        ["teriyaki_tofu"],
+        ["kadhi", "chawal"]
+      ],
+      "dinner": [
+        ["shakshuka"],
+        ["veg_quesadilla"],
+        ["chana_masala", "roti"],
+        ["singapore_noodles"]
+      ]
+    },
+    "_fallback_help": "Agar lunch ki chicken/keema wali dish ke liye packet nahi hai, to yeh veg dish banegi.",
+    "fallback": {
+      "lunch": [["pasta_salad"], ["veg_quesadilla"], ["fried_rice"]]
+    },
+    "_weekday_help": "Kisi din ka pakka khana (protein wale meal ko chhod kar). Weekend par owners ghar par hote hain: sushi aur tempura tab.",
+    "weekday": {
+      "sat": {"lunch": ["sushi"]},
+      "sun": {"lunch": ["veg_tempura", "chawal"]}
+    }
+  }
+}
