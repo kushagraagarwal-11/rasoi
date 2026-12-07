@@ -281,7 +281,7 @@
   // What each ingredient looks like until its photo arrives: a shape from the sprite filled with the item's own
   // colour, or an emoji only where it shows the real thing and is old enough to render on any Android phone.
   var ICON = {
-    chicken: 'e:🍗', anda: 'e:🥚', chicken_keema: 'packet:#E8A0A0', tofu: 'block:#F4F1E8', prawn: 'e:🍤',
+    chicken: 'e:🍗', anda: 'e:🥚', chicken_keema: 'packet:#E8A0A0', paneer: 'block:#FBF8EF', prawn: 'e:🍤',
     chawal: 'e:🍚', sushi_chawal: 'packet:#FBFAF5', atta: 'packet:#E9D8B4', maida: 'packet:#FFFFFF', besan: 'packet:#E8C35A',
     rajma: 'seeds:#8B2A1E', panko: 'packet:#E7C27D', potato_starch: 'packet:#F7F7F2', tempura_flour: 'packet:#F2E6C4',
     noodles: 'packet:#F3EBDA', bhuna_chana: 'seeds:#E2B84A', chana: 'seeds:#E3C48E',
