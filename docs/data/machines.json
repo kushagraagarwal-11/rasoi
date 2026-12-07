@@ -1,10 +1,10 @@
 {
- "_help": "Machine kaise chalayein. Har step ka t = screen par, s = audio (Hindi). Button ke naam apni machine se mila lo.",
+ "_help": "Machine kaise chalayein. Har step: t = screen par, s = audio (Hindi). Button ke naam Ninja AF180 ki manual (AF180UK instructions) se liye hain.",
  "items": [
   {
    "id": "airfryer",
    "name": "Air fryer kaise chalayein",
-   "sub": "Ninja Air Fryer Pro",
+   "sub": "Ninja Air Fryer MAX PRO 6.2L (AF180)",
    "img": "",
    "steps": [
     {
@@ -12,44 +12,40 @@
      "s": "एयर फ्रायर को प्लग में लगाओ। मशीन के पीछे और ऊपर खाली जगह रखो, दीवार से चिपका के मत रखना।"
     },
     {
-     "t": "Tokri (basket) ko handle se pakad kar seedha bahar kheencho.",
-     "s": "टोकरी को हैंडल से पकड़ कर सीधा बाहर खींचो।"
+     "t": "Tokri (drawer) ko handle se pakad kar seedha bahar kheencho. Andar jaali wali plate neeche wali jagah par lagi honi chahiye.",
+     "s": "टोकरी को हैंडल से पकड़ कर सीधा बाहर खींचो। अंदर जाली वाली प्लेट नीचे वाली जगह पर लगी होनी चाहिए।"
     },
     {
-     "t": "Khana tokri mein ek parat mein rakho. Ek ke upar ek mat rakhna, warna kurkura nahi banega. Tel recipe jitna hi, chammach se daal kar ungli se phaila do.",
-     "s": "खाना टोकरी में एक परत में रखो। एक के ऊपर एक मत रखना, वरना कुरकुरा नहीं बनेगा। तेल रेसिपी जितना ही, चम्मच से डाल कर उँगली से फैला दो।"
+     "t": "Khana jaali par ek parat mein rakho. Ek ke upar ek mat rakhna, warna kurkura nahi banega. Tel recipe jitna hi, chammach se daal kar ungli se phaila do. Tokri wapas andar lagao.",
+     "s": "खाना जाली पर एक परत में रखो। एक के ऊपर एक मत रखना, वरना कुरकुरा नहीं बनेगा। तेल रेसिपी जितना ही, चम्मच से डाल कर उँगली से फैला दो। टोकरी वापस अंदर लगाओ।"
     },
     {
-     "t": "Tokri wapas andar dhakelo, jab tak 'khat' ki aawaz na aaye.",
-     "s": "टोकरी वापस अंदर धकेलो, जब तक खट की आवाज़ न आए।"
+     "t": "POWER button dabao. Phir neeche ki line mein AIR FRY button dabao.",
+     "s": "पावर बटन दबाओ। फिर नीचे की लाइन में एयर फ्राई बटन दबाओ।"
     },
     {
-     "t": "Power button dabao. Phir AIR FRY button dabao.",
-     "s": "पावर बटन दबाओ। फिर एयर फ्राई बटन दबाओ।"
+     "t": "TEMP ke upar-neeche teer se garmi 180 karo. TIME ke upar-neeche teer se minute set karo, jitna recipe mein likha hai. Screen par time ghante aur minute mein dikhta hai, jaise 00:10 matlab 10 minute.",
+     "s": "टेम्प के ऊपर नीचे वाले तीर से गर्मी एक सौ अस्सी करो। टाइम के ऊपर नीचे वाले तीर से मिनट सेट करो, जितना रेसिपी में लिखा है। स्क्रीन पर शून्य शून्य, दस का मतलब दस मिनट।"
     },
     {
-     "t": "TEMP wale teer (upar neeche) se garmi 180 karo. TIME wale teer se minute set karo, jitna recipe mein likha hai.",
-     "s": "टेम्प वाले तीर से गर्मी एक सौ अस्सी करो। टाइम वाले तीर से मिनट सेट करो, जितना रेसिपी में लिखा है।"
+     "t": "START/STOP button dabao. Machine chalu ho jayegi aur pankhe ki aawaz aayegi.",
+     "s": "स्टार्ट स्टॉप बटन दबाओ। मशीन चालू हो जाएगी और पंखे की आवाज़ आएगी।"
     },
     {
-     "t": "START dabao. Machine chalu ho jayegi aur pankhe ki aawaz aayegi.",
-     "s": "स्टार्ट दबाओ। मशीन चालू हो जाएगी और पंखे की आवाज़ आएगी।"
+     "t": "Beech mein palatna ho to bas tokri bahar kheencho, machine apne aap ruk jaati hai. Chimte se palat do aur tokri wapas lagao, machine wahin se phir chalu ho jayegi. Beech mein START/STOP mat dabana, usse time shuru se ho jaata hai.",
+     "s": "बीच में पलटना हो तो बस टोकरी बाहर खींचो, मशीन अपने आप रुक जाती है। चिमटे से पलट दो और टोकरी वापस लगाओ, मशीन वहीं से फिर चालू हो जाएगी। बीच में स्टार्ट स्टॉप मत दबाना, उससे टाइम शुरू से हो जाता है।"
     },
     {
-     "t": "Beech mein palatna ho to tokri bahar kheencho, machine apne aap ruk jaati hai. Chimte se palat do aur tokri wapas lagao, machine phir chalu ho jayegi.",
-     "s": "बीच में पलटना हो तो टोकरी बाहर खींचो, मशीन अपने आप रुक जाती है। चिमटे से पलट दो और टोकरी वापस लगाओ, मशीन फिर चालू हो जाएगी।"
-    },
-    {
-     "t": "Time poora hone par beep bajega. Tokri bahut garam hoti hai: sirf handle pakdo, aur tokri ko plate ya stand par rakho.",
-     "s": "टाइम पूरा होने पर बीप बजेगा। टोकरी बहुत गरम होती है: सिर्फ़ हैंडल पकड़ो, और टोकरी को प्लेट या स्टैंड पर रखो।"
+     "t": "Time poora hone par beep bajega aur screen par END likha aayega. Tokri bahut garam hoti hai: sirf handle pakdo, aur tokri ko plate ya stand par rakho.",
+     "s": "टाइम पूरा होने पर बीप बजेगा और स्क्रीन पर एंड लिखा आएगा। टोकरी बहुत गरम होती है: सिर्फ़ हैंडल पकड़ो, और टोकरी को प्लेट या स्टैंड पर रखो।"
     },
     {
      "t": "Chicken ka sabse mota tukda beech se kaat ke dekho. Andar gulabi nahi hona chahiye. Gulabi ho to 3 minute aur chalao.",
      "s": "चिकन का सबसे मोटा टुकड़ा बीच से काट के देखो। अंदर गुलाबी नहीं होना चाहिए। गुलाबी हो तो तीन मिनट और चलाओ।"
     },
     {
-     "t": "Thanda hone ke baad tokri sabun aur naram spanj se dho lo. Steel ka scrubber kabhi mat lagana, tokri ki parat utar jaati hai.",
-     "s": "ठंडा होने के बाद टोकरी साबुन और नरम स्पंज से धो लो। स्टील का स्क्रबर कभी मत लगाना, टोकरी की परत उतर जाती है।"
+     "t": "Thanda hone ke baad tokri aur jaali wali plate sabun aur naram spanj se dho lo (dishwasher mein bhi dhul sakti hain). Steel ka scrubber kabhi mat lagana. Machine ko kabhi paani mein mat daalna, bas geele kapde se poncho.",
+     "s": "ठंडा होने के बाद टोकरी और जाली वाली प्लेट साबुन और नरम स्पंज से धो लो। स्टील का स्क्रबर कभी मत लगाना। मशीन को कभी पानी में मत डालना, बस गीले कपड़े से पोंछो।"
     }
    ]
   }
