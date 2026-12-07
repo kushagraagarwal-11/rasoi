@@ -726,7 +726,7 @@
       (r.credit ? '<p class="credit">Photo: ' + esc(r.credit.by) + ', ' + esc(r.credit.license) + ' (<a href="#/credits">sab photo</a>)</p>' : '') +
       '<div class="rhead"><h1>' + nameHTML(r.name) + '</h1>' + spk('data-src="r/' + id + '_name.mp3"') + '</div>' +
       (r.desc ? '<p class="desc">' + esc(r.desc) + '</p>' : '') +
-      '<div class="meta"><span>' + ic('clock') + esc(parts[0]) + '</span><span>' + ic('users') + '2 log</span>' +
+      '<div class="meta"><span>' + ic('clock') + esc(parts[0]) + '</span><span>' + ic('users') + (r.serves || 2) + ' log</span>' +
       (parts.length > 1 ? '<span class="ahead">' + ic('clock') + esc(parts.slice(1).join(' + ')) + '</span>' : '') + '</div>' +
       (fb ? '<div class="note' + (fb.good ? ' good' : '') + '">' + ic(fb.good ? 'check' : 'note') + '<span>' + (fb.good ? '<b>Didi ko pasand aaya!</b> ' : '<b>Didi ne kaha:</b> ') + esc(fb.text) + '</span></div>' : '') +
       (r.firsttime && isNew(id) ? '<div class="note new">' + ic('book') + '<span><b>Pehli baar bana rahi ho:</b> ' + esc(r.firsttime.t) + '</span>' + spk('data-src="r/' + id + '_first.mp3"') + '</div>' : '') +
@@ -742,7 +742,7 @@
         return '<div class="step' + (G.i && n < G.i ? ' done' : '') + (n === G.i ? ' cur' : '') + '" id="s' + n + '" data-step="' + n + '" role="button" tabindex="0"><span class="n">' + n + '</span>' +
           ic('speaker', 'sh') + ic('check', 'ok') + '<p>' + spoons(esc(s.t)) + (/air ?fryer/i.test(s.t) ? ' <a class="lnk" href="#/m/airfryer">Air fryer kaise chalayein' + ic('chev') + '</a>' : '') + '</p></div>';
       }).join('') + '</div>' +
-      (r.src ? '<p class="src">Tareeka: <a href="' + esc(r.src.url) + '" target="_blank" rel="noopener">' + esc(r.src.name) + '</a> (2 log aur kam tel ke liye badla hua)</p>' : '') +
+      (r.src ? '<p class="src">Tareeka: <a href="' + esc(r.src.url) + '" target="_blank" rel="noopener">' + esc(r.src.name) + '</a> (' + (r.serves || 2) + ' log aur kam tel ke liye badla hua)</p>' : '') +
       sbarHTML();
   }
 
