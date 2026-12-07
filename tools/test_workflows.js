@@ -155,6 +155,14 @@ function check(name, text, must, mustNot) {
   t = await show('11 10:00', clone(SEED));
   check('no keema: soboro don swapped for a veg lunch', t, ['[Egg Fried Rice]'], ['Soboro']);
 
+  // 20. A dish written for 500 g (packets: 2): owner picks it for the 6th -> 2 keema packets thawed the evening before, 2 used.
+  s = clone(SEED); s.stock.push({ id: 'k8', protein: 'keema', where: 'freezer', portions: 8, added: '2026-12-04' });
+  s.days['2026-12-06'] = { meals: { dinner: ['thai_meatball_curry'] } };
+  t = await show('5 18:00', s);
+  check('500 g dish tomorrow: thaw 2 keema packets', t, ['Kal ke liye keema ke 2 packet freezer se']);
+  t = await show('6 18:00', s);
+  check('500 g dish today: 2 keema packets used', t, ['[Red Thai Chicken Meatballs (curry wale)]', 'Chicken keema: freezer mein 6 packet']);
+
   console.log(fails ? `\n${fails} FAILED` : '\nall workflow tests passed');
   process.exit(fails ? 1 : 0);
 })();

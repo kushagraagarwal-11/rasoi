@@ -139,6 +139,7 @@
       return null;
     }
     function take(src) { if (src.kind === 'carry') { if (!--carry[src.protein]) delete since[src.protein]; } else src.s.left--; }
+    function pk(list) { var n = 1; (list || []).forEach(function (id) { if (D.rec[id] && D.rec[id].packets > n) n = D.rec[id].packets; }); return n; }   // a dish written for 500 g takes 2 packets
     function takeN(src, n, iso) { take(src); for (var k = 1; k < n; k++) { var more = pick(src.protein, iso); if (more) take(more); } }
     function keepThawed(wasThawed, iso) {      // the packet thawed for today stays in the fridge
       var src = pick(null, iso);
@@ -183,7 +184,7 @@
           return;
         }
         var s2 = pick(w, iso);
-        if (s2) { takeN(s2, packs, iso); rec.prot[meal] = { from: s2.kind, protein: w }; }
+        if (s2) { takeN(s2, packs * pk(ids), iso); rec.prot[meal] = { from: s2.kind, protein: w, n: packs * pk(ids) }; }
         else if (!over && (P.fallback || {})[meal]) { var fl = P.fallback[meal]; rec.meals[meal] = fl[d % fl.length]; }
         else rec.prot[meal] = { from: null, protein: w };
       });
@@ -191,14 +192,15 @@
       if (off[pm]) keepThawed(day.skip ? day.thawed !== false : !!(hol && hol.thawed), iso);
       else if (ov) {
         ov.forEach(function (id) { if (!want && D.rec[id]) want = proteinOf(D.rec[id]); });
-        if (want) { src = pick(want, iso); if (src) { takeN(src, packs, iso); rec.from = src.kind; } rec.protein = want; }
+        if (want) { src = pick(want, iso); if (src) { takeN(src, packs * pk(ov), iso); rec.from = src.kind; } rec.protein = want; }
         else keepThawed(day.thawed !== false, iso);
       } else {
         src = pick(null, iso);
         var rot = src ? (P.rotation || {})[src.protein] || [] : [];
         if (rot.length) {
-          takeN(src, packs, iso); cnt[src.protein] = cnt[src.protein] || 0;
+          cnt[src.protein] = cnt[src.protein] || 0;
           rec.meals[pm] = rot[cnt[src.protein]++ % rot.length]; rec.from = src.kind; rec.protein = src.protein;
+          takeN(src, packs * pk(rec.meals[pm]), iso);
         }
       }
       Object.keys(day.meals || {}).forEach(function (meal) { rec.meals[meal] = day.meals[meal]; rec.changed[meal] = 1; });
@@ -207,7 +209,7 @@
       if (!rec.changed[pm] && riceAt(rec.meals.lunch) && (rec.meals[pm] || []).indexOf('chawal') >= 0 && D.rec.roti)
         rec.meals[pm] = rec.meals[pm].map(function (id) { return id === 'chawal' ? 'roti' : id; });
       Object.keys(off).forEach(function (meal) { rec.meals[meal] = []; });
-      rec.prot[pm] = { from: rec.from, protein: rec.protein };
+      rec.prot[pm] = { from: rec.from, protein: rec.protein, n: packs * pk(rec.meals[pm]) };
       rec.after = snapshot(iso);                 // what is left once today's packet is used: one number for both pages
       rec.stocks = stocks.map(function (s) { return { id: s.id, protein: s.protein, where: s.where, added: s.added, total: s.total, left: s.left }; });
       SIM[iso] = rec;
@@ -441,7 +443,7 @@
             var pr = proteinOf(r); if (!pr || seenMeal[meal]) return;
             seenMeal[meal] = 1;                                              // one packet set per meal, however many dishes
             var pi = (menu.prot || {})[meal];                                // planner knows where each meal's packet comes from
-            if (!pi || pi.from === 'freezer') thawN[pr] = (thawN[pr] || 0) + (pi ? menu.packs || 1 : 1);
+            if (!pi || pi.from === 'freezer') thawN[pr] = (thawN[pr] || 0) + (pi ? pi.n || menu.packs || 1 : 1);
             if (si === last && last > 0) add(off, 0, 'first', { key: 'c:' + pr, t: THAW[pr].check, src: 'ui/check_' + CLIP[pr] + '.mp3' });
           });
         });
