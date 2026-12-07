@@ -139,6 +139,16 @@
       return null;
     }
     function take(src) { if (src.kind === 'carry') { if (!--carry[src.protein]) delete since[src.protein]; } else src.s.left--; }
+    // A dish fixed for one date in menu.json (plan.dates) acts like an owner change made in advance, on every phone.
+    // Known in advance, so nothing was thawed for the planned dish; an owner change on a phone still wins.
+    function dayIn(iso) {
+      var s = STATE.days[iso] || {}, f = (P.dates || {})[iso], o = {}, k;
+      if (!f) return s;
+      for (k in s) o[k] = s[k];
+      o.meals = {}; for (k in f) o.meals[k] = f[k]; for (k in (s.meals || {})) o.meals[k] = s.meals[k];
+      if (!('thawed' in s)) o.thawed = false;
+      return o;
+    }
     function pk(list) { var n = 1; (list || []).forEach(function (id) { if (D.rec[id] && D.rec[id].packets > n) n = D.rec[id].packets; }); return n; }   // a dish written for 500 g takes 2 packets
     function takeN(src, n, iso) { take(src); for (var k = 1; k < n; k++) { var more = pick(src.protein, iso); if (more) take(more); } }
     function keepThawed(wasThawed, iso) {      // the packet thawed for today stays in the fridge
@@ -157,7 +167,7 @@
       return out;
     }
     for (var d = start; d <= end; d++) {
-      var iso = isoOf(d), day = STATE.days[iso] || {}, src, want = null;
+      var iso = isoOf(d), day = dayIn(iso), src, want = null;
       // Which meals are not cooked today: owner said "not cooked" (whole day), or the cook is on leave (day or one visit).
       var hol = STATE.holidays[iso] || null, offAll = !!day.skip || !!(hol && hol.k === 'full'), off = {};
       (D.menu.shifts || []).forEach(function (sh) { if (offAll || (hol && hol.k === sh.id)) sh.meals.forEach(function (m) { off[m] = 1; }); });

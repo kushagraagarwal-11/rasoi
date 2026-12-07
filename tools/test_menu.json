@@ -80,6 +80,10 @@
     "fallback": {
       "lunch": [["pasta_salad"], ["veg_quesadilla"], ["fried_rice"]]
     },
+    "_dates_help": "Kisi ek tareekh ka pakka khana, jaise owner ne pehle se bola ho. Sab phone par dikhta hai.",
+    "dates": {
+      "2026-12-07": {"dinner": ["paneer_handvo", "nariyal_chutney"]}
+    },
     "_weekday_help": "Kisi din ka pakka khana (protein wale meal ko chhod kar). Weekend par owners ghar par hote hain: sushi aur tempura tab.",
     "weekday": {
       "sat": {"lunch": ["sushi"]},

@@ -100,6 +100,9 @@
     {"id": "paneer", "name": "Paneer", "say": "पनीर", "emoji": "⬜", "img": "", "link": "", "staple": true, "cat": "fridge"},
     {"id": "thai_curry_paste", "name": "Thai Red Curry Paste (Namjai)", "say": "थाई रेड करी पेस्ट, नामजाई का डिब्बा। लाल गाढ़ा पेस्ट, बहुत तीखा।", "emoji": "🟥", "img": "", "link": "", "staple": true, "cat": "sauce", "hint": "Namjai ka chhota dabba, andar laal gaadha paste. Bahut teekha hai: jitna likha hai utna hi."},
     {"id": "knorr_broth", "name": "Knorr Chicken Broth Powder", "say": "नॉर चिकन ब्रॉथ पाउडर। गरम पानी में घोल कर चिकन का सूप बनता है। इसमें नमक होता है।", "emoji": "📦", "img": "", "link": "", "staple": true, "cat": "packet", "hint": "Knorr ka bada packet, peela-bhoora powder. 1/2 cup garam paani mein 1/2 teaspoon ghol kar broth banta hai. Isme namak hai."},
-    {"id": "maggi_seasoning", "name": "Maggi Seasoning (bottle)", "say": "मैगी सीज़निंग, भूरी बोतल वाली नमकीन सॉस। फ़िश सॉस की जगह।", "emoji": "🍶", "img": "", "link": "", "staple": true, "cat": "sauce", "hint": "Maggi ki chhoti bhoori bottle, patli namkeen sauce. Maggi masala packet nahi."}
+    {"id": "maggi_seasoning", "name": "Maggi Seasoning (bottle)", "say": "मैगी सीज़निंग, भूरी बोतल वाली नमकीन सॉस। फ़िश सॉस की जगह।", "emoji": "🍶", "img": "", "link": "", "staple": true, "cat": "sauce", "hint": "Maggi ki chhoti bhoori bottle, patli namkeen sauce. Maggi masala packet nahi."},
+    {"id": "samak", "name": "Samak ke Chawal (sama / vrat ke chawal)", "say": "समक के चावल, व्रत वाले चावल। छोटे सफ़ेद दाने, सूजी जैसे।", "emoji": "🌾", "img": "", "link": "", "staple": true, "cat": "anaaj", "hint": "Vrat wale chhote safed daane, sooji jaise dikhte hain. Normal chawal nahi.", "buy": "samak rice"},
+    {"id": "lauki", "name": "Lauki", "say": "लौकी", "emoji": "🥒", "img": "", "link": "", "staple": false, "cat": "sabzi"},
+    {"id": "moongfali", "name": "Moongfali (peanuts)", "say": "मूँगफली", "emoji": "🥜", "img": "", "link": "", "staple": true, "cat": "anaaj", "buy": "peanuts"}
   ]
 }

@@ -1,0 +1,29 @@
+{
+ "ingredients": [
+  {"id": "samak", "name": "Samak ke Chawal (sama / vrat ke chawal)", "say": "समक के चावल, व्रत वाले चावल। छोटे सफ़ेद दाने, सूजी जैसे।", "emoji": "🌾", "img": "", "link": "", "staple": true, "cat": "anaaj", "hint": "Vrat wale chhote safed daane, sooji jaise dikhte hain. Normal chawal nahi.", "buy": "samak rice"},
+  {"id": "lauki", "name": "Lauki", "say": "लौकी", "emoji": "🥒", "img": "", "link": "", "staple": false, "cat": "sabzi"},
+  {"id": "moongfali", "name": "Moongfali (peanuts)", "say": "मूँगफली", "emoji": "🥜", "img": "", "link": "", "staple": true, "cat": "anaaj", "buy": "peanuts"}
+ ],
+ "recipes": [
+  {"id": "paneer_handvo", "name": "Crispy Paneer Handvo", "say": "क्रिस्पी पनीर हांडवो। नीचे कुरकुरी आलू की परत, ऊपर पनीर, लौकी और समक का मुलायम घोल।", "emoji": "🥞", "time": "50 min", "serves": 2,
+   "src": {"name": "Instagram reel: High-Protein Navratri Series, Day 5 (2 log ke liye double)", "url": ""},
+   "desc": "Tave par bani gol tikki jaisi: neeche aalu ki patli kurkuri parat, upar paneer, lauki aur samak ka mulayam ghol. Dono taraf gehra sunehra. 2 log ke liye 4 handvo bante hain. Chutney ke saath.",
+   "ing": [["samak", "1/3 cup"], ["paneer", "200 gram"], ["lauki", "1 cup ghisi hui"], ["aloo", "2 medium"], ["dahi", "1/2 cup"], ["hari_mirch", "2"], ["adrak", "1 chhota tukda"], ["hara_dhaniya", "1/4 cup kata hua"], ["namak", "1 teaspoon se thoda kam"], ["ghee", "1 teaspoon"], ["jeera", "1 teaspoon"], ["kadi_patta", "10 patte"], ["moongfali", "2 tablespoon"]],
+   "steps": [
+    {"t": "Sabse pehle samak ke chawal 2 baar dho kar paani mein 30 minute bhigo do. Tab tak baaki kaam karo.", "s": "सबसे पहले समक के चावल दो बार धो कर पानी में तीस मिनट भिगो दो। तब तक बाक़ी काम करो।"},
+    {"t": "Lauki chheel kar ghis lo, lagbhag 1 cup. Haath se dabaa kar saara paani nichod do.", "s": "लौकी छील कर घिस लो, लगभग एक कप। हाथ से दबा कर सारा पानी निचोड़ दो।"},
+    {"t": "Paneer baarik ghis lo. Hari mirch aur hara dhaniya baarik kaato. Adrak ghis lo. Moongfali ko belan se halka kootkar mota choora bana lo.", "s": "पनीर बारीक घिस लो। हरी मिर्च और हरा धनिया बारीक काटो। अदरक घिस लो। मूँगफली को बेलन से हल्का कूट कर मोटा चूरा बना लो।"},
+    {"t": "Aloo chheel kar ghis lo. Paani mein ek baar dho kar haath se kas kar nichod do, bilkul sookha. 2 chutki namak mila do.", "s": "आलू छील कर घिस लो। पानी में एक बार धो कर हाथ से कस कर निचोड़ दो, बिल्कुल सूखा। दो चुटकी नमक मिला दो।"},
+    {"t": "Bhige samak ka paani nikaal do. Mixer mein samak aur 4 tablespoon dahi daal kar mota pees lo, gaadha paste.", "s": "भीगे समक का पानी निकाल दो। मिक्सर में समक और चार टेबलस्पून दही डाल कर मोटा पीस लो, गाढ़ा पेस्ट।"},
+    {"t": "Bartan mein samak ka paste, paneer, lauki, bacha hua dahi, hari mirch aur adrak daalo.", "s": "बर्तन में समक का पेस्ट, पनीर, लौकी, बचा हुआ दही, हरी मिर्च और अदरक डालो।"},
+    {"t": "Phir hara dhaniya aur 1 teaspoon se thoda kam namak daal kar mila do. Ghol gaadha hona chahiye, behne wala nahi.", "s": "फिर हरा धनिया और एक टीस्पून से थोड़ा कम नमक डाल कर मिला दो। घोल गाढ़ा होना चाहिए, बहने वाला नहीं।"},
+    {"t": "Do baar mein banega, har baar 2 handvo. Non-stick pan mein 1/2 teaspoon ghee garam karo. 1/2 teaspoon jeera, 5 kadi patte aur 1 tablespoon moongfali daal kar chatakne do.", "s": "दो बार में बनेगा, हर बार दो हांडवो। नॉन स्टिक पैन में आधा टीस्पून घी गरम करो। आधा टीस्पून जीरा, पाँच कढ़ी पत्ते और एक टेबलस्पून मूँगफली डाल कर चटकने दो।"},
+    {"t": "Aadhe aloo ko pan mein do patli gol parat mein phaila do, roti jitni badi nahi, hatheli jitni. 1 minute sikne do, jab tak aloo chipakne lage.", "s": "आधे आलू को पैन में दो पतली गोल परत में फैला दो, हथेली जितनी। एक मिनट सिकने दो, जब तक आलू चिपकने लगे।"},
+    {"t": "Har aloo ki parat par aadha-aadha ghol (kul ghol ka chautha hissa) chammach se rakh kar phaila do. Dhak kar dheemi aanch par 6 minute pakao, jab tak upar se jam jaye.", "s": "हर आलू की परत पर घोल का चौथा हिस्सा चम्मच से रख कर फैला दो। ढक कर धीमी आँच पर छह मिनट पकाओ, जब तक ऊपर से जम जाए।"},
+    {"t": "Chaude palte se dheere palto. Bina dhakkan 4 minute seko, jab tak dono taraf gehra sunehra aur kurkura ho jaye. Plate mein nikaal lo.", "s": "चौड़े पलटे से धीरे पलटो। बिना ढक्कन चार मिनट सेको, जब तक दोनों तरफ़ गहरा सुनहरा और कुरकुरा हो जाए। प्लेट में निकाल लो।"},
+    {"t": "Baaki ghee, jeera, kadi patta, moongfali, aloo aur ghol se isi tarah 2 handvo aur bana lo. Garam do, chutney ke saath.", "s": "बाक़ी घी, जीरा, कढ़ी पत्ता, मूँगफली, आलू और घोल से इसी तरह दो हांडवो और बना लो। गरम दो, चटनी के साथ।"}
+   ],
+   "firsttime": {"t": "Aloo aur lauki ka paani poora nichodna, warna handvo kurkura nahi banega aur palatte waqt tootega. Palatne se pehle dekh lo ki neeche se sunehra ho gaya hai.", "s": "आलू और लौकी का पानी पूरा निचोड़ना, वरना हांडवो कुरकुरा नहीं बनेगा और पलटते वक़्त टूटेगा। पलटने से पहले देख लो कि नीचे से सुनहरा हो गया है।"}
+  }
+ ]
+}

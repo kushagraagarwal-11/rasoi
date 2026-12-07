@@ -163,6 +163,12 @@ function check(name, text, must, mustNot) {
   t = await show('6 18:00', s);
   check('500 g dish today: 2 keema packets used', t, ['[Red Thai Chicken Meatballs (curry wale)]', 'Chicken keema: freezer mein 6 packet']);
 
+  // 21. A dish fixed for a date in the menu (handvo dinner on the 7th): no chicken thawed the evening before, handvo on the day.
+  t = await show('6 18:00', clone(SEED));
+  check('date-fixed veg dinner tomorrow: no chicken thaw', t, [], ['Kal ke liye chicken ka 1 packet']);
+  t = await show('7 18:00', clone(SEED));
+  check('date-fixed dinner shows on the day', t, ['[Crispy Paneer Handvo]', '[Nariyal Chutney]']);
+
   console.log(fails ? `\n${fails} FAILED` : '\nall workflow tests passed');
   process.exit(fails ? 1 : 0);
 })();
